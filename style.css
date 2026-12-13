@@ -466,3 +466,25 @@ body.m .chhero{flex-direction:column;align-items:flex-start}body.m .chblock{padd
 body.m .chgrid{grid-template-columns:1fr 1fr}body.m .chstamp div{font-size:28px}
 @container (max-width:640px){.chbody{flex-direction:column}.chpanel{flex:none;max-height:55%;border-left:0;border-top:1px solid #e4e6eb}}
 .ch .btn.pri{background:#0866ff;color:#fff}.ch .btn.pri:hover{background:#0759e0}.ch .btn.sec{background:#e4e6eb;color:#050505}
+
+/* ================= HƯỚNG DẪN TỪNG BƯỚC ================= */
+.lhelp{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600;backdrop-filter:blur(6px);z-index:2}
+.lhelp:hover{background:rgba(255,255,255,.28)}
+.tour{position:fixed;inset:0;z-index:100000;font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+.tour.dim{background:rgba(10,14,30,.62)}
+.tspot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,14,30,.62),0 0 0 3px #4da3ff,0 0 24px 6px rgba(77,163,255,.6);transition:all .35s ease;pointer-events:none;animation:tglow 1.6s ease-in-out infinite}
+.tbox{position:fixed;width:min(370px,calc(100vw - 20px));background:#fff;color:#1c1e21;border-radius:16px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:left .35s,top .35s;animation:tin .3s ease}
+.tbox.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 20px))}
+.tbox h3{font-size:18px;margin:8px 0 6px;color:#2d1ad6}
+.tbox .tx{font-size:14.5px;line-height:1.55;color:#333}.tbox ul{margin:8px 0 8px 20px}.tbox li{margin:3px 0}
+.tstep{display:flex;align-items:center;gap:4px}.tstep i{width:18px;height:5px;border-radius:3px;background:#e4e6eb}.tstep i.on{background:#0866ff;width:28px}.tstep i.done{background:#9ec5ff}
+.tstep span{margin-left:auto;font-size:12px;color:#65676b;font-weight:600}
+.tbtn{display:flex;align-items:center;gap:6px;margin-top:14px}.tbtn span{flex:1}
+.tbtn button{border:0;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.tskip{background:none;color:#65676b}.tskip:hover{color:#1c1e21}
+.tprev{background:#e4e6eb;color:#1c1e21}
+.tnext{background:#0866ff;color:#fff}.tnext:hover{background:#0759e0}.tnext.sec{background:#e7f0ff;color:#0866ff}
+@keyframes tglow{0%,100%{box-shadow:0 0 0 9999px rgba(10,14,30,.62),0 0 0 3px #4da3ff,0 0 14px 2px rgba(77,163,255,.5)}50%{box-shadow:0 0 0 9999px rgba(10,14,30,.62),0 0 0 3px #4da3ff,0 0 30px 10px rgba(77,163,255,.75)}}
+@keyframes tin{from{opacity:0}to{opacity:1}}
+body.m .tbox:not(.center){left:10px!important;width:calc(100vw - 20px)}
+body.m .tbtn{flex-wrap:wrap}body.m .tbtn button{padding:8px 10px;white-space:nowrap;font-size:13px}

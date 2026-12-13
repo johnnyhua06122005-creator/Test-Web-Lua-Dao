@@ -9,6 +9,7 @@
   <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b><small>Duyệt bài vào nhóm</small></button>
   <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b><small>Thành viên nhóm</small></button>
  </div>
+ <button class="lhelp" onclick="tourStart('login')">❓ Hướng dẫn sử dụng</button>
 </div>
 <div id="desk" class="hidden">
  <div class="icons">
@@ -35,7 +36,7 @@
   <div class="tray" id="tray"></div>
  </div>
 </div>
-<script src="data.js"></script><script src="app.js"></script><script src="chat-data.js"></script><script src="chat.js"></script>
+<script src="data.js"></script><script src="app.js"></script><script src="chat-data.js"></script><script src="chat.js"></script><script src="tour.js"></script>
 <script>
 [['i1','browser'],['i2','fabe'],['i3','guide'],['s1','browser'],['s2','fabe'],['s3','guide'],['t1','browser'],['t2','fabe'],['t3','guide'],['i4','chat'],['s4','chat'],['t4','chat']].forEach(([id,k])=>document.getElementById(id).outerHTML=IC[k]);
 document.getElementById('t0').outerHTML=IC.start;
