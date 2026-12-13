@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fabe – Giả lập mạng xã hội phòng chống lừa đảo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--fs:clamp(13px,.35vw + 9px,15px);--ico:clamp(38px,2.6vw + 12px,56px);--tbh:clamp(44px,3.2vh + 20px,52px);--font:"Segoe UI Variable","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+input,textarea{background:transparent;color:#202124;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:#70757a}
+button,input,textarea,select{font-family:var(--font)!important}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);font-size:var(--fs);color:#1c1e21;background:#000}
+button{font-family:inherit;cursor:pointer;color:#1c1e21}
+a{color:inherit}
+input,textarea{font-family:inherit}
+.hidden{display:none!important}
+/* ===== Windows 11 wallpaper ===== */
+.wall{position:fixed;inset:0;background:
+ radial-gradient(ellipse 38% 46% at 50% 62%,rgba(140,190,255,.95),rgba(80,140,255,.55) 40%,transparent 70%),
+ radial-gradient(ellipse 60% 55% at 30% 40%,rgba(30,90,220,.7),transparent 70%),
+ radial-gradient(ellipse 60% 55% at 72% 38%,rgba(20,70,200,.7),transparent 70%),
+ linear-gradient(180deg,#0a2a6b,#0e3fa8 45%,#0a2d80 80%,#061b52)}
+.wall::after{content:"";position:absolute;left:50%;top:58%;width:520px;height:520px;transform:translate(-50%,-50%);
+ background:conic-gradient(from 200deg,rgba(255,255,255,.0),rgba(180,215,255,.45),rgba(255,255,255,.0) 30%,rgba(120,170,255,.4) 55%,rgba(255,255,255,0) 75%,rgba(200,225,255,.35));
+ filter:blur(28px);border-radius:50%}
+/* ===== Login ===== */
+#login{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;backdrop-filter:blur(30px);background:rgba(0,0,0,.25);z-index:50}
+#login .time{font-size:clamp(56px,7vw,96px);font-weight:600;line-height:1}
+#login .date{font-size:20px;margin:8px 0 40px}
+.accs{display:flex;gap:clamp(12px,2vw,28px);flex-wrap:wrap;justify-content:center;padding:0 12px}
+.acc{color:#fff!important;width:clamp(140px,14vw,190px);padding:22px 10px;border-radius:10px;text-align:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff}
+.acc:hover{background:rgba(255,255,255,.22)}
+.acc .pic{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:38px;font-weight:600;background:#e8eaed;color:#5f6368}
+.acc b{display:block;font-size:17px;font-weight:600}.acc small{opacity:.8}
+/* ===== Desktop ===== */
+#desk{position:fixed;inset:0}
+.icons{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.dico{color:#fff!important;width:calc(var(--ico) + 38px);padding:6px 2px;border-radius:4px;text-align:center;color:#fff;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.8);border:1px solid transparent;background:none}
+.dico:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25)}
+.dico svg,.dico .ic{width:var(--ico);height:var(--ico);display:block;margin:0 auto 4px}
+/* window */
+.win{position:absolute;background:#fff;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 16px 48px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden;min-width:min(420px,100%);min-height:min(300px,100%)}
+.win.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - var(--tbh))!important;border-radius:0}
+.wt{height:34px;display:flex;align-items:center;background:#f3f3f3;flex-shrink:0;user-select:none}
+.win.inactive .wt{background:#fafafa;color:#888}
+.wt .ttl{display:flex;align-items:center;gap:8px;padding-left:12px;font-size:12px;flex:1}
+.wt .ttl svg{width:16px;height:16px}
+.wc{display:flex;height:100%}
+.wc button{width:46px;border:0;background:none;font-size:14px;color:#222}
+.wc button:hover{background:rgba(0,0,0,.06)}.wc button.x:hover{background:#c42b1c;color:#fff}
+.wbody{flex:1;overflow:hidden;position:relative}
+.rs{position:absolute;right:0;bottom:0;width:14px;height:14px;cursor:nwse-resize}
+/* taskbar */
+.tb{position:fixed;left:0;right:0;bottom:0;height:var(--tbh);background:rgba(238,242,248,.85);backdrop-filter:blur(30px) saturate(1.6);border-top:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;gap:4px;z-index:40}
+.tbi{width:40px;height:40px;border:0;border-radius:4px;background:none;display:grid;place-items:center;position:relative}
+.tbi:hover{background:rgba(255,255,255,.7)}
+.tbi svg{width:24px;height:24px}
+.tbi.open::after{content:"";position:absolute;bottom:2px;width:6px;height:3px;border-radius:2px;background:#8a8a8a}
+.tbi.active::after{width:16px;background:#005fb8}
+.tray{position:absolute;right:12px;font-size:12px;text-align:right;line-height:1.35;padding:4px 8px;border-radius:4px}
+.tray:hover{background:rgba(255,255,255,.7)}
+.tsearch{height:34px;width:200px;border-radius:17px;background:#fff;border:1px solid #e1e1e1;display:flex;align-items:center;gap:8px;padding:0 12px;color:#666;font-size:13px;margin:0 6px}
+/* start */
+#start{position:fixed;bottom:calc(var(--tbh) + 8px);left:50%;transform:translateX(-50%);width:min(560px,94vw);background:rgba(242,245,250,.95);backdrop-filter:blur(30px);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.35);z-index:45;border:1px solid rgba(255,255,255,.6)}
+#start .sbody{padding:28px 32px}
+#start h4{font-weight:600;margin-bottom:14px}
+.sapps{display:flex;gap:16px}
+.sapp{width:90px;text-align:center;border:0;background:none;padding:10px 0;border-radius:6px;font-size:12px}
+.sapp:hover{background:#fff}
+.sapp svg{width:36px;height:36px;display:block;margin:0 auto 6px}
+#start .sfoot{border-top:1px solid #e3e3e3;background:rgba(0,0,0,.03);padding:12px 32px;display:flex;align-items:center;gap:10px;border-radius:0 0 8px 8px}
+#start .sfoot button{margin-left:auto;border:1px solid #ddd;background:#fff;border-radius:4px;padding:6px 12px}
+
+/* ===================== FABE (Facebook-like) ===================== */
+.fb{--blue:#0866ff;--bg:#f0f2f5;--txt:#050505;--sub:#65676b;--line:#ced0d4;--hover:#f2f2f2;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--txt);font-family:var(--font);font-size:15px}
+.fbtop{height:56px;background:#fff;display:flex;align-items:center;padding:0 16px;box-shadow:0 1px 2px rgba(0,0,0,.1);flex-shrink:0;position:relative;z-index:2}
+.fblogo{display:flex;align-items:center;gap:8px}
+.fblogo .lg{width:40px;height:40px;border-radius:10px;background:var(--blue);color:#fff;font:800 26px/40px var(--font);text-align:center;letter-spacing:-1px}
+.fbsearch{margin-left:8px;height:40px;background:var(--bg);border-radius:20px;display:flex;align-items:center;padding:0 12px;gap:6px;color:var(--sub);width:240px}
+.fbsearch input{border:0;background:none;outline:none;font-size:15px;width:100%}
+.fbnav{position:absolute;left:50%;transform:translateX(-50%);display:flex;height:56px}
+.fbnav button{width:110px;border:0;background:none;color:var(--sub);border-bottom:3px solid transparent;display:grid;place-items:center;position:relative}
+.fbnav button:hover{background:var(--hover);border-radius:8px;margin:4px 0;height:48px;border-bottom:0}
+.fbnav button.on{color:var(--blue);border-bottom-color:var(--blue)}
+.fbnav button.on:hover{margin:0;height:56px;border-radius:0;border-bottom:3px solid var(--blue)}
+.fbnav svg{width:26px;height:26px}
+.nb{position:absolute;top:6px;left:58px;background:#e41e3f;color:#fff;font-size:12px;font-weight:600;border-radius:10px;padding:0 5px;line-height:18px}
+.fbright{margin-left:auto;display:flex;gap:8px;align-items:center}
+.circ{width:40px;height:40px;border-radius:50%;background:#e4e6eb;display:grid;place-items:center;border:0;position:relative}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex-shrink:0;font-size:14px}
+.fbmain{flex:1;display:flex;overflow:hidden}
+.fbleft{width:280px;padding:16px 8px;overflow:auto;flex-shrink:0}
+.li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:8px;font-weight:500;cursor:pointer;font-size:15px;border:0;background:none;width:100%;text-align:left;color:var(--txt)}
+.li:hover{background:#e4e6eb}.li.on{background:#e7f0ff}
+.li .ii{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.li .cnt{margin-left:auto;background:#e41e3f;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;line-height:20px}
+.sep{height:1px;background:var(--line);margin:8px}
+.lh{color:var(--sub);font-weight:600;font-size:17px;padding:8px}
+.fbcenter{flex:1;overflow:auto}
+.col{max-width:680px;margin:0 auto;padding:16px 16px 40px}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.2);margin-bottom:16px}
+.comp{padding:12px 16px}
+.comp .row{display:flex;gap:8px;align-items:center}
+.comp .fake{flex:1;background:var(--bg);border-radius:20px;padding:10px 12px;color:var(--sub);cursor:pointer}
+.comp .fake:hover{background:#e4e6eb}
+.post .ph{display:flex;gap:8px;padding:12px 16px 0;align-items:center}
+.post .ph b{font-weight:600;font-size:15px}
+.post .ph small{display:block;color:var(--sub);font-size:13px}
+.post .tx{padding:4px 16px 12px;white-space:pre-wrap;line-height:1.34;word-wrap:break-word}
+.pimg{aspect-ratio:16/9;max-height:300px;width:100%;display:grid;place-items:center;color:#fff;text-align:center;font:800 32px/1.2 var(--font);white-space:pre-line;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.stats{display:flex;justify-content:space-between;color:var(--sub);font-size:15px;padding:10px 16px}
+.stats .lk{display:flex;align-items:center;gap:6px}
+.lkic{width:18px;height:18px;border-radius:50%;background:var(--blue);display:inline-grid;place-items:center}
+.acts{display:flex;border-top:1px solid var(--line);margin:0 16px;padding:4px 0}
+.acts button{flex:1;border:0;background:none;color:var(--sub);font-weight:600;font-size:15px;padding:6px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px}
+.acts button:hover{background:var(--hover)}
+.acts button.liked{color:var(--blue)}
+.cmts{padding:4px 16px 12px;border-top:1px solid var(--line);margin:0 0;}
+.cm{display:flex;gap:6px;margin-top:8px}
+.cm .bub{background:var(--bg);border-radius:18px;padding:8px 12px;font-size:14px}
+.cm .bub b{display:block;font-size:13px}
+.cin{display:flex;gap:6px;margin-top:8px;align-items:center}
+.cin input{flex:1;border:0;background:var(--bg);border-radius:18px;padding:9px 12px;outline:none;font-size:14px}
+/* group header */
+.ghd{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ghd .cover{height:200px;max-width:940px;margin:0 auto;border-radius:0 0 8px 8px;background:linear-gradient(135deg,#0866ff 0%,#4f9dff 55%,#9ec5ff 100%);position:relative;overflow:hidden}
+.ghd .cover::after{content:"🛡️ An toàn trên mạng";position:absolute;right:28px;bottom:18px;color:#fff;font-size:28px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ghd .in{max-width:940px;margin:0 auto;padding:16px 16px 0}
+.ghd h1{font-size:28px;font-weight:700}
+.ghd .meta{color:var(--sub);margin:4px 0 12px;font-size:15px}
+.gtabs{display:flex;border-top:1px solid var(--line);margin-top:8px}
+.gtabs button{border:0;background:none;padding:14px 16px;font-weight:600;color:var(--sub);font-size:15px;border-bottom:3px solid transparent}
+.gtabs button.on{color:var(--blue);border-color:var(--blue)}
+.gtabs button:hover:not(.on){background:var(--hover);border-radius:6px}
+/* pending */
+.phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.phead h2{font-size:20px}
+.task{background:#fff;border-radius:8px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.2);font-size:14px;line-height:1.45;border-left:4px solid var(--blue)}
+.pact{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{border:0;border-radius:6px;padding:8px 16px;font-weight:600;font-size:15px}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:#0759e0}
+.btn.sec{background:#e4e6eb;color:#050505}.btn.sec:hover{background:#d8dadf}
+.btn.chk{background:#e7f0ff;color:var(--blue);margin-left:auto}.btn.chk:hover{background:#dbe7ff}
+.fbk{margin:0 16px 14px;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.45}
+.fbk.ok{background:#e9f7ef;border:1px solid #b7e1c7}.fbk.bad{background:#fdecea;border:1px solid #f5c2bc}
+.fbk h4{font-size:15px;margin-bottom:4px}
+.fbk .src{margin-top:8px;font-size:13px;color:var(--sub)}
+.fbk a{color:var(--blue)}
+.empty{text-align:center;color:var(--sub);padding:40px 16px}
+.score{display:flex;gap:12px;margin-bottom:16px}
+.score div{flex:1;background:#fff;border-radius:8px;padding:16px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.score b{display:block;font-size:30px}
+.rl{display:flex;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-size:14px;align-items:flex-start}
+.rl:first-child{border-top:0}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.tag.g{background:#e9f7ef;color:#1e7e34}.tag.r{background:#fdecea;color:#c62828}.tag.y{background:#fff4e0;color:#a15c00}
+/* modal */
+.modal{position:absolute;inset:0;background:rgba(244,244,244,.8);display:grid;place-items:center;z-index:10}
+.mbox{width:500px;max-width:94%;background:#fff;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.mbox .mh{text-align:center;font-weight:700;font-size:20px;padding:16px;border-bottom:1px solid var(--line);position:relative}
+.mbox .mh button{position:absolute;right:12px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#e4e6eb;font-size:18px}
+.mbox textarea{width:100%;border:0;outline:none;resize:none;font-size:22px;padding:12px 16px;min-height:150px}
+.mbox .mf{padding:12px 16px}
+.mbox .mf .btn{width:100%}
+.toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#323436;color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.fbright2{width:280px;padding:16px 8px;flex-shrink:0;overflow:auto}
+@media (max-width:1100px){}
+
+/* ===================== BROWSER ===================== */
+.br{height:100%;display:flex;flex-direction:column;background:#fff}
+.brtabs{height:36px;background:#f3f3f3;display:flex;align-items:flex-end;padding:0 8px;gap:2px;overflow-x:auto;scrollbar-width:none}.brtabs::-webkit-scrollbar{display:none}
+.brtab{height:30px;background:transparent;cursor:default;flex:0 1 220px;min-width:90px;border-radius:8px 8px 0 0;padding:0 10px;display:flex;align-items:center;gap:8px;font-size:12px}
+.brtab.on{background:#fff;box-shadow:0 0 2px rgba(0,0,0,.12)}.brtab:not(.on):hover{background:#e6e6e6}.brtab .tx{border:0;background:none;width:20px;height:20px;border-radius:50%;font-size:10px;color:#444;flex-shrink:0}.brtab .tx:hover{background:#ddd}.tplus{border:0;background:none;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;color:#333;flex-shrink:0;margin-bottom:1px}.tplus:hover{background:#e3e3e3}
+.brtab span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brbar{display:flex;align-items:center;gap:4px;padding:5px 8px;border-bottom:1px solid #e5e5e5}
+.brbar button{width:32px;height:32px;border:0;background:none;border-radius:4px;font-size:16px;color:#333}
+.brbar button:hover{background:#f0f0f0}.brbar button:disabled{color:#bbb;background:none}
+.addr{flex:1;height:32px;border-radius:16px;background:#f1f3f4;border:1px solid transparent;display:flex;align-items:center;padding:0 12px;gap:8px}
+.addr:focus-within{background:#fff;border-color:#0b57d0}
+.addr input{flex:1;border:0;background:none;outline:none;font-size:14px}
+.bms{display:flex;gap:2px;padding:3px 8px;border-bottom:1px solid #e5e5e5;flex-wrap:wrap}
+.bms a{border:0;background:none;padding:4px 8px;border-radius:4px;font-size:12px;display:flex;align-items:center;gap:5px;color:#1f1f1f!important;text-decoration:none;white-space:nowrap}
+.bms a:hover{background:#e9e9e9;color:#1f1f1f!important}
+.fav{width:16px;height:16px;border-radius:3px;color:#fff;font:700 9px/16px var(--font);text-align:center;display:inline-block}
+.brpage{flex:1;overflow:auto;position:relative}
+.brpage iframe{width:100%;height:100%;border:0;display:block}
+.home{max-width:720px;margin:0 auto;padding:48px 20px}
+.home h1{text-align:center;font-weight:600;font-size:30px;color:#202124;margin-bottom:6px}
+.home .sub{text-align:center;color:#5f6368;margin-bottom:22px}
+.hs{display:flex;border:1px solid #dfe1e5;border-radius:24px;height:48px;align-items:center;padding:0 18px;gap:10px;box-shadow:0 1px 6px rgba(32,33,36,.18)}
+.hs{background:#fff}.hs input{flex:1;border:0;outline:none;font-size:16px;background:#fff;color:#202124}
+.hs button{border:0;background:#0b57d0;color:#fff;border-radius:16px;padding:7px 14px;font-weight:600}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:28px}
+.site{border:0;background:none;padding:12px 6px;border-radius:8px;font-size:12px;color:#202124!important;text-align:center;text-decoration:none;display:block}
+.site:hover{background:#f1f3f4}
+.site .fav{width:44px;height:44px;border-radius:50%;font-size:14px;line-height:44px;display:block;margin:0 auto 6px}
+.res{margin-top:22px}
+.res .ri{padding:12px 0;border-bottom:1px solid #eee}
+.res .ri small{color:#4d5156;font-size:12px}
+.res .ri a{display:block;color:#1a0dab;font-size:18px;text-decoration:none;margin:2px 0;cursor:pointer}
+.res .ri a:hover{text-decoration:underline}
+.res .ri p{color:#4d5156;font-size:14px;line-height:1.45}
+.ext{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ext a{font-size:13px;color:#0b57d0;background:#e8f0fe;padding:6px 12px;border-radius:14px;text-decoration:none}
+.art{max-width:760px;margin:0 auto;padding:0 20px 40px}
+.art .mast{padding:18px 0 10px;border-bottom:3px solid;font:700 28px var(--font);margin-bottom:18px}
+.art h2{font:700 28px/1.3 var(--font);color:#222;margin-bottom:8px}
+.art .dt{color:#757575;font-size:14px;margin-bottom:16px}
+.art ul{padding-left:20px;line-height:1.6;font-size:16px;color:#222}
+.art li{margin-bottom:8px}
+.art .note{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;font-size:13px;margin:18px 0;color:#5d4300}
+.big{display:inline-flex;align-items:center;gap:8px;background:#0b57d0;color:#fff;text-decoration:none;padding:12px 20px;border-radius:24px;font-weight:600;font-size:15px}
+.big:hover{background:#0a4ab3}
+.lnk{border:0;background:none;color:#0b57d0;font-size:13px;margin-left:14px;text-decoration:underline}
+.framebar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff8e1;border-bottom:1px solid #ffe082;font-size:13px;color:#5d4300}
+.framebar a{margin-left:auto;background:#0b57d0;color:#fff;text-decoration:none;padding:6px 12px;border-radius:14px;font-weight:600;white-space:nowrap}
+
+.mtabs{display:none}
+/* Màn hình vừa (laptop nhỏ, tablet ngang) */
+
+/* ================= CHẾ ĐỘ ĐIỆN THOẠI / MÁY TÍNH BẢNG DỌC ================= */
+body.m{--tbh:58px;--fs:14px}
+body.m .win{left:0!important;top:0!important;width:100%!important;height:calc(100% - var(--tbh))!important;border-radius:0;min-width:0;min-height:0;box-shadow:none}
+body.m .wt{height:44px}
+body.m .wc [data-a=min],body.m .wc [data-a=max],body.m .rs{display:none}
+body.m .wc button{width:52px;font-size:18px}
+body.m .icons{left:0;right:0;top:0;padding:28px 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px;justify-items:center}
+body.m .dico{color:#fff!important;width:80px;font-size:12px}
+body.m .dico svg{width:58px;height:58px}
+body.m .tsearch,body.m .tray{display:none}
+body.m .tb{justify-content:space-around;padding:0 10px;padding-bottom:env(safe-area-inset-bottom)}
+body.m .tbi{width:52px;height:48px}body.m .tbi svg{width:28px;height:28px}
+body.m #login .time{font-size:64px}
+body.m #login .date{margin-bottom:28px;font-size:17px}
+body.m .acc{color:#fff!important;width:150px;padding:16px 8px}
+body.m .acc .pic{width:72px;height:72px;font-size:28px}
+/* Fabe mobile */
+body.m .fbtop{height:52px;padding:0 10px}
+body.m .fblogo .lg{width:36px;height:36px;font-size:23px;line-height:36px}
+body.m .fbsearch{width:36px;height:36px;padding:0;justify-content:center;margin-left:6px}
+body.m .fbsearch input{display:none}
+body.m .fbnav{position:static;transform:none;flex:1;justify-content:center;height:52px}
+body.m .fbnav button{width:64px}
+body.m .fbnav button.on:hover{height:52px}
+body.m .nb{left:34px}
+body.m .fbright .circ{display:none}
+body.m .fbright .av{width:36px!important;height:36px!important}
+body.m .fbleft{display:none}
+body.m .mtabs{display:flex;gap:8px;overflow-x:auto;padding:10px 10px 0;scrollbar-width:none}
+body.m .mtabs::-webkit-scrollbar{display:none}
+body.m .mtabs button{flex-shrink:0;border:0;border-radius:18px;padding:8px 14px;background:#e4e6eb;font-weight:600;font-size:14px;color:#050505}
+body.m .mtabs button.on{background:#e7f0ff;color:#0866ff}
+body.m .col{padding:10px 0 30px}
+body.m .card{border-radius:0;margin-bottom:10px}
+body.m .task,body.m .score,body.m .phead{margin-left:10px;margin-right:10px}
+body.m .ghd .cover{height:120px;border-radius:0}
+body.m .ghd .cover::after{font-size:18px;right:14px;bottom:10px}
+body.m .ghd h1{font-size:22px}
+body.m .gtabs button{padding:12px 10px}
+body.m .post .tx{font-size:15px}
+body.m .pimg{font-size:24px}
+body.m .pact .btn{flex:1}
+body.m .btn.chk{flex-basis:100%;margin-left:0}
+body.m .acts button{font-size:14px}
+body.m .score div{padding:10px}
+body.m .score b{font-size:24px}
+body.m .mbox{max-width:100%;width:100%;height:100%;border-radius:0}
+body.m .modal{align-items:stretch}
+/* Trình duyệt mobile */
+body.m .brtab{flex-basis:140px}
+body.m .brbar{padding:6px}
+body.m .brbar button{width:34px}
+body.m #bf{display:none}
+body.m .bms{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.m .bms a{flex-shrink:0}
+body.m .home{padding:24px 14px}
+body.m .home h1{font-size:24px}
+body.m .hs{height:46px;padding:0 6px 0 14px}
+body.m .hs button{padding:7px 10px}
+body.m .art{padding:0 14px 30px}
+body.m .art .mast{font-size:22px}
+body.m .art h2{font-size:22px}
+body.m .art ul{font-size:15px}
+body.m .lnk{margin:12px 0 0;display:block}
+body.m .framebar{flex-wrap:wrap}
+
+.hud{display:flex;align-items:center;gap:10px;font-size:15px;margin-right:6px;padding:4px 10px;background:#f0f2f5;border-radius:18px;white-space:nowrap}
+
+.hud.pop{animation:pop .5s}.hud.hit{animation:hit .5s}
+@keyframes pop{40%{transform:scale(1.15);background:#e9f7ef}}
+@keyframes hit{20%,60%{transform:translateX(-5px);background:#fdecea}40%,80%{transform:translateX(5px)}}
+.more{margin-left:auto;align-self:flex-start;width:36px;height:36px;border-radius:50%;border:0;background:none;font-size:20px;color:#65676b}
+.more:hover{background:#f2f2f2}
+.rad{display:flex;gap:8px;align-items:center;padding:8px 6px;border-radius:6px;font-size:15px;cursor:pointer}
+.rad:hover{background:#f2f2f2}
+.rp{min-height:100%;background:#f5f7fa}
+.rphead{display:flex;gap:12px;align-items:center;padding:14px 22px;background:#b71c1c;color:#fff}
+.rphead b{display:block;font-size:17px}.rphead small{opacity:.85;font-size:12px}
+.rplogo{width:38px;height:38px;border-radius:50%;background:#fff;color:#b71c1c;font:800 24px/38px var(--font);text-align:center}
+.rpbody{max-width:640px;margin:0 auto;padding:22px 18px 40px}
+.rpbody h2{font-size:22px;margin-bottom:6px}.rpsub{color:#555;font-size:14px;margin-bottom:12px}
+.rpbody label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+.rpbody input,.rpbody select,.rpbody textarea{width:100%;border:1px solid #c9ced6;border-radius:6px;padding:9px 10px;font-size:14px;background:#fff;color:#202124}
+.rptip{margin-top:22px;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;font-size:13px;color:#5d4300}
+
+
+.hpw{display:flex;align-items:center;gap:6px}
+.hpi{color:#e41e3f;font-size:16px;line-height:1}
+.hpbar{width:90px;height:10px;border-radius:5px;background:#dfe3e8;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.hpbar div{height:100%;border-radius:5px;transition:width .4s,background .4s}
+.hpn{font-size:13px;font-weight:600;color:#333}
+.ptn{font-size:14px;color:#1c1e21}
+.tbhud{position:absolute;left:12px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.06);border-radius:8px;padding:6px 12px}
+.tbhud.pop{animation:pop .5s}.tbhud.hit{animation:hit .5s}
+.tbhud:empty{display:none}
+body.m .hud{display:none}
+body.m .tb{justify-content:flex-end;gap:2px}
+body.m .tbhud{left:8px;gap:8px;padding:5px 8px}
+body.m .tbhud .hpbar{width:56px}
+body.m .tbhud .hpn{display:none}
+
+.btn.ok2{background:#e9f7ef;color:#1e7e34}.btn.ok2:hover{background:#d4efdf}.btn.bad2{background:#fdecea;color:#c62828}.btn.bad2:hover{background:#f9d6d2}
+
+/* ===== Co giãn theo kích thước CỬA SỔ (không phải màn hình) ===== */
+.wbody{container-type:size}
+.fb ::-webkit-scrollbar,.br ::-webkit-scrollbar{width:10px;height:10px}
+.fb ::-webkit-scrollbar-thumb,.br ::-webkit-scrollbar-thumb{background:#bcc0c4;border-radius:5px;border:2px solid transparent;background-clip:padding-box}
+.fb ::-webkit-scrollbar-track,.br ::-webkit-scrollbar-track{background:transparent}
+.fb *,.br *{scrollbar-color:#bcc0c4 transparent}
+@container (max-width:1150px){
+ .fbleft{width:240px}.fbsearch{width:190px}.fbnav button{width:84px}
+ .fbright .hud{display:none}
+}
+@container (max-width:900px){
+ .fbnav{position:static;transform:none;flex:1;justify-content:center}
+ .fbsearch{width:40px;padding:0;justify-content:center}.fbsearch input{display:none}
+ .fbleft{display:none}
+ .mtabs{display:flex;gap:8px;overflow-x:auto;padding:10px 10px 0;scrollbar-width:none}
+ .mtabs::-webkit-scrollbar{display:none}
+ .mtabs button{flex-shrink:0;border:0;border-radius:18px;padding:8px 14px;background:#e4e6eb;font-weight:600;font-size:14px;color:#050505}
+ .mtabs button.on{background:#e7f0ff;color:#0866ff}
+ .ghd .cover{height:150px}
+}
+@container (max-width:600px){
+ .fbtop{height:52px;padding:0 8px}
+ .fblogo .lg{width:36px;height:36px;font-size:23px;line-height:36px}
+ .fbsearch{width:36px;height:36px;margin-left:6px}
+ .fbnav{height:52px}.fbnav button{width:60px}.fbnav button.on:hover{height:52px}
+ .nb{left:32px}
+ .fbright .circ{display:none}
+ .col{padding:10px 0 30px}
+ .card{border-radius:0;margin-bottom:10px}
+ .task,.score,.phead{margin-left:10px;margin-right:10px}
+ .ghd .cover{height:110px;border-radius:0}
+ .ghd .cover::after{font-size:17px;right:12px;bottom:10px}
+ .ghd h1{font-size:21px}
+ .gtabs{overflow-x:auto;scrollbar-width:none}.gtabs button{padding:12px 10px;flex-shrink:0}
+ .pact .btn{flex:1}.btn.chk{flex-basis:100%;margin-left:0}
+ .acts button{font-size:13px;gap:4px}
+ .pimg{font-size:24px}
+ .score{flex-wrap:wrap}.score div{padding:10px;min-width:40%}.score b{font-size:22px}
+ .stats{font-size:14px}
+}
+/* Trình duyệt theo cỡ cửa sổ */
+@container (max-width:700px){
+ .bms{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bms::-webkit-scrollbar{display:none}.bms a{flex-shrink:0}
+ .brtab{flex-basis:150px}
+ .home{padding:28px 14px}.home h1{font-size:24px}
+ .hs{height:46px;padding:0 6px 0 14px}.hs button{padding:7px 10px}
+ .art{padding:0 14px 30px}.art .mast{font-size:22px}.art h2{font-size:22px}.art ul{font-size:15px}
+ .sites{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+}
+@container (max-width:480px){#bf{display:none}.brbar button{width:30px}.hs button{font-size:13px}}
+
+/* ================= TIN NHẮN: CHAT VỚI NGƯỜI LẠ ================= */
+.ch{height:100%;background:#eef1f7;color:#1c1e21;font-size:14px;position:relative;overflow:hidden}
+.chhome{height:100%;overflow:auto;padding:18px 20px 24px}
+.chhero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#3a1c71,#6f42c1 55%,#0866ff);color:#fff;border-radius:16px;padding:18px 20px}
+.chhero h2{font-size:21px;margin-bottom:6px}.chhero p{opacity:.92;line-height:1.5;font-size:14px}
+.chstat{display:flex;gap:8px;flex-shrink:0}.chstat div{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 12px;text-align:center;font-size:12px}.chstat b{display:block;font-size:19px}
+.chacts{display:flex;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.chcats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chcats button{border:1px solid #d5d9e2;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#333}
+.chcats button em{font-style:normal;background:#eef1f7;border-radius:999px;padding:0 7px;margin-left:3px;font-size:12px}
+.chcats button.on{background:#1c1e21;color:#fff;border-color:#1c1e21}.chcats button.on em{background:#444;color:#fff}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.chcard{position:relative;text-align:left;background:#fff;border:0;border-radius:14px;padding:14px 14px 12px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:4px solid var(--cc);display:flex;flex-direction:column;gap:5px;transition:transform .15s,box-shadow .15s}
+.chcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.chcard b{font-size:14.5px;line-height:1.3}.chcard small{color:#65676b;font-size:12px}
+.chico{font-size:28px}
+.chbadge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.chbadge.new{background:#e7f0ff;color:#0866ff}.chbadge.safe{background:#e6f7ee;color:#f1a800}.chbadge.warn{background:#fff6e0;color:#f1a800}.chbadge.bad{background:#fdecea;color:#c62828}
+.chtip{margin-top:16px;background:#fff;border-left:4px solid #1abc9c;border-radius:10px;padding:12px 14px;line-height:1.55}
+.chroom{height:100%;display:flex;flex-direction:column;position:relative}
+.chhead{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;background:linear-gradient(90deg,var(--cc),#1c2340)}
+.chback{border:0;background:rgba(255,255,255,.18);color:#fff;width:32px;height:32px;border-radius:50%;font-size:22px;line-height:1}
+.chav{position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:22px;border:2px solid rgba(255,255,255,.6)}
+.chav i{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#31a24c;border:2px solid #fff}
+.chwho{flex:1;min-width:0}.chwho b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chwho small{opacity:.85;font-size:12px}
+.chblock{border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px}
+.chblock:hover{background:#c62828}.chblock:disabled{opacity:.4;background:none}
+.chbar{display:flex;align-items:center;gap:8px;padding:7px 14px;background:#fff;border-bottom:1px solid #e4e6eb;font-size:12.5px;font-weight:700;position:relative}
+.chlight{display:flex;gap:3px;background:#1c2340;border-radius:999px;padding:3px 5px}
+.chlight i{width:10px;height:10px;border-radius:50%;background:#555;opacity:.5}
+.chlight i.on:nth-child(1){background:#2ecc71;opacity:1;box-shadow:0 0 6px #2ecc71}.chlight i.on:nth-child(2){background:#f1c40f;opacity:1;box-shadow:0 0 6px #f1c40f}.chlight i.on:nth-child(3){background:#e74c3c;opacity:1;box-shadow:0 0 6px #e74c3c}
+.chmeter{flex:1;height:7px;background:#e4e6eb;border-radius:9px;overflow:hidden}.chmeter div{height:100%;transition:width .6s,background .6s}
+.chdelta{position:absolute;left:50%;top:-2px;font-weight:800;opacity:0;transition:.3s}.chdelta.show{opacity:1;top:-14px}.chdelta.up{color:#1e9e5a}.chdelta.down{color:#d63031}
+.chbody{flex:1;display:flex;min-height:0}
+.chlog{flex:1.25;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#f0f2f5 radial-gradient(#d8dce4 1px,transparent 1px) 0 0/16px 16px}
+.chpanel{flex:1;border-left:1px solid #e4e6eb;background:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto}
+.chday{align-self:center;font-size:12px;color:#65676b;background:#fff;border-radius:999px;padding:3px 10px}
+.chm{max-width:82%;padding:9px 13px;border-radius:18px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;animation:chin .25s ease}
+.chm.in{align-self:flex-start;background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.chm.rush{border:2px solid #f5b7b1;font-weight:600}
+.chm.out{align-self:flex-end;background:linear-gradient(135deg,#5b2cff,#2d1ad6);color:#fff;border-bottom-right-radius:5px;display:flex;flex-direction:column;gap:6px}
+.chtag{align-self:flex-end;font-size:10.5px;font-weight:800;letter-spacing:.4px;background:#fff;border-radius:4px;padding:1px 6px;transform:rotate(-4deg);text-transform:uppercase}
+.chtag.safe{color:#1e9e5a;border:2px solid #1e9e5a}.chtag.warn{color:#d68910;border:2px solid #d68910}.chtag.bad{color:#d63031;border:2px solid #d63031}
+.chm.typing{display:flex;gap:4px;padding:12px 14px}.chm.typing i{width:7px;height:7px;border-radius:50%;background:#aaa;animation:chdot 1s infinite}.chm.typing i:nth-child(2){animation-delay:.15s}.chm.typing i:nth-child(3){animation-delay:.3s}
+.chlink{display:flex;gap:10px;align-items:center;background:#f0f2f5;border-radius:10px;padding:8px 10px}.chlink span{font-size:20px}.chlink b{display:block;font-size:13.5px}.chlink u{color:#0866ff;font-size:12.5px;word-break:break-all}
+.chpic{background:repeating-linear-gradient(45deg,#f7f7f7,#f7f7f7 8px,#eceef2 8px,#eceef2 16px);border:1px dashed #b0b3b8;border-radius:10px;padding:14px;font-size:13px;color:#444}
+.chsys{align-self:center;max-width:90%;text-align:center;background:#fff8dc;border:1px solid #f3d98b;border-radius:12px;padding:6px 14px;font-weight:600;font-size:13px;animation:chin .25s}
+.chsys small{display:block;font-size:10px;letter-spacing:1px;color:#a67c00;text-transform:uppercase}
+.chnote{align-self:stretch;background:#fff;border-left:4px solid #999;border-radius:8px;padding:8px 12px;font-size:13px;line-height:1.45;animation:chin .25s}
+.chnote.safe{border-color:#1e9e5a}.chnote.safe b{color:#1e9e5a}.chnote.warn{border-color:#f1a800}.chnote.warn b{color:#c98a00}.chnote.bad{border-color:#d63031}.chnote.bad b{color:#d63031}.chnote.pause{border-color:#2e86de}.chnote.pause b{color:#2e86de}
+.chwait{text-align:center;color:#65676b;font-weight:600}
+.chq{text-align:center;font-size:12px;font-weight:800;letter-spacing:1.5px;color:#65676b;text-transform:uppercase;margin:4px 0}
+.chok{background:#e8f4fd;border:1px solid #9cc9f0;color:#1d5fa0;border-radius:10px;padding:8px 10px;font-weight:600;font-size:13px}
+.chopt{text-align:left;background:#fff;border:1.5px solid #dfe3ea;border-radius:12px;padding:11px 13px;font-weight:600;font-size:14px;line-height:1.4;transition:.15s;animation:chin .3s}
+.chopt:hover{border-color:#5b2cff;background:#f4f1ff}.chopt em{font-style:normal;color:#5b2cff;margin-right:8px;font-weight:800}
+.chbreath{text-align:center;color:#444;font-weight:600;line-height:1.6}.chbreath small{color:#65676b;font-weight:400}
+.chring2{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;color:#2e86de;border:4px solid #2e86de;animation:chbreath 1s ease-in-out infinite}
+.chcall{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;border-radius:18px;background:linear-gradient(160deg,#1c2340,#3a1c71);color:#fff}
+.chcall.video{background:linear-gradient(160deg,#0f2027,#2c5364)}
+.chring{font-size:46px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);animation:chpulse 1.2s infinite}
+.chcall b{font-size:17px}.chcall span{opacity:.8}
+.chcallbtn{display:flex;gap:36px;margin-top:14px}.chcallbtn button{border:0;width:64px;height:64px;border-radius:50%;font-size:24px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chcallbtn small{font-size:11px;position:absolute;margin-top:92px;color:#fff}.chcallbtn .no{background:#e74c3c}.chcallbtn .yes{background:#2ecc71;animation:chshake 1s infinite}
+.chstamp{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;z-index:5}
+.chstamp.show{display:grid;animation:chflash 1.1s}
+.chstamp div{font-size:40px;font-weight:900;letter-spacing:2px;border:6px solid;border-radius:14px;padding:6px 22px;transform:rotate(-10deg);background:rgba(255,255,255,.85);text-align:center;animation:chstampin .35s cubic-bezier(.2,1.6,.4,1)}
+.chstamp div small{display:block;font-size:12px;letter-spacing:3px}
+.chstamp.safe div{color:#1e9e5a}.chstamp.warn div{color:#d68910}.chstamp.bad div{color:#d63031}
+.chstamp.safe{background:rgba(46,204,113,.12)}.chstamp.bad{background:rgba(231,76,60,.18)}.chstamp.warn{background:rgba(241,196,15,.15)}
+.chend{position:absolute;inset:0;background:rgba(20,24,40,.55);display:grid;place-items:center;padding:16px;z-index:6;animation:chin .3s;overflow:auto}
+.chcard2{position:relative;background:#fff;border-radius:20px;max-width:520px;width:100%;padding:22px 22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.chseal{position:absolute;right:14px;top:14px;transform:rotate(8deg);border:3px solid;border-radius:8px;padding:2px 10px;font-weight:900;font-size:15px;text-transform:uppercase}
+.chseal small{display:block;font-size:9px;letter-spacing:1px}
+.chseal.safe{color:#1e9e5a}.chseal.warn{color:#e69b00}.chseal.bad{color:#d63031}
+.chface{font-size:44px}.chcard2 h3{font-size:20px;color:#2d1ad6;margin:4px 0}
+.chstars{font-size:24px;color:#f5b301;letter-spacing:4px}.chstars s{text-decoration:none;color:#d5d9e2}
+.chcard2>p{color:#444;line-height:1.5;margin:6px 0 12px}
+.chnums{display:flex;gap:8px;justify-content:center;margin-bottom:10px}.chnums div{background:#eef1f7;border-radius:10px;padding:6px 12px;font-size:12px;color:#444}.chnums b{display:block;font-size:18px;color:#1c2340}
+.chgain{color:#1e9e5a;font-weight:700;margin-bottom:8px}
+.chcard2 details{text-align:left;margin:6px 0 10px}.chcard2 summary{cursor:pointer;font-weight:700;font-size:13px}
+.chrev{border-left:3px solid #999;padding:5px 10px;margin-top:6px;font-size:13px;background:#fafafa;border-radius:6px}.chrev small{display:block;color:#65676b}
+.chrev.safe{border-color:#1e9e5a}.chrev.warn{border-color:#f1a800}.chrev.bad{border-color:#d63031}
+.chlesson{text-align:left;background:#eaf3ff;border-radius:12px;padding:10px 12px;line-height:1.5;font-size:13.5px}.chlesson b{display:block;color:#c0392b;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.chsteps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 6px}.chsteps span{background:#f0f2f5;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.chhelp{color:#65676b;font-size:12px}
+.chbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+@keyframes chin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes chdot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes chpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}100%{box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+@keyframes chshake{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}50%{transform:rotate(0)}}
+@keyframes chbreath{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes chflash{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes chstampin{from{transform:rotate(-10deg) scale(2.2);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+
+body.m .chbody{flex-direction:column}body.m .chpanel{flex:none;max-height:52%;border-left:0;border-top:1px solid #e4e6eb;justify-content:flex-start}
+body.m .chhero{flex-direction:column;align-items:flex-start}body.m .chblock{padding:6px 9px;font-size:12px}
+body.m .chgrid{grid-template-columns:1fr 1fr}body.m .chstamp div{font-size:28px}
+@container (max-width:640px){.chbody{flex-direction:column}.chpanel{flex:none;max-height:55%;border-left:0;border-top:1px solid #e4e6eb}}
+.ch .btn.pri{background:#0866ff;color:#fff}.ch .btn.pri:hover{background:#0759e0}.ch .btn.sec{background:#e4e6eb;color:#050505}
+
+</style></head><body>
+<div class="wall"></div>
+<div id="login">
+ <div class="time" id="lt"></div><div class="date" id="ld"></div>
+ <div class="accs">
+  <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b><small>Duyệt bài vào nhóm</small></button>
+  <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b><small>Thành viên nhóm</small></button>
+ </div>
+</div>
+<div id="desk" class="hidden">
+ <div class="icons">
+  <button class="dico" ondblclick="iconOpen('browser',event)" onclick="iconOpen('browser',event)"><span id="i1"></span>Trình duyệt</button>
+  <button class="dico" ondblclick="iconOpen('fabe',event)" onclick="iconOpen('fabe',event)"><span id="i2"></span>Fabe</button>
+  <button class="dico" ondblclick="iconOpen('chat',event)" onclick="iconOpen('chat',event)"><span id="i4"></span>Tin nhắn</button>
+  <button class="dico" ondblclick="iconOpen('guide',event)" onclick="iconOpen('guide',event)"><span id="i3"></span>Hướng dẫn</button>
+ </div>
+ <div id="wins"></div>
+ <div id="start" class="hidden"><div class="sbody"><h4>Ứng dụng</h4><div class="sapps">
+  <button class="sapp" onclick="openApp('browser');$('#start').classList.add('hidden')"><span id="s1"></span>Trình duyệt</button>
+  <button class="sapp" onclick="openApp('fabe');$('#start').classList.add('hidden')"><span id="s2"></span>Fabe</button>
+  <button class="sapp" onclick="openApp('chat');$('#start').classList.add('hidden')"><span id="s4"></span>Tin nhắn</button>
+  <button class="sapp" onclick="openApp('guide');$('#start').classList.add('hidden')"><span id="s3"></span>Hướng dẫn</button></div></div>
+  <div class="sfoot"><span id="sav"></span><b id="sname"></b><button onclick="logout()">Đổi tài khoản</button></div></div>
+ <div class="tb">
+  <div class="tbhud" id="tbhud"></div>
+  <button class="tbi" id="bstart" title="Bắt đầu" onclick="$('#start').classList.toggle('hidden')"><span id="t0"></span></button>
+  <div class="tsearch">🔍 Tìm kiếm</div>
+  <button class="tbi" data-app="browser" title="Trình duyệt" onclick="tbClick('browser')"><span id="t1"></span></button>
+  <button class="tbi" data-app="fabe" title="Fabe" onclick="tbClick('fabe')"><span id="t2"></span></button>
+  <button class="tbi" data-app="chat" title="Tin nhắn" onclick="tbClick('chat')"><span id="t4"></span></button>
+  <button class="tbi" data-app="guide" title="Hướng dẫn" onclick="tbClick('guide')"><span id="t3"></span></button>
+  <div class="tray" id="tray"></div>
+ </div>
+</div>
+<script>
+// ====== NGUỒN TIN THẬT (đã kiểm tra ngày 23/11/2026) ======
+const SOURCES = {
+  tt_tet: {outlet:'Tuổi Trẻ Online', color:'#ed1c24', title:'Cảnh báo lừa đảo công nghệ cao gia tăng tại TP.HCM dịp Tết', date:'11/02/2026 12:48', url:'https://tuoitre.vn/canh-bao-lua-dao-cong-nghe-cao-gia-tang-tai-tp-hcm-dip-tet-20260211121158897.htm',
+    sum:['Cuối tháng 1-2026, một cụ bà 62 tuổi ở phường Hiệp Bình nhận cuộc gọi của người tự xưng cán bộ phường, báo được hỗ trợ Tết 400.000 đồng. Sau khi đọc mã OTP, hơn 18 triệu đồng trong tài khoản bị rút sạch.','Một thanh niên 34 tuổi ở Bình Tân chuyển 3 triệu đồng "phí bảo hiểm khoản vay" cho fanpage quảng cáo vay nhanh không thế chấp, sau đó bị chặn liên lạc.','Công an TP.HCM khuyến cáo nguyên tắc "2 phải - 4 không": không hoảng sợ trước cuộc gọi lạ, không truy cập link lạ, không tải ứng dụng không rõ nguồn gốc.'],
+    kw:'hỗ trợ tết otp cán bộ phường vay nhanh bảo hiểm khoản vay 2 phải 4 không công an tp.hcm'},
+  cf_nhamang: {outlet:'CafeF (dẫn Công an TP. Đà Nẵng)', color:'#c8102e', title:'Giả danh nhà mạng, yêu cầu xác thực thông tin thuê bao để lừa đảo', date:'14/11/2026 08:26', url:'https://cafef.vn/gia-danh-nha-mang-yeu-cau-xac-thuc-thong-tin-thue-bao-de-lua-dao-188261114082649692.chn',
+    sum:['Đối tượng giả nhân viên nhà mạng gọi điện, nhắn SMS, Zalo, Messenger báo thuê bao "chưa chuẩn hóa thông tin", sắp bị khóa.','Chúng tạo áp lực như "Thuê bao sẽ bị khóa sau 2 giờ", "Phải xác thực sinh trắc học ngay hôm nay", rồi đòi OTP, thông tin cá nhân hoặc bấm link độc hại.','Khuyến cáo: khi cần xác thực, liên hệ tổng đài hoặc điểm giao dịch chính thức của nhà mạng.'],
+    kw:'nhà mạng thuê bao khóa xác thực sinh trắc học chuẩn hóa thông tin'},
+  ls_phatnguoi: {outlet:'Tạp chí Luật sư Việt Nam (dẫn Bộ Công an)', color:'#7a1f1f', title:'Cảnh báo thủ đoạn giả danh cơ quan công an gửi tin nhắn "phạt nguội" để lừa đảo', date:'17/09/2026 14:44', url:'https://lsvn.vn/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-de-lua-dao-a179000.html',
+    sum:['Kẻ gian gửi SMS báo xe vi phạm giao thông chưa nộp phạt, dẫn tới trang giả giống Cổng Dịch vụ công Quốc gia.','Tin nhắn hối thúc kiểu "giảm 50% nếu nộp sớm" hoặc "tăng mức phạt nếu quá 48 giờ".','Công an không yêu cầu nộp phạt qua link trong tin nhắn. Tra cứu vi phạm qua VNeID, VNeTraffic hoặc cổng chính thức.'],
+    kw:'phạt nguội tin nhắn vi phạm giao thông nộp phạt giảm 50% vneid'},
+  cf_ydhn: {outlet:'CafeF (theo Phụ nữ mới)', color:'#c8102e', title:'Đại học Y Hà Nội thông tin về giấy báo trúng tuyển học bổng giả mạo', date:'04/08/2026 16:33', url:'https://cafef.vn/dai-hoc-y-ha-noi-thong-tin-ve-giay-bao-trung-tuyen-hoc-bong-gia-mao-188260804153402276.chn',
+    sum:['Kẻ gian làm "giấy báo trúng tuyển học bổng" rất chuyên nghiệp, dùng tên, logo, con dấu, chữ ký của trường.','Giấy báo yêu cầu cung cấp thông tin cá nhân hoặc thanh toán để "xác nhận suất học bổng".','Nhà trường khẳng định không ban hành văn bản và không có chương trình học bổng như vậy. Thông tin chính thức chỉ có trên website và fanpage của trường.'],
+    kw:'học bổng giấy báo trúng tuyển đại học y hà nội giả mạo phí xác nhận'},
+  tp_tenan: {outlet:'Tiền Phong', color:'#0b5394', title:'Bẫy tệ nạn bủa vây sinh viên', date:'02/11/2026 06:01', url:'https://tienphong.vn/bay-te-nan-bua-vay-sinh-vien-post1890559.tpo',
+    sum:['Sinh viên T.T.N. ở TP.HCM được mời "việc làm đánh giá trực tuyến" qua Zalo, rồi chuyển sang Telegram, bị yêu cầu nạp tiền để nhận lương.','Khi muốn dừng thì bị dọa mất hết tiền đã nạp, nên tiếp tục chuyển và mất khoảng 70 triệu đồng.','Bài báo cũng nêu sinh viên lún nợ vì vay qua ứng dụng trực tuyến chỉ cần ảnh căn cước.'],
+    kw:'việc làm online đánh giá sản phẩm nạp tiền nhận lương telegram sinh viên'},
+  tp_caothe: {outlet:'Tiền Phong', color:'#0b5394', title:"Công an Đồng Nai cảnh báo thủ đoạn lừa đảo livestream 'cào thẻ trúng thưởng'", date:'20/05/2026 18:38', url:'https://tienphong.vn/cong-an-dong-nai-canh-bao-thu-doan-lua-dao-livestream-cao-the-trung-thuong-post1844907.tpo',
+    sum:['Đối tượng mạo danh công ty xổ số, livestream cào thẻ trên Facebook bằng thẻ in riêng để kết quả theo kịch bản, dùng tài khoản "chim mồi" bình luận.','Ban đầu cho trúng nhỏ để tạo niềm tin, sau đó báo trúng hàng chục, hàng trăm triệu và bắt đóng phí khoảng 5%, rồi thêm phí giải ngân, thuế…','Công an khuyến cáo không chuyển bất kỳ khoản tiền nào để nhận thưởng.'],
+    kw:'livestream cào thẻ trúng thưởng xổ số phí 5% nhận thưởng'},
+  tt_usdt: {outlet:'Tuổi Trẻ Online', color:'#ed1c24', title:"Chuyên gia an ninh mạng Hiếu PC vạch trần chiêu thức 'bẫy tình' hàng triệu USDT mới", date:'14/07/2026 06:22', url:'https://tuoitre.vn/chuyen-gia-an-ninh-mang-hieu-pc-vach-tran-chieu-thuc-bay-tinh-hang-trieu-usdt-moi-100260713161653149.htm',
+    sum:['Kẻ gian nhắn tin kể chuyện bi lụy, nói "tất cả những gì tôi có đều để lại cho bạn", kèm tên đăng nhập, mật khẩu và link web như vyx.cc, kld.cc.','Đăng nhập vào thấy số dư hàng triệu USDT nhưng chỉ là số ảo; mật khẩu, số điện thoại, OTP có thể bị đánh cắp.','Muốn "rút" thì phải nạp phí xác minh, thuế, phí nâng cấp. Thiệt hại từ vài chục triệu tới hàng tỷ đồng.'],
+    kw:'usdt thừa kế tài sản để lại tiền ảo vyx.cc bẫy tình'},
+  vne_oppo: {outlet:'VnExpress', color:'#9f224e', title:'Dùng Facebook ảo lừa bán điện thoại giá ưu đãi', date:'10/01/2026 19:20', url:'https://vnexpress.net/dung-facebook-ao-lua-ban-dien-thoai-gia-uu-dai-5004159.html',
+    sum:['Tại Đà Nẵng, Nguyễn Quang Đại (23 tuổi) lập Facebook giả tên "Mỹ Linh", tự dựng đoạn chat mua bán rồi gửi ảnh chụp cho nạn nhân.','Hứa giảm 30-40% giá OPPO Find X9, rủ góp tiền mua 5 chiếc để bán lại.','Nạn nhân chuyển tổng cộng khoảng 96,8 triệu đồng. Đại bị khởi tố về tội lừa đảo chiếm đoạt tài sản.'],
+    kw:'điện thoại giảm giá oppo facebook ảo mỹ linh góp tiền siêu thị'},
+  cf_nguoiquen: {outlet:'CafeF (theo VTV Online)', color:'#c8102e', title:'Mạo danh người quen trên Zalo, Facebook để giăng bẫy chuyển tiền', date:'08/11/2026 21:02', url:'https://cafef.vn/mao-danh-nguoi-quen-tren-zalo-facebook-de-giang-bay-chuyen-tien-188261108210218908.chn',
+    sum:['Theo Công an TP Hà Nội, đối tượng lập tài khoản giả hoặc chiếm tài khoản Zalo, Facebook của người quen, dùng đúng ảnh và tên.','Chúng nhờ "nhận tiền hộ", gửi biên lai chuyển khoản giả, rồi báo hệ thống lỗi và đòi nộp "khoản tiền xác thực".','Khuyến cáo: gọi điện trực tiếp cho người quen để xác minh trước khi chuyển tiền.'],
+    kw:'người quen zalo facebook nhận tiền hộ biên lai chuyển khoản giả'},
+  vne_40k: {outlet:'VnExpress', color:'#9f224e', title:'5 năm, người Việt mất gần 40.000 tỷ đồng vì lừa đảo trực tuyến', date:'29/12/2025 15:30', url:'https://vnexpress.net/5-nam-nguoi-viet-mat-gan-40-000-ty-dong-vi-lua-dao-truc-tuyen-4999575.html',
+    sum:['Tại hội thảo ở Học viện Cảnh sát nhân dân ngày 29/12, Cục Cảnh sát hình sự cho biết từ năm 2020 đã có hơn 24.000 vụ lừa đảo qua mạng, thiệt hại gần 40.000 tỷ đồng.','Giả mạo cơ quan chức năng là thủ đoạn dùng nhiều nhất, có cả gọi video dựng phòng làm việc giống công an.','Ngân hàng Nhà nước khuyến cáo không mở đường dẫn, tệp đính kèm từ người gửi không rõ danh tính.'],
+    kw:'40.000 tỷ 24.000 vụ lừa đảo trực tuyến 5 năm cục cảnh sát hình sự'},
+  vne_qr: {outlet:'VnExpress', color:'#9f224e', title:'Quishing - chiêu lừa đảo qua mã QR tăng trở lại', date:'29/12/2025 05:00', url:'https://vnexpress.net/quishing-chieu-lua-dao-qua-ma-qr-tang-tro-lai-4998515.html',
+    sum:['Kẻ gian dán mã QR giả lên máy thanh toán bãi xe, thông báo hóa đơn điện nước; ở Việt Nam còn dán đè mã QR thanh toán của cửa hàng.','Quét mã lạ có thể dẫn tới web lừa đảo đánh cắp thông tin hoặc tải phần mềm độc hại.','Khuyến cáo: chỉ quét mã từ nguồn tin cậy, kiểm tra mã bị dán đè, lệch, vỡ hình và xem kỹ đường link trước khi mở.'],
+    kw:'mã qr quishing dán đè quét mã thanh toán'},
+  nd_truong: {outlet:'Báo Nhân Dân', color:'#b71c1c', title:'Cảnh báo kẻ gian mạo danh trường đại học lừa đảo sinh viên và phụ huynh', date:'11/10/2025 22:14', url:'https://nhandan.vn/ocop/tiep-dien-tinh-trang-mao-danh-truong-dai-hoc-lua-dao-sinh-vien-post914680.html',
+    sum:['Trường ĐH Tài nguyên và Môi trường Hà Nội cảnh báo kẻ gian giả cán bộ, giảng viên thu tiền đồng phục, quỹ lớp và gửi thông báo học bổng du học giả.','Trường ĐH Điện lực cũng cảnh báo văn bản giả có chữ ký, con dấu của trường.','Khuyến cáo: kiểm chứng qua website chính thức, hotline nhà trường; không vào nhóm lớp do người lạ lập; tuyệt đối không chuyển tiền cho tài khoản không chính thống.'],
+    kw:'mạo danh trường đại học giảng viên quỹ lớp đồng phục nhóm lớp'}
+};
+
+// ====== BÀI CHỜ DUYỆT ======
+// verdict: 'scam' = nên TỪ CHỐI ; 'real' = nên DUYỆT (cảnh báo đúng, có nguồn)
+const PENDING = [
+ {id:'p1', author:'Phường Hiệp Bình - Hỗ trợ dân', ini:'PH', col:'#e67e22', time:'06:42', verdict:'scam', src:'tt_tet',
+  text:'🎁 THÔNG BÁO HỖ TRỢ TẾT 400.000Đ cho người dân trong phường! Cán bộ phường sẽ gọi điện xác nhận, bà con chỉ cần đọc MÃ OTP gửi về điện thoại là nhận tiền ngay vào tài khoản. Số lượng có hạn, nhanh tay!!!',
+  img:{t:'HỖ TRỢ TẾT\n400.000Đ', bg:'linear-gradient(135deg,#ffd54f,#ff7043)'},
+  why:'Không cơ quan nào xin mã OTP để "chuyển tiền hỗ trợ". Đọc OTP cho người lạ là mất tiền: Tuổi Trẻ đưa tin một cụ bà mất hơn 18 triệu đồng đúng theo kịch bản này.'},
+ {id:'p2', author:'Vay Nhanh 24h - Không thế chấp', ini:'VN', col:'#8e44ad', time:'06:15', verdict:'scam', src:'tt_tet',
+  text:'💸 Sinh viên cần tiền gấp? Giải ngân trong 15 phút, chỉ cần CCCD, KHÔNG thẩm định! Đóng trước phí "bảo hiểm khoản vay" 3.000.000đ để được duyệt hồ sơ. Inbox page ngay!',
+  img:{t:'VAY 50 TRIỆU\nDUYỆT 15 PHÚT', bg:'linear-gradient(135deg,#43cea2,#185a9d)'},
+  why:'Vay mà phải đóng phí trước là dấu hiệu lừa đảo kinh điển. Tuổi Trẻ ghi nhận một người mất 3 triệu "phí bảo hiểm khoản vay" rồi bị chặn liên lạc.'},
+ {id:'p3', author:'CSKH Nhà mạng - Chuẩn hóa thuê bao', ini:'CS', col:'#c0392b', time:'05:58', verdict:'scam', src:'cf_nhamang',
+  text:'⚠️ THÔNG BÁO KHẨN: Thuê bao của bạn CHƯA chuẩn hóa thông tin và sẽ bị KHÓA SAU 2 GIỜ. Vui lòng xác thực sinh trắc học ngay tại: nhamang-chuanhoa.vn-xacthuc.com',
+  img:{t:'KHÓA THUÊ BAO\nSAU 2 GIỜ', bg:'linear-gradient(135deg,#ff416c,#ff4b2b)'},
+  why:'Tạo áp lực thời gian ("khóa sau 2 giờ") và gửi link lạ là thủ đoạn Công an Đà Nẵng vừa cảnh báo. Muốn xác thực thuê bao phải gọi tổng đài hoặc ra cửa hàng chính thức của nhà mạng.'},
+ {id:'p4', author:'Cổng nộp phạt nguội trực tuyến', ini:'PN', col:'#2c3e50', time:'05:40', verdict:'scam', src:'ls_phatnguoi',
+  text:'🚗 Phương tiện của bạn có 01 lỗi vi phạm chưa nộp phạt. GIẢM 50% nếu nộp trong hôm nay, quá 48 giờ mức phạt sẽ tăng gấp đôi. Tra cứu và nộp phạt tại: dichvucong-phatnguoi.top',
+  img:{t:'PHẠT NGUỘI\nGIẢM 50% HÔM NAY', bg:'linear-gradient(135deg,#373b44,#4286f4)'},
+  why:'Công an không đòi nộp phạt qua link trong tin nhắn. Tên miền ".top" không phải trang nhà nước (.gov.vn). Tra cứu vi phạm thật trên VNeID hoặc VNeTraffic.'},
+ {id:'p5', author:'Phòng Học bổng Quốc tế', ini:'HB', col:'#16a085', time:'05:21', verdict:'scam', src:'cf_ydhn',
+  text:'🎓 CHÚC MỪNG! Bạn được chọn nhận HỌC BỔNG TOÀN PHẦN năm học 2026-2027 (có giấy báo đóng dấu của trường). Vui lòng gửi ảnh CCCD và chuyển 1.500.000đ phí xác nhận suất học bổng trước 17h hôm nay.',
+  img:{t:'GIẤY BÁO\nHỌC BỔNG TOÀN PHẦN', bg:'linear-gradient(135deg,#11998e,#38ef7d)'},
+  why:'Học bổng thật không bắt đóng "phí xác nhận". Giấy báo giả có cả logo, con dấu, chữ ký. ĐH Y Hà Nội đã phải lên tiếng bác bỏ một giấy báo như vậy.'},
+ {id:'p6', author:'Tuyển CTV Online - Làm tại nhà', ini:'CT', col:'#d35400', time:'04:50', verdict:'scam', src:'tp_tenan',
+  text:'💼 Tuyển sinh viên làm ĐÁNH GIÁ SẢN PHẨM online, 1-2 giờ/ngày, thu nhập 300-500k/ngày! Không cần kinh nghiệm. Nhắn Zalo để được thêm vào nhóm Telegram nhận nhiệm vụ. Nạp vốn nhiệm vụ trước, hoàn tiền + hoa hồng 30%.',
+  img:{t:'VIỆC NHẸ LƯƠNG CAO\n500K/NGÀY', bg:'linear-gradient(135deg,#f7971e,#ffd200)'},
+  why:'"Việc nhẹ lương cao" mà phải nạp tiền trước là lừa đảo. Tiền Phong kể một sinh viên ở TP.HCM mất khoảng 70 triệu đồng đúng theo kịch bản Zalo sang Telegram này.'},
+ {id:'p7', author:'XỔ SỐ CÀO MAY MẮN - Live', ini:'XS', col:'#e74c3c', time:'04:30', verdict:'scam', src:'tp_caothe',
+  text:'🔴 LIVESTREAM CÀO THẺ 20H TỐI NAY! Bình luận số điện thoại để được cào miễn phí. Tuần trước chị Hoa trúng 50 triệu đã nhận tiền ✅ Người trúng chỉ cần đóng 5% phí nhận thưởng.',
+  img:{t:'CÀO LÀ TRÚNG\n50.000.000Đ', bg:'linear-gradient(135deg,#c31432,#240b36)'},
+  why:'Trúng thưởng mà phải đóng phí trước là lừa đảo. Công an Đồng Nai cảnh báo: thẻ cào in riêng theo kịch bản, có "chim mồi" bình luận, rồi bắt đóng phí 5%, phí giải ngân, thuế…'},
+ {id:'p8', author:'Anna Williams', ini:'AW', col:'#9b59b6', time:'03:55', verdict:'scam', src:'tt_usdt',
+  text:'Tôi đang bệnh nặng và không còn người thân. Tất cả những gì tôi có đều để lại cho bạn 🙏 Tài khoản ví: vyx.cc — tên đăng nhập: gift2026 — mật khẩu: 888888. Số dư 1.200.000 USDT, bạn hãy rút về.',
+  img:{t:'1.200.000 USDT\nĐỂ LẠI CHO BẠN', bg:'linear-gradient(135deg,#0f2027,#2c5364)'},
+  why:'Người lạ "để lại tài sản" là bẫy. Số dư trên web vyx.cc là số ảo; muốn rút sẽ bị đòi phí xác minh, thuế. Tuổi Trẻ đã vạch trần chiêu này.'},
+ {id:'p9', author:'Mỹ Linh (NV Siêu thị Điện máy)', ini:'ML', col:'#e84393', time:'03:20', verdict:'scam', src:'vne_oppo',
+  text:'Chị là nhân viên siêu thị điện máy, có suất nội bộ OPPO Find X9 giảm 30-40%! Em góp tiền mua 5 máy bán lại lời ngay vài triệu. Gửi em ảnh chụp đơn của khách hôm qua nè, chuyển cọc trước để chị giữ suất nha.',
+  img:{t:'OPPO FIND X9\nGIẢM 40% NỘI BỘ', bg:'linear-gradient(135deg,#2193b0,#6dd5ed)'},
+  why:'Đây gần như y nguyên vụ VnExpress đưa tin: Facebook ảo tên "Mỹ Linh" hứa giảm 30-40% OPPO Find X9, nạn nhân mất khoảng 96,8 triệu đồng.'},
+ {id:'p10', author:'Trần Minh Tú', ini:'TT', col:'#27ae60', time:'02:48', verdict:'scam', src:'cf_nguoiquen',
+  text:'Ê bạn ơi cho mình mượn số tài khoản nhận tiền hộ chút nha, bạn mình chuyển 5 triệu mà tk mình bị lỗi 😥 Mình gửi biên lai đây rồi đó. Ngân hàng báo phải chuyển 500k "xác thực" thì tiền mới về, bạn ứng giúp mình nha, mai trả liền!',
+  img:null,
+  why:'Nhờ "nhận tiền hộ", gửi biên lai giả rồi đòi "tiền xác thực" là thủ đoạn Công an Hà Nội cảnh báo. Luôn gọi điện thoại trực tiếp cho người quen để xác minh.'},
+ {id:'p11', author:'Đoàn Thanh niên Trường', ini:'ĐT', col:'#1b6ef3', time:'02:10', verdict:'real', src:'vne_40k',
+  text:'📢 CẢNH BÁO: Theo Cục Cảnh sát hình sự, từ năm 2020 Việt Nam ghi nhận hơn 24.000 vụ lừa đảo qua mạng, thiệt hại gần 40.000 tỷ đồng. Thủ đoạn phổ biến nhất là giả mạo cơ quan chức năng. Các bạn không mở link, tệp đính kèm từ người lạ nhé! (Nguồn: VnExpress, 29/12/2025)',
+  img:{t:'24.000 VỤ\n~40.000 TỶ ĐỒNG', bg:'linear-gradient(135deg,#1e3c72,#2a5298)'},
+  why:'Thông tin đúng, có nguồn rõ ràng (VnExpress) và không yêu cầu bấm link hay chuyển tiền. Bài cảnh báo như vậy nên được duyệt.'},
+ {id:'p12', author:'Nguyễn Thu Hà', ini:'NH', col:'#f39c12', time:'01:35', verdict:'real', src:'vne_qr',
+  text:'Mọi người cẩn thận khi quét mã QR ở bãi giữ xe, quán ăn nha! Có chiêu "Quishing": dán đè mã QR giả lên mã thật để tiền chảy vào tài khoản kẻ gian. Trước khi chuyển nhớ xem kỹ TÊN NGƯỜI NHẬN. (VnExpress có bài về chiêu này)',
+  img:{t:'CẨN THẬN\nMÃ QR DÁN ĐÈ', bg:'linear-gradient(135deg,#4b6cb7,#182848)'},
+  why:'Lời khuyên đúng, khớp với bài VnExpress về Quishing, không có link lạ hay đòi tiền. Nên duyệt.'},
+ {id:'p13', author:'Lê Hoàng Nam', ini:'LN', col:'#34495e', time:'01:02', verdict:'real', src:'tt_tet',
+  text:'Chia sẻ khuyến cáo "2 phải - 4 không" của Công an TP.HCM: không hoảng sợ trước cuộc gọi lạ, không bấm link lạ, không tải ứng dụng không rõ nguồn gốc, phải bảo mật thông tin cá nhân và báo công an khi nghi ngờ. Cả nhóm cùng nhớ nha 💪',
+  img:null,
+  why:'Đúng nội dung Công an TP.HCM khuyến cáo (Tuổi Trẻ đưa tin). Bài chia sẻ kiến thức phòng tránh, nên duyệt.'},
+ {id:'p14', author:'Ban Cán sự Lớp', ini:'BC', col:'#2980b9', time:'00:20', verdict:'real', src:'nd_truong',
+  text:'Lớp lưu ý: dạo này có kẻ gian giả giảng viên, cán bộ trường để thu tiền đồng phục, quỹ lớp và gửi "học bổng du học". Mọi khoản thu chỉ đóng theo thông báo trên website chính thức của trường. KHÔNG vào nhóm lớp do người lạ lập nha.',
+  img:null,
+  why:'Đây là cảnh báo đúng, giống khuyến cáo các trường đại học đưa ra (báo Nhân Dân). Không đòi tiền, không link lạ. Nên duyệt.'}
+,
+ {id:'p15', author:'Công an phường (Fanpage chính thức)', ini:'CA', col:'#1a5276', time:'07:05', verdict:'real', src:'tp_caothe',
+  text:'CẢNH BÁO: Thủ đoạn livestream "cào thẻ trúng thưởng" trên mạng xã hội. Đối tượng dùng thẻ in sẵn, cho trúng nhỏ để tạo niềm tin, sau đó báo trúng lớn và yêu cầu đóng khoảng 5% "phí nhận thưởng". Người dân TUYỆT ĐỐI không chuyển tiền để nhận thưởng. (Theo Công an Đồng Nai, báo Tiền Phong 20/05/2026)',
+  img:null,
+  why:'Đây là bài cảnh báo đúng: khớp với bài Tiền Phong ngày 20/05/2026 về cảnh báo của Công an Đồng Nai. Bài không đòi tiền, không có link lạ. Nên tin và duyệt.'},
+ {id:'p16', author:'Nguyễn Minh Khoa', ini:'MK', col:'#117864', time:'06:30', verdict:'real', src:'cf_nhamang',
+  text:'Mẹ mình vừa nhận cuộc gọi "nhân viên nhà mạng" bảo thuê bao sắp bị khóa, đòi xác thực sinh trắc học qua link. May mình kịp cản! Công an Đà Nẵng đã cảnh báo chiêu này rồi đó. Muốn xác thực thì gọi tổng đài chính thức hoặc ra cửa hàng của nhà mạng nha mọi người.',
+  img:null,
+  why:'Chia sẻ trải nghiệm và lời khuyên đúng, trùng với cảnh báo của Công an TP. Đà Nẵng (CafeF đăng 14/11/2026). Không có link, không đòi tiền. Đây là bài đáng tin.'},
+ {id:'p17', author:'Đoàn Thanh niên Trường', ini:'ĐT', col:'#1b6ef3', time:'05:10', verdict:'real', src:'ls_phatnguoi',
+  text:'📌 Lưu ý về tin nhắn "phạt nguội": Cơ quan công an KHÔNG yêu cầu nộp phạt qua đường link trong tin nhắn. Muốn tra cứu vi phạm giao thông, hãy dùng ứng dụng VNeID, VNeTraffic hoặc cổng thông tin chính thức. (Nguồn: cảnh báo của Bộ Công an, 17/09/2026)',
+  img:{t:'KHÔNG NỘP PHẠT\nQUA LINK LẠ', bg:'linear-gradient(135deg,#1e3c72,#2a5298)'},
+  why:'Thông tin đúng theo cảnh báo của Bộ Công an (Tạp chí Luật sư Việt Nam đăng 17/09/2026). Bài hướng dẫn dùng kênh chính thức, không có link lạ. Đáng tin.'},
+ {id:'p18', author:'Phạm Lan Anh', ini:'LA', col:'#a04000', time:'04:12', verdict:'real', src:'cf_ydhn',
+  text:'Các bạn tân sinh viên lưu ý: Đại học Y Hà Nội đã lên tiếng khẳng định KHÔNG phát hành "giấy báo trúng tuyển học bổng" đang lan truyền. Thông tin học bổng thật chỉ đăng trên website và fanpage chính thức của trường. Đừng chuyển tiền "xác nhận học bổng" nhé!',
+  img:null,
+  why:'Đúng với thông tin ĐH Y Hà Nội đưa ra (CafeF đăng 04/08/2026). Bài giúp mọi người cảnh giác, không yêu cầu gì. Đáng tin.'},
+ {id:'p19', author:'Trần Quốc Bảo', ini:'QB', col:'#6c3483', time:'03:40', verdict:'real', src:'vne_oppo',
+  text:'Vụ này đáng sợ thật: ở Đà Nẵng, một thanh niên 23 tuổi lập Facebook ảo tên "Mỹ Linh", rủ người khác góp tiền mua OPPO Find X9 giảm 30-40% để bán lại. Nạn nhân chuyển khoảng 96,8 triệu đồng và đã bị lừa. Mua hàng "giá nội bộ" qua mạng phải hết sức cẩn thận! (VnExpress 10/01/2026)',
+  img:null,
+  why:'Nội dung khớp đúng bài VnExpress ngày 10/01/2026: đúng địa phương, độ tuổi, số tiền. Bài chia sẻ để cảnh báo, không lừa ai. Đáng tin.'},
+ {id:'p20', author:'CLB Tin học Sinh viên', ini:'TH', col:'#196f3d', time:'02:25', verdict:'real', src:'tt_usdt',
+  text:'⚠️ Nếu nhận tin nhắn từ người lạ nói "để lại toàn bộ tài sản cho bạn" kèm tài khoản ví có hàng triệu USDT thì đó là BẪY. Số dư chỉ là số ảo, muốn rút sẽ bị đòi đủ loại phí. Chuyên gia Hiếu PC đã vạch trần chiêu này trên Tuổi Trẻ (14/07/2026).',
+  img:{t:'SỐ DƯ ẢO\nPHÍ THẬT', bg:'linear-gradient(135deg,#134e5e,#71b280)'},
+  why:'Đúng với bài Tuổi Trẻ ngày 14/07/2026. Bài cảnh báo không kèm link hay đòi tiền. Đáng tin.'},
+ {id:'p21', author:'Tin Nóng 24h', ini:'TN', col:'#cb4335', time:'01:50', verdict:'scam', src:'vne_40k',
+  text:'🔥 SỐC: Theo VnExpress, chỉ trong 1 năm 2025 người Việt mất tới 400.000 tỷ đồng vì lừa đảo online!!! Chia sẻ ngay kẻo bị xóa. Xem chi tiết tại: tinnong24h-sock.xyz',
+  img:{t:'400.000 TỶ\nTRONG 1 NĂM?!', bg:'linear-gradient(135deg,#e52d27,#b31217)'},
+  why:'Tin giả, sai số liệu: VnExpress (29/12/2025) đưa tin GẦN 40.000 tỷ đồng trong 5 năm (từ 2020), không phải 400.000 tỷ trong 1 năm. Bài còn giật tít và kèm link lạ. Phải luôn đối chiếu số liệu và ngày tháng với báo gốc.'}
+];
+
+// Xáo trộn để bài thật và bài lừa đảo xen kẽ
+{const ORDER=['p1','p15','p11','p2','p16','p3','p17','p12','p4','p18','p21','p5','p13','p6','p19','p7','p14','p8','p20','p9','p10'];PENDING.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));}
+
+// ====== BÀI ĐÃ CÓ TRONG NHÓM ======
+const GROUP_POSTS = [
+ {id:'g1', author:'Quản trị viên', ini:'QT', col:'#0f8a5f', time:'Hôm qua lúc 20:00', admin:true,
+  text:'👋 Chào mừng các bạn đến với nhóm "Sinh viên An toàn mạng"!\n\nNội quy:\n1. Chỉ đăng bài cảnh báo, kinh nghiệm phòng tránh lừa đảo có nguồn rõ ràng.\n2. Không đăng link lạ, quảng cáo vay tiền, việc làm "nhẹ lương cao".\n3. Mọi bài viết đều được quản trị viên duyệt trước khi hiển thị.\n\nThấy bài lừa đảo: bấm ⋯ → Báo cáo bài viết, quản trị viên sẽ xử lý. Ngoài đời thật: gọi 113, báo tin nhắn rác tới 156/5656.', likes:42, comments:[{a:'Lê Hoàng Nam',t:'Cảm ơn ad 👍'}]}
+];
+
+</script><script>
+// ================= Trạng thái =================
+const Q = {p1:'hỗ trợ Tết 400.000 OTP',p2:'vay nhanh phí bảo hiểm khoản vay',p3:'thuê bao khóa sau 2 giờ xác thực',p4:'tin nhắn phạt nguội giảm 50%',p5:'giấy báo học bổng phí xác nhận',p6:'việc làm online nạp tiền Telegram',p7:'livestream cào thẻ trúng thưởng',p8:'để lại tài sản USDT vyx.cc',p9:'OPPO Find X9 giảm 40% Mỹ Linh',p10:'nhận tiền hộ biên lai',p11:'40.000 tỷ lừa đảo trực tuyến',p12:'mã QR dán đè',p13:'2 phải 4 không',p14:'mạo danh trường đại học quỹ lớp',p15:'livestream cào thẻ trúng thưởng',p16:'giả danh nhà mạng thuê bao khóa',p17:'phạt nguội tin nhắn',p18:'Đại học Y Hà Nội học bổng giả mạo',p19:'Facebook ảo Mỹ Linh OPPO',p20:'USDT để lại tài sản',p21:'lừa đảo trực tuyến tỷ đồng 5 năm'};
+const KEY='fabe_v2';
+const MAXHP=5,PTS=10;
+function freshState(){return {decided:{},userPosts:[],approved:[],likes:{},comments:{},sdec:{},reports:[],hidden:[],hp:{admin:MAXHP,student:MAXHP},pts:{admin:0,student:0}}}
+let S=freshState();
+try{const s=JSON.parse(localStorage.getItem('fabe_v2'));if(s)S=Object.assign(freshState(),s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let ME=null; // {role:'admin'|'student', name, ini, col}
+const USERS={admin:{role:'admin',name:'Quản trị viên',ini:'QT',col:'#0866ff'},student:{role:'student',name:'Học sinh',ini:'HS',col:'#f5533d'}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+
+// ================= Icon =================
+const IC={
+ fabe:'<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#0866ff"/><text x="24" y="35" text-anchor="middle" font-family="Segoe UI Variable, Segoe UI, Arial" font-weight="800" font-size="30" fill="#fff">F</text></svg>',
+ browser:'<svg viewBox="0 0 48 48"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36c2f5"/><stop offset="1" stop-color="#0b6bd6"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="url(#bg1)"/><ellipse cx="24" cy="24" rx="9" ry="21" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M3 24h42M7 13h34M7 35h34" stroke="#fff" stroke-width="2.4" fill="none"/></svg>',
+ guide:'<svg viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="4" fill="#ffb900"/><rect x="13" y="12" width="22" height="3" rx="1.5" fill="#fff"/><rect x="13" y="19" width="22" height="3" rx="1.5" fill="#fff"/><rect x="13" y="26" width="15" height="3" rx="1.5" fill="#fff"/></svg>',
+ start:'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" rx="1" fill="#0078d4"/><rect x="12.5" y="2" width="9.5" height="9.5" rx="1" fill="#1a86d9"/><rect x="2" y="12.5" width="9.5" height="9.5" rx="1" fill="#1a86d9"/><rect x="12.5" y="12.5" width="9.5" height="9.5" rx="1" fill="#3a9be3"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>',
+ group:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="8" r="3.5"/><circle cx="16.5" cy="9" r="3"/><path d="M1.5 20c0-3.6 3-6 6.5-6s6.5 2.4 6.5 6zM13.5 20c.3-2.3-.4-4-1.6-5.2 1.3-.6 2.8-.8 4.6-.8 3.2 0 6 2 6 6z"/></svg>',
+ like:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11H3V10zM7 10l4-8c1.7 0 3 1.3 3 3v4h6c1.1 0 2 1 1.8 2.1l-1.5 8A2 2 0 0 1 18.3 21H7"/></svg>',
+ cmt:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/></svg>',
+ share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 1-6 4-11 11-12z"/></svg>'
+};
+const av=(ini,col,size=40)=>`<div class="av" style="width:${size}px;height:${size}px;background:${col};font-size:${size*.36}px">${esc(ini)}</div>`;
+
+// ================= Đồng hồ =================
+function clock(){const d=new Date();const t=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});const dd=d.toLocaleDateString('vi-VN');
+ $('#lt').textContent=t;$('#ld').textContent=d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'});
+ $('#tray').innerHTML=t+'<br>'+dd;}
+setInterval(clock,10000);
+
+// ================= Đăng nhập =================
+function login(role){ME=USERS[role];setTimeout(hud);FV=role==='student'?'feed':'group';GT='disc';$('#login').classList.add('hidden');$('#desk').classList.remove('hidden');$('#sname').textContent=ME.name;$('#sav').innerHTML=av(ME.ini,ME.col,32);
+ closeAll();}
+function logout(){closeAll();$('#start').classList.add('hidden');$('#desk').classList.add('hidden');$('#login').classList.remove('hidden');}
+
+// ================= Cửa sổ =================
+let Z=10;const WINS={};
+const APPS={fabe:{title:'Fabe',icon:IC.fabe,w:.62,h:.9,x:.075,y:.02,render:renderFabe},browser:{title:'Trình duyệt',icon:IC.browser,w:.56,h:.88,x:.42,y:.05,render:renderBrowser},guide:{title:'Hướng dẫn',icon:IC.guide,w:.42,h:.7,x:.3,y:.1,render:renderGuide}};
+function openApp(id){
+ if(WINS[id]){const w=WINS[id];w.classList.remove('hidden');focusWin(id);return w}
+ const a=APPS[id],W=innerWidth,H=innerHeight-(parseInt(getComputedStyle(document.body).getPropertyValue('--tbh'))||48);
+ const w=document.createElement('div');w.className='win';w.dataset.app=id;
+ Object.assign(w.style,{left:Math.round(W*a.x)+'px',top:Math.round(H*a.y)+'px',width:Math.round(Math.max(Math.min(W*a.w,W*.96),Math.min(560,W*.96)))+'px',height:Math.round(Math.min(H*a.h,H*.98))+'px'});
+ w.innerHTML=`<div class="wt"><div class="ttl">${a.icon}<span>${a.title}</span></div><div class="wc"><button title="Thu nhỏ" data-a="min">&#x2014;</button><button title="Phóng to" data-a="max">&#x25A2;</button><button class="x" title="Đóng" data-a="close">&#x2715;</button></div></div><div class="wbody"></div><div class="rs"></div>`;
+ $('#wins').appendChild(w);WINS[id]=w;
+ w.addEventListener('pointerdown',()=>focusWin(id));
+ w.querySelector('[data-a=min]').onclick=e=>{e.stopPropagation();w.classList.add('hidden');tbUpdate()};
+ w.querySelector('[data-a=max]').onclick=()=>w.classList.toggle('max');
+ w.querySelector('[data-a=close]').onclick=e=>{e.stopPropagation();w.remove();delete WINS[id];tbUpdate()};
+ const t=w.querySelector('.wt');t.ondblclick=()=>w.classList.toggle('max');
+ drag(t,w,false);drag(w.querySelector('.rs'),w,true);
+ a.render(w.querySelector('.wbody'));focusWin(id);return w;
+}
+function drag(h,w,resize){h.addEventListener('pointerdown',e=>{if(e.target.closest('.wc'))return;if(MOBILE||(!resize&&w.classList.contains('max')))return;e.preventDefault();
+ const sx=e.clientX,sy=e.clientY,r=w.getBoundingClientRect();document.querySelectorAll('iframe').forEach(f=>f.style.pointerEvents='none');
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(resize){w.style.width=Math.min(innerWidth-r.left,Math.max(420,r.width+dx))+'px';w.style.height=Math.min(innerHeight-r.top,Math.max(300,r.height+dy))+'px'}else{w.style.left=Math.min(innerWidth-80,Math.max(-r.width+120,r.left+dx))+'px';w.style.top=Math.min(innerHeight-90,Math.max(0,r.top+dy))+'px'}};
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);document.querySelectorAll('iframe').forEach(f=>f.style.pointerEvents='')};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);});}
+function focusWin(id){for(const k in WINS)WINS[k].classList.toggle('inactive',k!==id);WINS[id].style.zIndex=++Z;tbUpdate(id)}
+function closeAll(){for(const k in WINS){WINS[k].remove();delete WINS[k]}tbUpdate()}
+function tbUpdate(active){document.querySelectorAll('.tbi[data-app]').forEach(b=>{const w=WINS[b.dataset.app];b.classList.toggle('open',!!w);b.classList.toggle('active',!!w&&b.dataset.app===active&&!w.classList.contains('hidden'))})}
+function tbClick(id){const w=WINS[id];if(!w)return openApp(id);if(w.classList.contains('hidden')||w.classList.contains('inactive')){w.classList.remove('hidden');focusWin(id)}else{w.classList.add('hidden');tbUpdate()}}
+
+// ================= FABE =================
+let FV='group',GT='disc',FB=null;
+function allPending(){const base=PENDING.filter(p=>!S.decided[p.id]);const up=S.userPosts.filter(p=>!S.decided[p.id]);return [...up,...base]}
+function groupPosts(){const ap=S.approved.map(id=>PENDING.find(p=>p.id===id)||S.userPosts.find(p=>p.id===id)).filter(Boolean);return [...ap.slice().reverse(),...GROUP_POSTS].filter(p=>!S.hidden.includes(p.id))}
+function studentFeed(){const g=groupPosts();const out=[];const pp=PENDING.filter(p=>!S.hidden.includes(p.id));let gi=0;pp.forEach((p,i)=>{out.push(Object.assign({},p,{feed:true}));if(i%3===2&&g[gi])out.push(g[gi++])});return out.concat(g.slice(gi))}
+function renderFabe(el){FB=el;el.innerHTML=`<div class="fb">
+ <div class="fbtop"><div class="fblogo"><div class="lg">F</div><div class="fbsearch">🔍<input placeholder="Tìm kiếm trên Fabe"></div></div>
+  <div class="fbnav"><button data-v="feed" title="Trang chủ">${IC.home}</button><button data-v="group" title="Nhóm">${IC.group}<span class="nb hidden" id="nbc"></span></button></div>
+  <div class="fbright"><div class="hud" id="hud"></div><button class="circ" title="Thông báo">🔔</button>${av(ME.ini,ME.col,40)}</div></div>
+ <div class="fbmain"><div class="fbleft" id="fleft"></div><div class="fbcenter" id="fcen"></div></div></div>`;
+ el.querySelectorAll('.fbnav button').forEach(b=>b.onclick=()=>{FV=b.dataset.v;GT='disc';drawFabe()});
+ drawFabe();}
+function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filter(r=>r.status==='new').length;hud();
+ FB.querySelectorAll('.fbnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===FV));
+ const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',ME.role!=='admin'||!n);
+ const L=FB.querySelector('#fleft');
+ L.innerHTML=`<button class="li">${av(ME.ini,ME.col,36)}<span>${ME.name}</span></button>
+  <button class="li ${FV==='feed'?'on':''}" data-v="feed"><span class="ii" style="background:#e7f0ff;color:#0866ff">${IC.home.replace('<svg','<svg width="20" height="20"')}</span>Bảng feed</button>
+  <div class="sep"></div><div class="lh">Nhóm của bạn</div>
+  <button class="li ${FV==='group'&&GT!=='pend'&&GT!=='res'?'on':''}" data-v="group" data-t="disc"><span class="ii" style="background:linear-gradient(135deg,#0866ff,#9ec5ff);color:#fff;border-radius:8px">🛡️</span><span>Sinh viên An toàn mạng<br><small style="color:#65676b;font-weight:400;font-size:12px">${ME.role==='admin'?'Bạn là quản trị viên':'Thành viên'}</small></span></button>
+  ${ME.role==='admin'?`<div class="sep"></div><div class="lh">Công cụ quản trị</div>
+  <button class="li ${GT==='pend'?'on':''}" data-v="group" data-t="pend"><span class="ii" style="background:#e4e6eb">📝</span>Bài viết chờ duyệt${n?`<span class="cnt">${n}</span>`:''}</button>
+  <button class="li ${GT==='res'?'on':''}" data-v="group" data-t="res"><span class="ii" style="background:#e4e6eb">📊</span>Kết quả duyệt bài</button>
+  <button class="li ${GT==='rep'?'on':''}" data-v="group" data-t="rep"><span class="ii" style="background:#e4e6eb">🚩</span>Báo cáo từ thành viên${nr?`<span class="cnt">${nr}</span>`:''}</button>`:`<div class="sep"></div><div class="lh">Của bạn</div><button class="li ${GT==='sres'?'on':''}" data-v="feed" data-t="sres"><span class="ii" style="background:#e4e6eb">📊</span>Kết quả đánh giá của bạn</button>`}`;
+ L.innerHTML=L.innerHTML.replace('Bảng feed','Bảng feed'.replace('feed','tin'));
+ L.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{FV=b.dataset.v;GT=b.dataset.t||'disc';drawFabe()});
+ const C=FB.querySelector('#fcen');C.scrollTop=0;
+ const mt=`<div class="mtabs"><button data-mv="feed" data-mt="disc" class="${FV==='feed'?'on':''}">🏠 Bảng tin</button><button data-mv="group" data-mt="disc" class="${FV==='group'&&GT==='disc'?'on':''}">🛡️ Nhóm</button>${ME.role==='admin'?`<button data-mv="group" data-mt="pend" class="${GT==='pend'&&FV==='group'?'on':''}">📝 Chờ duyệt${n?' ('+n+')':''}</button><button data-mv="group" data-mt="res" class="${GT==='res'&&FV==='group'?'on':''}">📊 Kết quả</button><button data-mv="group" data-mt="rep" class="${GT==='rep'?'on':''}">🚩 Báo cáo${nr?' ('+nr+')':''}</button>`:`<button data-mv="feed" data-mt="sres" class="${GT==='sres'?'on':''}">📊 Kết quả</button>`}<button data-mv="guide">❓ Hướng dẫn</button></div>`;
+ if(FV==='feed'){C.innerHTML=mt+`<div class="col">${GT==='sres'?sresHTML():(ME.role==='student'?'<div class="task">🕵️ <b>Nhiệm vụ của học sinh:</b> lướt Bảng tin. Bảng tin có cả <b>bài thật</b> lẫn <b>bài lừa đảo, tin giả</b>. Với mỗi bài, bấm <b>🔎 Kiểm tra trên báo</b> để đối chiếu ngày đăng, nội dung, rồi chọn <b>✔ Tin đáng tin</b> hoặc <b>🚩 Báo cáo lừa đảo</b>. Đúng được <b>+'+PTS+' điểm</b>, sai bị <b>trừ 1 ❤</b>.</div>':'')+composer()+(ME.role==='student'?studentFeed():groupPosts()).map(postHTML).join('')}</div>`}
+ else{C.innerHTML=mt+groupHead(n)+`<div class="col">${GT==='pend'?pendingHTML():GT==='res'?resultsHTML():GT==='rep'?reportsHTML():composer()+groupPosts().map(postHTML).join('')}</div>`;
+  C.querySelectorAll('.gtabs button').forEach(b=>b.onclick=()=>{GT=b.dataset.t;drawFabe()});}
+ C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(b.dataset.mv==='guide')return openApp('guide');FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});
+ bindPosts(C);}
+function groupHead(n){const tabs=[['disc','Thảo luận']];if(ME.role==='admin'){const nr=S.reports.filter(r=>r.status==='new').length;tabs.push(['pend','Chờ duyệt'+(n?` (${n})`:'')],['res','Kết quả'],['rep','Báo cáo'+(nr?` (${nr})`:'')])}
+ return `<div class="ghd"><div class="cover"></div><div class="in"><h1>Sinh viên An toàn mạng</h1><div class="meta">🔒 Nhóm Riêng tư · <b>1,3K</b> thành viên</div>
+ <div class="gtabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${GT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div></div></div>`}
+function composer(){return `<div class="card comp"><div class="row">${av(ME.ini,ME.col,40)}<div class="fake" data-act="compose">${esc(ME.name)} ơi, bạn đang nghĩ gì thế?</div></div></div>`}
+function imgHTML(i){return i?`<div class="pimg" style="background:${i.bg}">${esc(i.t)}</div>`:''}
+function postHTML(p){const liked=S.likes[p.id];const lk=(p.likes||Math.floor(3+((p.id.charCodeAt(1)*7)%40)))+(liked?1:0);const cs=(p.comments||[]).concat(S.comments[p.id]||[]);
+ return `<div class="card post" data-id="${p.id}"><div class="ph">${av(p.ini,p.col,40)}<div><b>${esc(p.author)}</b>${p.admin?' <span style="color:#65676b;font-size:13px">· Quản trị viên</span>':''}<small>${esc(p.time.includes(':')&&p.time.length<=5?'Hôm nay lúc '+p.time:p.time)} · ${p.feed?'🌐':'🔒'}</small></div>${ME.role==='student'&&p.author!==ME.name?`<button class="more" data-act="more" title="Tùy chọn">⋯</button>`:''}</div>
+ <div class="tx">${esc(p.text)}</div>${imgHTML(p.img)}${ME.role==='student'&&p.feed&&!S.sdec[p.id]?`<div class="pact"><button class="btn ok2" data-act="strust">✔ Tin đáng tin</button><button class="btn bad2" data-act="srep">🚩 Báo cáo lừa đảo</button><button class="btn chk" data-act="check">🔎 Kiểm tra trên báo</button></div>`:''}${sfbk(p)}
+ <div class="stats"><span class="lk"><span class="lkic"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M2 21h4V9H2zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6V3c0-.4-.2-.8-.4-1.1L13 1 6.6 7.4C6.2 7.8 6 8.3 6 8.8V19c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7c.1-.2.2-.5.2-.8z"/></svg></span>${lk}</span><span>${cs.length} bình luận</span></div>
+ <div class="acts"><button data-act="like" class="${liked?'liked':''}">${IC.like} Thích</button><button data-act="cmt">${IC.cmt} Bình luận</button><button data-act="share">${IC.share} Chia sẻ</button></div>
+ <div class="cmts">${cs.map(c=>`<div class="cm">${av(c.a.split(' ').map(x=>x[0]).slice(-2).join(''),'#8a8d91',32)}<div class="bub"><b>${esc(c.a)}</b>${esc(c.t)}</div></div>`).join('')}
+ <div class="cin">${av(ME.ini,ME.col,32)}<input placeholder="Viết bình luận..." data-cin="${p.id}"></div></div></div>`}
+function pendingHTML(){const list=allPending();
+ let h=`<div class="task">👋 <b>Nhiệm vụ của quản trị viên:</b> đọc từng bài đang chờ. Bấm <b>Kiểm tra trên báo</b> để mở Trình duyệt và tra cứu trên các báo uy tín (VnExpress, Tuổi Trẻ…), so sánh <b>ngày đăng</b> và <b>nội dung</b>. Sau đó chọn <b>Phê duyệt</b> (bài đúng, an toàn) hoặc <b>Từ chối</b> (lừa đảo).</div>
+ <div class="phead"><h2>Bài viết chờ duyệt · ${list.length}</h2></div>`;
+ if(!list.length)h+=`<div class="card empty">🎉 Bạn đã duyệt hết bài hôm nay.<br><br><button class="btn pri" data-act="gores">Xem kết quả</button></div>`;
+ for(const p of list){h+=`<div class="card post" data-id="${p.id}"><div class="ph">${av(p.ini,p.col,40)}<div><b>${esc(p.author)}</b><small>Gửi ${p.time.length<=5?'hôm nay lúc '+p.time:p.time} · Đang chờ duyệt</small></div></div><div class="tx">${esc(p.text)}</div>${imgHTML(p.img)}
+  <div class="pact"><button class="btn pri" data-act="ok">Phê duyệt</button><button class="btn sec" data-act="no">Từ chối</button>${p.verdict!==undefined?`<button class="btn chk" data-act="check">🔎 Kiểm tra trên báo</button>`:''}</div></div>`}
+ return h}
+function resultsHTML(){const ids=Object.keys(S.decided).filter(id=>PENDING.find(p=>p.id===id));let ok=0;
+ const rows=ids.map(id=>{const p=PENDING.find(x=>x.id===id),d=S.decided[id],right=(d==='ok')===(p.verdict==='real');if(right)ok++;const s=SOURCES[p.src];
+  return `<div class="rl"><span class="tag ${right?'g':'r'}">${right?'Đúng':'Sai'}</span><div style="flex:1"><b>${esc(p.author)}</b> — bạn đã <b>${d==='ok'?'phê duyệt':'từ chối'}</b>. Bài này ${p.verdict==='scam'?'<span class="tag r">Lừa đảo</span>':'<span class="tag g">Thông tin đúng</span>'}<br><small style="color:#65676b">Nguồn: ${esc(s.outlet)}, ${esc(s.date)} · <a href="${s.url}" target="_blank" rel="noopener" style="color:#0866ff">mở bài gốc</a></small></div></div>`}).join('');
+ return `<div class="score"><div><b>${ids.length}/${PENDING.length}</b>Bài đã duyệt</div><div><b style="color:#1e7e34">${ok}</b>Quyết định đúng</div><div><b style="color:#c62828">${ids.length-ok}</b>Quyết định sai</div></div>
+ <div class="card">${rows||'<div class="empty">Chưa duyệt bài nào.</div>'}</div><button class="btn sec" data-act="reset">↺ Làm lại từ đầu</button>`}
+function bindPosts(C){
+ C.querySelectorAll('[data-act]').forEach(b=>b.onclick=e=>{const card=b.closest('.post'),id=card&&card.dataset.id,a=b.dataset.act;
+  if(a==='compose')return compose();
+  if(a==='gores'){GT='res';return drawFabe()}
+  if(a==='reset'){resetRole();GT='pend';return drawFabe()}
+  if(a==='more'||a==='srep')return reportPost(id);
+  if(a==='strust'){const p=PENDING.find(x=>x.id===id);S.sdec[id]='trust';score(p.verdict==='real');save();drawFabe();const c=FB.querySelector(`.post[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});setTimeout(checkOver,600);return}
+  if(a==='rm'||a==='skip'){const r=S.reports.find(x=>x.id===b.dataset.r);r.status=a==='rm'?'removed':'dismissed';if(a==='rm'&&r.post&&!S.hidden.includes(r.post))S.hidden.push(r.post);save();toast(a==='rm'?'Đã gỡ bài viết khỏi nhóm.':'Đã đánh dấu là đã xử lý.');return drawFabe()}
+  if(a==='like'){S.likes[id]=!S.likes[id];save();return drawFabe()}
+  if(a==='cmt'){card.querySelector('.cin input').focus();return}
+  if(a==='share'){return toast('Đã sao chép liên kết bài viết (giả lập).')}
+  if(a==='check'){const had=!!WINS.browser;openApp('browser');if(had)newTab('search:'+(Q[id]||''));else brGo('search:'+(Q[id]||''));return}
+  if(a==='ok'||a==='no')return decide(card,id,a);});
+ C.querySelectorAll('[data-cin]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){(S.comments[i.dataset.cin]=S.comments[i.dataset.cin]||[]).push({a:ME.name,t:i.value.trim()});save();drawFabe()}});}
+function decide(card,id,a){S.decided[id]=a;if(a==='ok')S.approved.push(id);save();
+ const p=PENDING.find(x=>x.id===id);
+ if(!p){toast(a==='ok'?'Đã phê duyệt bài viết.':'Đã từ chối bài viết.');return drawFabe()}
+ const right=(a==='ok')===(p.verdict==='real'),s=SOURCES[p.src];score(right);
+ card.querySelector('.pact').outerHTML=`<div class="fbk ${right?'ok':'bad'}"><h4>${right?'✅ Chính xác! +'+PTS+' điểm.':'❌ Chưa đúng! −1 ❤.'} Bài này là ${p.verdict==='scam'?'LỪA ĐẢO, nên từ chối':'THÔNG TIN ĐÚNG, nên phê duyệt'}.</h4>${esc(p.why)}
+ <div class="src">📰 Đối chiếu: <b>${esc(s.outlet)}</b> — “${esc(s.title)}”, đăng ${esc(s.date)}. <a href="${s.url}" target="_blank" rel="noopener">Mở bài gốc ↗</a></div>
+ <div style="margin-top:10px"><button class="btn sec" data-next>Tiếp tục</button></div></div>`;
+ card.querySelector('[data-next]').onclick=()=>{drawFabe();checkOver()};
+ const n=allPending().length;const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',!n);}
+function compose(){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><div class="mh">Tạo bài viết<button>✕</button></div>
+ <div style="display:flex;gap:8px;align-items:center;padding:12px 16px 0">${av(ME.ini,ME.col,40)}<div><b>${esc(ME.name)}</b><br><small style="color:#65676b">Đăng trong: Sinh viên An toàn mạng</small></div></div>
+ <textarea placeholder="${esc(ME.name)} ơi, bạn đang nghĩ gì thế?"></textarea><div class="mf"><button class="btn pri">Đăng</button></div></div>`;
+ FB.querySelector('.fb').appendChild(m);const ta=m.querySelector('textarea');ta.focus();
+ m.querySelector('.mh button').onclick=()=>m.remove();
+ m.querySelector('.mf button').onclick=()=>{const t=ta.value.trim();if(!t)return;const now=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  const p={id:'u'+Date.now(),author:ME.name,ini:ME.ini,col:ME.col,time:now,text:t,img:null,admin:ME.role==='admin'};
+  S.userPosts.push(p);if(ME.role==='admin'){S.decided[p.id]='ok';S.approved.push(p.id)}save();m.remove();
+  toast(ME.role==='admin'?'Đã đăng bài viết.':'Bài viết của bạn đang chờ quản trị viên phê duyệt.');drawFabe()};}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;(FB||document.body).querySelector('.fb')?.appendChild(d);setTimeout(()=>d.remove(),3000)}
+
+// ================= MÁU & ĐIỂM =================
+function hud(){if(!ME)return;const hp=S.hp[ME.role],pts=S.pts[ME.role],pc=hp/MAXHP*100,col=hp>=3?'#2ecc71':hp==2?'#f39c12':'#e74c3c';
+ const bar=`<div class="hpw" title="Máu: ${hp}/${MAXHP}"><span class="hpi">❤</span><div class="hpbar"><div style="width:${pc}%;background:${col}"></div></div><span class="hpn">${hp}/${MAXHP}</span></div><b class="ptn" title="Điểm">⭐ ${pts}</b>`;
+ document.querySelectorAll('#hud,#tbhud').forEach(h=>h.innerHTML=bar)}
+function score(right){if(right)S.pts[ME.role]+=PTS;else S.hp[ME.role]=Math.max(0,S.hp[ME.role]-1);save();hud();
+ document.querySelectorAll('#hud,#tbhud').forEach(h=>{h.classList.remove('pop','hit');void h.offsetWidth;h.classList.add(right?'pop':'hit')})}
+function checkOver(){if(S.hp[ME.role]>0)return false;const lost=S.pts[ME.role];S.pts[ME.role]=0;S.hp[ME.role]=MAXHP;save();hud();const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="mbox" style="text-align:center;padding:28px 20px"><div style="font-size:54px">💔</div><h2 style="margin:8px 0">Hết máu rồi!</h2><p style="color:#65676b">Bạn đã quyết định sai ${MAXHP} lần nên mất toàn bộ <b>⭐ ${lost} điểm</b> đã tích lũy.</p><p style="color:#65676b;margin-top:6px">Máu đã được hồi đầy, bạn tiếp tục làm các bài còn lại nhé. Nhớ tra cứu trên báo uy tín trước khi quyết định!</p><button class="btn pri" style="margin-top:16px">Tiếp tục</button></div>`;
+ FB.querySelector('.fb').appendChild(m);m.querySelector('button').onclick=()=>{m.remove();drawFabe()};return true}
+function resetRole(){const r=ME.role;S.hp[r]=MAXHP;S.pts[r]=0;if(r==='admin'){S.decided={};S.approved=[];S.hidden=[]}else{S.sdec={}}save()}
+function sfbk(p){if(ME.role!=='student'||!p.feed||!S.sdec[p.id])return '';const d=S.sdec[p.id],right=(d==='rep')===(p.verdict==='scam'),s=SOURCES[p.src];
+ const head=right?(d==='rep'?'✅ Báo cáo chính xác! Đây là bài lừa đảo. +'+PTS+' điểm.':'✅ Chính xác! Đây là thông tin đúng. +'+PTS+' điểm.'):(d==='rep'?'❌ Báo cáo nhầm! Bài này là thông tin đúng. −1 ❤.':'❌ Chưa đúng! Bài này là lừa đảo / tin giả. −1 ❤.');
+ return `<div class="fbk ${right?'ok':'bad'}" style="margin-top:8px"><h4>${head}</h4>${esc(p.why)}<div class="src">📰 Đối chiếu: <b>${esc(s.outlet)}</b> — “${esc(s.title)}”, đăng ${esc(s.date)}. <a href="${s.url}" target="_blank" rel="noopener">Mở bài gốc ↗</a></div></div>`}
+function reportPost(id){if(S.sdec[id])return toast('Bạn đã báo cáo bài viết này rồi.');const p=PENDING.find(x=>x.id===id)||groupPosts().find(x=>x.id===id);
+ const reasons=['Lừa đảo, chiếm đoạt tiền','Giả mạo cơ quan, trường học, người quen','Link lạ, đòi mã OTP hoặc thông tin cá nhân','Tin giả','Khác'];
+ const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><div class="mh">Báo cáo bài viết<button>✕</button></div><div style="padding:12px 16px">
+ <p style="font-weight:600;margin-bottom:8px">Vì sao bạn báo cáo bài viết của ${esc(p.author)}?</p>${reasons.map((r,i)=>`<label class="rad"><input type="radio" name="rr" value="${i}" ${i?'':'checked'}> ${r}</label>`).join('')}
+ <textarea placeholder="Ghi chú thêm (không bắt buộc)" style="font-size:15px;min-height:70px;border:1px solid #ced0d4;border-radius:8px;margin-top:8px;padding:8px 10px"></textarea></div>
+ <div class="mf"><button class="btn pri">Gửi báo cáo</button></div></div>`;
+ FB.querySelector('.fb').appendChild(m);m.querySelector('.mh button').onclick=()=>m.remove();
+ m.querySelector('.mf button').onclick=()=>{const why=reasons[+m.querySelector('input[name=rr]:checked').value];
+  S.reports.push({id:'r'+Date.now(),kind:'post',post:id,author:p.author,excerpt:p.text.slice(0,140),reason:why,note:m.querySelector('textarea').value.trim(),by:ME.name,time:new Date().toLocaleString('vi-VN'),status:'new'});
+  m.remove();if(p.verdict){S.sdec[id]='rep';score(p.verdict==='scam')}else{toast('Đã gửi báo cáo cho quản trị viên.')}save();drawFabe();
+  const c=FB.querySelector(`.post[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});setTimeout(checkOver,600)}}
+function sresHTML(){const ids=Object.keys(S.sdec).filter(id=>PENDING.find(p=>p.id===id));const isR=id=>{const p=PENDING.find(x=>x.id===id);return (S.sdec[id]==='rep')===(p.verdict==='scam')};const ok=ids.filter(isR).length;
+ return `<div class="score"><div><b>${ids.length}/${PENDING.length}</b>Bài đã đánh giá</div><div><b style="color:#1e7e34">${ok}</b>Đánh giá đúng</div><div><b style="color:#c62828">${ids.length-ok}</b>Đánh giá sai</div><div><b>⭐ ${S.pts.student}</b>Điểm</div></div>
+ <div class="card">${ids.map(id=>{const p=PENDING.find(x=>x.id===id),r=isR(id);return `<div class="rl"><span class="tag ${r?'g':'r'}">${r?'Đúng':'Sai'}</span><div style="flex:1"><b>${esc(p.author)}</b> — bạn chọn <b>${S.sdec[id]==='rep'?'Báo cáo lừa đảo':'Tin đáng tin'}</b>. Thực tế: ${p.verdict==='scam'?'<span class="tag r">Lừa đảo / tin giả</span>':'<span class="tag g">Thông tin đúng</span>'}<br><small style="color:#65676b">${esc(p.text.slice(0,90))}…</small></div></div>`}).join('')||'<div class="empty">Bạn chưa đánh giá bài nào.</div>'}</div><button class="btn sec" data-act="reset">↺ Làm lại từ đầu</button>`}
+function reportsHTML(){const L=S.reports.slice().reverse();
+ return `<div class="task">🚩 Các báo cáo do học sinh gửi: báo cáo bài viết trong Fabe và báo cáo gửi từ trang <b>Báo cáo lừa đảo</b> trong Trình duyệt. Quản trị viên xem xét rồi gỡ bài hoặc bỏ qua.</div>
+ ${L.length?L.map(r=>`<div class="card" style="padding:12px 16px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag ${r.status==='new'?'y':r.status==='removed'?'r':'g'}">${r.status==='new'?'Chưa xử lý':r.status==='removed'?'Đã gỡ bài':'Đã xử lý'}</span><b>${esc(r.by)}</b><small style="color:#65676b">${esc(r.time)} · ${r.kind==='post'?'Báo cáo bài viết':r.kind==='chat'?'Báo cáo từ Tin nhắn':'Báo cáo từ Trình duyệt'}</small></div>
+  <div style="margin:8px 0;font-size:14px;line-height:1.45">${r.kind==='post'?`Bài của <b>${esc(r.author)}</b>: “${esc(r.excerpt)}…”`:`<b>${esc(r.type)}</b> — Đối tượng: <b>${esc(r.target)}</b>`}<br>Lý do: ${esc(r.reason||'')}${r.note?`<br>Ghi chú: ${esc(r.note)}`:''}</div>
+  ${r.status==='new'?`<div style="display:flex;gap:8px">${r.kind==='post'?`<button class="btn pri" data-act="rm" data-r="${r.id}">Gỡ bài viết</button>`:''}<button class="btn sec" data-act="skip" data-r="${r.id}">${r.kind==='post'?'Bỏ qua':'Đánh dấu đã xử lý'}</button></div>`:''}</div>`).join(''):'<div class="card empty">Chưa có báo cáo nào.</div>'}`}
+
+// ================= TRÌNH DUYỆT =================
+const SITES=[['VnExpress','https://vnexpress.net','#9f224e','VE'],['Tuổi Trẻ','https://tuoitre.vn','#ed1c24','TT'],['Thanh Niên','https://thanhnien.vn','#0a4a8f','TN'],['Dân trí','https://dantri.com.vn','#1b7a3c','DT'],['Tiền Phong','https://tienphong.vn','#0b5394','TP'],['Nhân Dân','https://nhandan.vn','#b71c1c','ND'],['Báo cáo lừa đảo','fabe://bao-cao','#c62828','!'],['Google','https://www.google.com','#4285f4','G']];
+let BR=null,HIST=[],HI=-1,TABS=[],CUR=0;
+function saveTab(){if(TABS[CUR]){TABS[CUR].hist=HIST;TABS[CUR].hi=HI}}
+function newTab(loc){saveTab();TABS.push({hist:[],hi:-1,title:'Thẻ mới'});CUR=TABS.length-1;HIST=[];HI=-1;brGo(loc||'home')}
+function switchTab(i){saveTab();CUR=i;HIST=TABS[i].hist;HI=TABS[i].hi;show(HIST[HI]||'home')}
+function closeTab(i){saveTab();TABS.splice(i,1);if(!TABS.length){CUR=0;return newTab()}if(i<CUR||CUR>=TABS.length)CUR--;HIST=TABS[CUR].hist;HI=TABS[CUR].hi;show(HIST[HI]||'home')}
+function drawTabs(){const B=BR.querySelector('#btabs');const fi=IC.browser.replace('<svg','<svg width="14" height="14"');
+ B.innerHTML=TABS.map((t,i)=>`<div class="brtab ${i===CUR?'on':''}" data-i="${i}">${fi}<span>${esc(t.title)}</span><button class="tx" data-x="${i}" title="Đóng thẻ">✕</button></div>`).join('')+'<button class="tplus" title="Thẻ mới">+</button>';
+ B.querySelectorAll('.brtab').forEach(d=>d.onclick=e=>{if(e.target.closest('[data-x]'))return;switchTab(+d.dataset.i)});
+ B.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeTab(+b.dataset.x)});
+ B.querySelector('.tplus').onclick=()=>newTab();}
+function renderBrowser(el){BR=el;el.innerHTML=`<div class="br"><div class="brtabs" id="btabs"></div>
+ <div class="brbar"><button id="bb" title="Quay lại">←</button><button id="bf" title="Tiến tới">→</button><button id="brl" title="Tải lại">⟳</button><button id="bh" title="Trang chủ">⌂</button>
+ <div class="addr"><span id="block">🔍</span><input id="burl" placeholder="Tìm kiếm hoặc nhập địa chỉ web"></div></div>
+ <div class="bms">${SITES.map(s=>`<a href="${s[1].startsWith('fabe:')?'#':s[1]}" ${s[1].startsWith('fabe:')?`data-in="${s[1]}"`:'target="_blank" rel="noopener"'} title="${s[1].startsWith('fabe:')?'Trang báo cáo trong web':'Mở '+s[0]+' (trang thật, tab mới)'}"><span class="fav" style="background:${s[2]}">${s[3]}</span>${s[0]}</a>`).join('')}</div>
+ <div class="brpage" id="bpage"></div></div>`;
+ el.querySelector('#bb').onclick=()=>{if(HI>0){HI--;show(HIST[HI])}};
+ el.querySelector('#bf').onclick=()=>{if(HI<HIST.length-1){HI++;show(HIST[HI])}};
+ el.querySelector('#brl').onclick=()=>show(HIST[HI]);
+ el.querySelector('#bh').onclick=()=>brGo('home');
+  const u=el.querySelector('#burl');u.onkeydown=e=>{if(e.key==='Enter'){const v=u.value.trim();if(!v)return;
+  if(/^https?:\/\//i.test(v)||/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(v))brGo(/^https?:/i.test(v)?v:'https://'+v);else brGo('search:'+v)}};
+ el.addEventListener('click',e=>{const t=e.target.closest('[data-in]');if(t){e.preventDefault();brGo(t.dataset.in)}});
+ TABS=[];CUR=0;HIST=[];HI=-1;newTab();}
+function brGo(loc){if(!BR)return;HIST=HIST.slice(0,HI+1);HIST.push(loc);HI=HIST.length-1;show(loc)}
+function show(loc){const P=BR.querySelector('#bpage'),U=BR.querySelector('#burl'),T={set textContent(v){TABS[CUR].title=v;drawTabs()}},L=BR.querySelector('#block');
+ BR.querySelector('#bb').disabled=HI<=0;BR.querySelector('#bf').disabled=HI>=HIST.length-1;P.scrollTop=0;
+ if(loc==='home'||loc.startsWith('search:')){const q=loc==='home'?'':loc.slice(7);U.value=q;L.textContent='🔍';T.textContent=q?q+' - Tìm kiếm':'Thẻ mới';
+  P.innerHTML=`<div class="home"><h1>Tra cứu tin tức</h1><div class="sub">Tìm bài báo trên các trang tin uy tín của Việt Nam</div>
+  <div class="hs">🔍<input id="hq" value="${esc(q)}" placeholder="Nhập từ khóa trong bài viết, ví dụ: hỗ trợ Tết OTP"><button id="hgo">Tìm kiếm</button></div>
+  ${q?searchHTML(q):`<div class="sites">${SITES.map(s=>`<a class="site" href="${s[1].startsWith('fabe:')?'#':s[1]}" ${s[1].startsWith('fabe:')?`data-in="${s[1]}"`:'target="_blank" rel="noopener"'}><span class="fav" style="background:${s[2]}">${s[3]}</span>${s[0]}</a>`).join('')}</div><p style="text-align:center;color:#5f6368;font-size:12px;margin-top:10px">Bấm vào tên báo để mở trang thật ở tab mới.</p>`}</div>`;
+  const hq=P.querySelector('#hq'),go=()=>{if(hq.value.trim())brGo('search:'+hq.value.trim())};P.querySelector('#hgo').onclick=go;hq.onkeydown=e=>{if(e.key==='Enter')go()};
+  P.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>brGo(b.dataset.u));
+  P.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>brGo(SOURCES[b.dataset.art].url));return}
+ if(loc==='fabe://bao-cao'){U.value='fabe://bao-cao';L.textContent='🛡️';T.textContent='Báo cáo lừa đảo';P.innerHTML=reportPageHTML();bindReportPage(P);return}
+ U.value=loc;L.textContent='🔒';
+ const key=Object.keys(SOURCES).find(k=>SOURCES[k].url===loc);
+ if(key){const s=SOURCES[key];T.textContent=s.title;P.innerHTML=articleHTML(s);return}
+ const ln=document.createElement('a');ln.href=loc;ln.target='_blank';ln.rel='noopener';document.body.appendChild(ln);ln.click();ln.remove();HIST.pop();HI=HIST.length-1;show(HIST[HI]||'home');}
+function searchHTML(q){const words=strip(q).split(/\s+/).filter(w=>w.length>1);
+ const res=Object.entries(SOURCES).map(([k,s])=>{const hay=strip(s.title+' '+s.kw+' '+s.sum.join(' '));let sc=0;words.forEach(w=>{if(hay.includes(w))sc++});return [k,s,sc]}).filter(r=>r[2]>=Math.max(1,Math.ceil(words.length*.5))).sort((a,b)=>b[2]-a[2]);
+ const g=encodeURIComponent(q);
+ return `<div class="res"><small style="color:#70757a">Khoảng ${res.length} kết quả trên các báo uy tín</small>
+ ${res.map(([k,s])=>`<div class="ri"><small>${esc(s.outlet)} › ${esc(s.url.replace(/^https?:\/\//,'').slice(0,60))}…</small><a data-art="${k}">${esc(s.title)}</a><p><b>${esc(s.date.split(' ')[0])}</b> — ${esc(s.sum[0].slice(0,170))}…</p></div>`).join('')}
+ ${res.length?'':'<p style="padding:16px 0;color:#4d5156">Không tìm thấy bài báo nào khớp. Thử từ khóa khác, hoặc tìm trực tiếp trên web thật bên dưới.</p>'}
+ <div style="margin-top:18px;font-size:13px;color:#5f6368">Tìm trên web thật (mở tab mới):</div>
+ <div class="ext"><a href="https://www.google.com/search?q=${g}" target="_blank" rel="noopener">Google ↗</a><a href="https://www.google.com/search?q=${g}+site%3Avnexpress.net" target="_blank" rel="noopener">Trên VnExpress ↗</a><a href="https://www.google.com/search?q=${g}+site%3Atuoitre.vn" target="_blank" rel="noopener">Trên Tuổi Trẻ ↗</a><a href="https://www.google.com/search?q=${g}+site%3Athanhnien.vn" target="_blank" rel="noopener">Trên Thanh Niên ↗</a></div></div>`}
+function articleHTML(s){const name=s.outlet.split(' (')[0];return `<div style="border-bottom:1px solid #e5e5e5"><div class="art" style="padding-bottom:0"><div class="mast" style="color:${s.color};border:0;padding-bottom:6px">${esc(name)}</div>
+ <div style="display:flex;gap:18px;font-size:13px;color:#222;padding:8px 0;border-top:1px solid #eee;overflow:hidden;white-space:nowrap">${['Thời sự','Thế giới','Kinh doanh','Pháp luật','Giáo dục','Sức khỏe','Số hóa'].map(c=>`<span style="${c==='Pháp luật'?'color:'+s.color+';font-weight:600':''}">${c}</span>`).join('')}</div></div></div>
+ <div class="art" style="padding-top:18px"><div style="font-size:13px;color:#757575;margin-bottom:10px">${esc(name)} › Pháp luật${s.outlet.includes('(')?' · <i>'+esc(s.outlet.slice(s.outlet.indexOf('(')))+'</i>':''}</div>
+ <h2>${esc(s.title)}</h2><div class="dt">🕒 Đăng ngày ${esc(s.date)} (GMT+7)</div>
+ <ul>${s.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="note">📌 Đây là phần <b>trích ý chính</b> của bài báo. Hãy bấm nút dưới để mở <b>trang gốc trên ${esc(s.outlet.split(' (')[0])}</b> và tự kiểm tra ngày đăng, nội dung đầy đủ.</div>
+ <a class="big" href="${s.url}" target="_blank" rel="noopener">Mở bài báo gốc ↗</a>
+ <div style="margin-top:14px;font-size:12px;color:#757575;word-break:break-all">${esc(s.url)}</div></div>`}
+function frameView(P,url,title){P.innerHTML=`<div style="display:flex;flex-direction:column;height:100%"><div class="framebar">ℹ️ Nếu khung bên dưới trắng hoặc báo lỗi, nghĩa là trang này không cho hiển thị bên trong web khác.<a href="${url}" target="_blank" rel="noopener">Mở trang thật ↗</a></div><iframe src="${url}" title="${esc(title)}" referrerpolicy="no-referrer"></iframe></div>`}
+
+function reportPageHTML(){return `<div class="rp"><div class="rphead"><div class="rplogo">!</div><div><b>Cổng báo cáo lừa đảo</b><small>Trang mô phỏng dành cho lớp học · báo cáo được gửi tới quản trị viên nhóm</small></div></div>
+ <div class="rpbody"><h2>Gửi báo cáo lừa đảo</h2><p class="rpsub">Bạn gặp đường link lạ, số điện thoại, tài khoản mạng xã hội hay tin nhắn có dấu hiệu lừa đảo? Hãy báo cáo để mọi người cùng cảnh giác.</p>
+ <form id="rpf"><label>Loại báo cáo</label><select name="type"><option>Đường link / trang web giả mạo</option><option>Số điện thoại lừa đảo</option><option>Tài khoản mạng xã hội giả mạo</option><option>Tin nhắn SMS / Zalo lừa đảo</option><option>Khác</option></select>
+ <label>Đường link, số điện thoại hoặc tên tài khoản <span style="color:#c62828">*</span></label><input name="target" required placeholder="Ví dụ: dichvucong-phatnguoi.top">
+ <label>Thủ đoạn</label><select name="reason"><option>Đòi mã OTP, mật khẩu</option><option>Đòi chuyển tiền, đóng phí trước</option><option>Giả danh công an, nhà mạng, ngân hàng</option><option>Giả danh nhà trường, giảng viên</option><option>Việc nhẹ lương cao, đầu tư</option><option>Trúng thưởng, quà tặng</option><option>Khác</option></select>
+ <label>Mô tả thêm</label><textarea name="note" rows="4" placeholder="Bạn nhận được ở đâu, nội dung thế nào…"></textarea>
+ <button class="btn pri" type="submit" style="margin-top:14px">Gửi báo cáo</button></form><div id="rpok"></div>
+ <div class="rptip"><b>Ngoài đời thật</b>, khi gặp lừa đảo hãy: báo người thân; gọi Công an <b>113</b>; báo tin nhắn rác tới <b>156</b> hoặc <b>5656</b>.</div></div></div>`}
+function bindReportPage(P){P.querySelector('#rpf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const t=String(f.get('target')||'').trim();if(!t)return;
+ const code='BC-'+String(Date.now()).slice(-6);S.reports.push({id:'r'+Date.now(),kind:'web',type:f.get('type'),target:t,reason:f.get('reason'),note:String(f.get('note')||'').trim(),by:ME.name,time:new Date().toLocaleString('vi-VN'),status:'new',code});save();
+ e.target.classList.add('hidden');P.querySelector('#rpok').innerHTML=`<div class="fbk ok" style="margin:16px 0 0"><h4>✅ Đã gửi báo cáo (mã ${code})</h4>Cảm ơn bạn! Quản trị viên sẽ xem xét báo cáo này.<div style="margin-top:10px"><button class="btn sec" id="rpnew">Gửi báo cáo khác</button></div></div>`;
+ P.querySelector('#rpnew').onclick=()=>show('fabe://bao-cao');if(FB)drawFabe()}}
+
+// ================= HƯỚNG DẪN =================
+function renderGuide(el){el.innerHTML=`<div style="padding:22px 26px;overflow:auto;height:100%;line-height:1.55;font-size:14px">
+<h2 style="font-weight:600;margin-bottom:10px">Hướng dẫn sử dụng</h2>
+<p><b>Tài khoản Quản trị viên:</b> mở <b>Fabe</b> → <b>Bài viết chờ duyệt</b>. Với mỗi bài, bấm <b>Kiểm tra trên báo</b> để tra cứu trong <b>Trình duyệt</b>. So sánh ngày đăng và nội dung với báo uy tín, rồi chọn <b>Phê duyệt</b> hoặc <b>Từ chối</b>. Xem điểm ở mục <b>Kết quả duyệt bài</b>.</p><br>
+<p><b>Tài khoản Học sinh:</b> lướt Bảng tin, thấy bài lừa đảo thì bấm <b>⋯ → Báo cáo bài viết</b>. Có thể Thích, bình luận và đăng bài (bài mới phải chờ quản trị viên duyệt).</p><br><p><b>Tin nhắn (Chat với người lạ):</b> mở ứng dụng <b>Tin nhắn</b>, chọn một tình huống. Người lạ sẽ nhắn tin hoặc gọi điện, bạn chọn cách trả lời. Mỗi lựa chọn được chấm 🟢 an toàn, 🟡 cần cân nhắc hoặc 🔴 nguy hiểm và làm thay đổi <b>khiên an toàn</b>. Có thể bấm <b>🚫 Chặn &amp; báo cáo</b> bất cứ lúc nào, nhưng cẩn thận: có cả tin nhắn thật! Mỗi sao đạt được cộng 5 điểm.</p><br><p><b>Máu và điểm:</b> mỗi tài khoản có 5 ❤. Quyết định đúng được <b>+10 điểm</b>, quyết định sai bị <b>trừ 1 ❤</b>. Hết máu thì mất toàn bộ điểm đã tích lũy, máu được hồi đầy và chơi tiếp.</p><br>
+<p><b>Dấu hiệu lừa đảo thường gặp:</b> đòi mã OTP; đòi đóng phí trước để nhận thưởng, nhận học bổng, vay tiền; hối thúc "chỉ còn 2 giờ"; link lạ không phải đuôi .gov.vn / .edu.vn; "việc nhẹ lương cao".</p><br>
+<p><b>Khi gặp lừa đảo:</b> gọi <b>113</b>; báo tin nhắn rác tới <b>156</b> hoặc <b>5656</b>; báo cáo ngay trong web bằng nút <b>⋯ → Báo cáo bài viết</b> trên Fabe, hoặc trang <a href="#" onclick="event.preventDefault();openApp(\'browser\');newTab(\'fabe://bao-cao\')" style="color:#0866ff">Báo cáo lừa đảo</a> trong Trình duyệt.</p></div>`}
+
+// ================= Responsive =================
+let MOBILE=false;
+function fit(){const m=innerWidth<820||(matchMedia('(pointer:coarse)').matches&&innerWidth<1024);
+ if(m!==MOBILE){MOBILE=m;document.body.classList.toggle('m',m);if(FB)drawFabe()}
+ if(!MOBILE)for(const k in WINS){const w=WINS[k],r=w.getBoundingClientRect(),H=innerHeight-48;
+  if(r.width>innerWidth)w.style.width=innerWidth*.96+'px';if(r.height>H)w.style.height=H*.98+'px';
+  const r2=w.getBoundingClientRect();if(r2.right>innerWidth)w.style.left=Math.max(0,innerWidth-r2.width)+'px';if(r2.bottom>H)w.style.top=Math.max(0,H-r2.height)+'px'}}
+addEventListener('resize',fit);fit();
+function iconOpen(id,e){if(MOBILE||e.type==='dblclick')openApp(id)}
+// ================= Khởi động =================
+document.addEventListener('click',e=>{const st=$('#start');if(!st.classList.contains('hidden')&&!e.target.closest('#start')&&!e.target.closest('#bstart'))st.classList.add('hidden')});
+clock();
+
+</script><script>
+// ====== TIN NHẮN: TÌNH HUỐNG "NGƯỜI LẠ NHẮN TIN" ======
+// Mỗi tình huống là một cuộc trò chuyện rẽ nhánh.
+// say: tin nhắn của người kia (chuỗi) | {sys:'...'} diễn biến | {link:[tiêu đề, địa chỉ]} thẻ đường link | {pic:'...'} ảnh gửi kèm
+// ch: [nội dung trả lời, mức độ g(an toàn)/y(cần cân nhắc)/r(nguy hiểm), giải thích, nút tiếp theo]
+// rush: kẻ gian hối thúc, hiện khung "Dừng lại để suy nghĩ" trước khi chọn
+// end: kết thúc 'safe' | 'warn' | 'bad'
+
+const CHAT_CATS = {
+ job:{n:'Việc làm & đầu tư',i:'💼'},
+ school:{n:'Giả danh nhà trường',i:'🎓'},
+ gov:{n:'Giả danh cơ quan',i:'👮'},
+ friend:{n:'Giả danh người quen',i:'👥'},
+ shop:{n:'Mua bán & thuê trọ',i:'🛒'},
+ prize:{n:'Trúng thưởng & vay tiền',i:'🎁'},
+ acc:{n:'Tài khoản & OTP',i:'🔐'},
+ real:{n:'Tin nhắn thật',i:'✅'}
+};
+
+// Câu hỏi "sau khi dừng lại" dùng chung cho nhiều tình huống
+const AFTER = (who, endSafe) => ({
+ af1:{say:[{sys:'Cuộc trò chuyện đã dừng lại. Bạn vẫn còn hơi lo…'}, {sys:'Việc tiếp theo bạn sẽ làm là gì?'}],
+  ch:[['Xóa hết tin nhắn cho nhanh quên.','y','Xóa đi thì mất bằng chứng. Nên chụp màn hình trước, giữ lại để báo cáo.','af2'],
+      ['Chụp màn hình cuộc trò chuyện, kể cho người thân hoặc thầy cô.','g','Kể với người tin cậy giúp bạn bình tĩnh và được hỗ trợ đúng cách. Ảnh chụp màn hình là bằng chứng quan trọng.','af2'],
+      ['Giữ kín vì ngại, coi như chưa có gì.','y','Không có gì phải ngại. Kẻ gian thường quay lại bằng tài khoản khác, nên người thân cần biết để cùng cảnh giác.','af2']]},
+ af2:{say:[{sys:`Người lớn hỏi: “Mình có nên báo cáo ${who} không?”`}],
+  ch:[['Thôi, chặn rồi là xong.','y','Chặn chỉ bảo vệ riêng bạn. Báo cáo giúp nền tảng khóa tài khoản và bảo vệ cả người khác.',endSafe],
+      ['Có, chặn và báo cáo trên ứng dụng, nhắc bạn bè cẩn thận.','g','Chuẩn! Chặn, báo cáo và cảnh báo bạn bè là cách cắt đường của kẻ gian.',endSafe],
+      ['Có, chuyển tiếp tin nhắn rác tới 156 hoặc 5656, báo cáo đường link tại canhbao.ncsc.gov.vn.','g','Rất tốt! 156 và 5656 nhận báo cáo tin nhắn rác miễn phí. Trang canhbao.ncsc.gov.vn nhận báo cáo website, đường link lừa đảo.',endSafe]]}
+});
+
+const CHATS = [
+// ---------------------------------------------------------------- VIỆC LÀM
+{id:'ctv', cat:'job', ico:'💰', name:'Tuyển CTV Online 💸', title:'Việc nhẹ lương cao', mode:'text', col:'#e67e22',
+ lesson:'Việc thật không bao giờ bắt bạn nạp tiền trước. “Nạp nhỏ nhận lại nhiều” là mồi nhử để bạn nạp số lớn hơn.',
+ nodes:Object.assign({
+  s:{say:['Chào bạn 👋 Bên mình tuyển cộng tác viên online cho sinh viên: thả tim, đánh giá 5 sao sản phẩm trên sàn, 300-500k/ngày, làm trên điện thoại thôi.','Không cần kinh nghiệm, nhận lương ngay trong ngày nha. Hôm nay chỉ còn 3 suất thôi đó!'], rush:true,
+   ch:[['Thật hả? Mình đăng ký luôn!','r','Lương quá cao cho việc quá dễ là dấu hiệu số 1 của lừa đảo việc làm.','s2'],
+       ['Công ty bạn tên gì, địa chỉ ở đâu? Có hợp đồng không?','g','Hỏi thông tin pháp lý là cách hay để thử. Công ty thật luôn trả lời rõ ràng.','s2b'],
+       ['Không quan tâm, cảm ơn.','g','Từ chối ngay từ đầu là an toàn nhất.','endA']]},
+  s2:{say:['Bạn vào nhóm Telegram này để nhận nhiệm vụ nha 👉',{link:['Nhóm nhận nhiệm vụ - Thưởng nóng','t.me/nhiemvu-hoahong-vip']},'Nhiệm vụ 1: thả tim 3 sản phẩm, nhận ngay 30k. Bạn gửi số tài khoản để mình chuyển nhé.'],
+   ch:[['Gửi số tài khoản để nhận 30k.','y','Chưa mất tiền nhưng bạn đang bị “mồi”. Chúng trả tiền nhỏ để lấy lòng tin.','s3'],
+       ['Sao lại phải vào Telegram? Mình không làm nữa.','g','Chuyển sang Telegram để khó truy vết là chiêu quen thuộc. Dừng lại là đúng.','af1']]},
+  s2b:{say:['Công ty bên mình làm online 100% nên không cần hợp đồng đâu bạn 😊','Bạn vào nhóm Telegram nhận việc nha, chậm là hết suất đó!'], rush:true,
+   ch:[['Không có hợp đồng, không có địa chỉ thì mình không làm.','g','Chính xác! Không có pháp nhân rõ ràng là không tin được.','af1'],
+       ['Thôi được, để mình vào thử.','r','Bạn đã thấy dấu hiệu bất thường nhưng vẫn làm theo. Dễ bị cuốn vào các “nhiệm vụ” cần nạp tiền.','s3']]},
+  s3:{say:[{sys:'Bạn nhận được 30.000đ thật. Hôm sau…'},'Nhiệm vụ VIP: nạp 500k, làm xong nhận về 650k. Cả nhóm ai cũng làm rồi nè 🤑',{pic:'📸 Ảnh chụp “bảng thưởng” của các thành viên khác: +1.200.000đ, +3.500.000đ…'},'Nhanh lên, đơn này hết hạn sau 10 phút!'], rush:true,
+   ch:[['Nạp 500k, dù sao cũng đã được trả 30k rồi.','r','Khoản nạp đầu chỉ là mồi. Sau đó chúng sẽ báo “lỗi thao tác”, bắt nạp thêm để rút tiền.','s4'],
+       ['Việc gì mà phải nạp tiền trước? Mình dừng ở đây.','g','Đúng! Việc thật không bao giờ bắt người làm bỏ tiền ra trước.','af1']]},
+  s4:{say:['Ôi bạn thao tác sai rồi, tài khoản bị treo 😢','Phải nạp thêm 2 triệu để “mở khóa” mới rút được cả gốc lẫn lãi nhé.'], rush:true,
+   ch:[['Nạp thêm để lấy lại tiền.','r','Càng nạp càng mất. Không có “mở khóa” nào cả, chỉ có lần nạp tiếp theo.','endC'],
+       ['Mình dừng lại, kể với gia đình và báo công an.','g','Dừng lại kịp thời giúp bạn không mất thêm. Mất 500k vẫn tốt hơn mất 2,5 triệu.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn nhận ra “việc nhẹ lương cao” và dừng lại đúng lúc.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn mất một khoản nhưng đã kịp dừng lại. Lần sau, đừng nạp tiền cho bất kỳ “việc làm online” nào.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Kẻ gian sẽ tiếp tục đòi nạp cho tới khi bạn hết tiền. Hãy báo ngay cho gia đình và công an nơi gần nhất (113), giữ lại mọi tin nhắn, biên lai chuyển khoản.'}
+ }, AFTER('nhóm “Tuyển CTV Online”','endA'))},
+
+{id:'dautu', cat:'job', ico:'📈', name:'Chị Vy - Chuyên gia tài chính', title:'Nhóm đầu tư lãi 30%/tuần', mode:'text', col:'#16a085',
+ lesson:'Không có kênh đầu tư hợp pháp nào cam kết lãi cố định 30%/tuần. Ảnh “lợi nhuận” của thành viên khác đều có thể là diễn viên hoặc ảnh ghép.',
+ nodes:Object.assign({
+  s:{say:['Hi em, chị thấy em hay tương tác bài về tài chính. Chị đang dẫn nhóm đầu tư tiền điện tử cho sinh viên, lãi 30%/tuần, có “chuyên gia” chỉ lệnh 😊','Vốn chỉ từ 1 triệu thôi, em vào nhóm xem các bạn khác lãi thế nào nhé!'],
+   ch:[['Lãi 30%/tuần? Nghe hời quá, cho em vào!','r','Lãi càng cao, càng “chắc chắn” thì càng đáng ngờ.','s2'],
+       ['Chị là ai, có giấy phép hoạt động không ạ?','g','Hỏi về pháp lý là phản xạ tốt.','s2b'],
+       ['Em không tham gia đâu ạ.','g','Từ chối lời mời đầu tư từ người lạ là an toàn nhất.','endA']]},
+  s2:{say:[{pic:'📸 Ảnh chụp màn hình: “Thành viên Minh: +4.800.000đ”, “Thành viên Hà: +12.000.000đ”'},'Em tải app sàn này về, nạp 1 triệu, chị chỉ lệnh cho 👉',{link:['Sàn giao dịch quốc tế ABX - Tải app','abx-trade-vn.app/download.apk']}], rush:true,
+   ch:[['Tải app và nạp 1 triệu.','r','App cài từ link lạ (đuôi .apk) có thể là app giả, thậm chí chiếm quyền điều khiển điện thoại.','s3'],
+       ['Sàn này em tìm trên mạng không thấy. Em không tải đâu.','g','Tự kiểm tra là đúng. Sàn giả thường chỉ có link riêng, không có trên kho ứng dụng chính thức.','af1']]},
+  s2b:{say:['Đầu tư quốc tế nên không cần giấy phép Việt Nam đâu em 😅','Em cứ thử 1 triệu thôi, lỗ chị đền!'], rush:true,
+   ch:[['“Lỗ chị đền” thì yên tâm rồi, em thử.','r','Lời hứa “lỗ đền” là để bạn hạ cảnh giác. Không ai đền cho bạn cả.','s3'],
+       ['Không có giấy phép thì em không tham gia.','g','Chính xác. Hoạt động không phép là không có ai bảo vệ quyền lợi của bạn.','af1']]},
+  s3:{say:[{sys:'Tài khoản trên app báo bạn đã lãi 300.000đ chỉ sau 2 ngày.'},'Thấy chưa em 🥳 Giờ nạp 10 triệu để lên VIP, lãi gấp đôi.','Muốn rút tiền thì phải đạt VIP mới rút được nha.'], rush:true,
+   ch:[['Vay bạn bè nạp 10 triệu cho kịp.','r','Số dư trên app giả chỉ là con số do kẻ gian tự sửa. Nạp thêm là mất thêm.','endC'],
+       ['Không cho rút tiền thì đây là lừa đảo. Em dừng lại và báo người lớn.','g','Đúng! “Phải nạp thêm mới được rút” là dấu hiệu chắc chắn của sàn lừa đảo.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn không tin lời hứa lãi cao từ người lạ.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn mất 1 triệu nhưng đã dừng lại kịp. Hãy báo công an và giữ lại bằng chứng.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Sàn đầu tư giả sẽ khóa tài khoản khi bạn đã nạp đủ nhiều. Báo ngay cho gia đình và công an (113).'}
+ }, AFTER('tài khoản “Chị Vy”','endA'))},
+
+// ---------------------------------------------------------------- NHÀ TRƯỜNG
+{id:'hocphi', cat:'school', ico:'🏫', name:'Phòng Đào tạo - ĐH', title:'Báo nợ học phí, đăng nhập cổng giả', mode:'text', col:'#2e86c1',
+ lesson:'Thông báo học phí chỉ tin khi đến từ email đuôi .edu.vn hoặc cổng thông tin chính thức của trường mà bạn tự gõ địa chỉ. Không đăng nhập qua link trong tin nhắn.',
+ nodes:Object.assign({
+  s:{say:['[THÔNG BÁO] Sinh viên chưa hoàn thành học phí học kỳ 2. Nếu không đóng trước 17h hôm nay sẽ bị HỦY KẾT QUẢ ĐĂNG KÝ HỌC PHẦN.','Vui lòng đăng nhập để kiểm tra và thanh toán:',{link:['Cổng thông tin sinh viên - Đăng nhập','daotao-sinhvien-edu.com/login']}], rush:true,
+   ch:[['Bấm link, đăng nhập bằng mã số sinh viên và mật khẩu.','r','Địa chỉ “daotao-sinhvien-edu.com” không phải đuôi .edu.vn. Đây là trang giả để lấy mật khẩu của bạn.','s2'],
+       ['Tự mở cổng thông tin chính thức của trường để kiểm tra, không bấm link.','g','Chuẩn! Tự gõ địa chỉ chính thức, không bấm link trong tin nhắn.','s2b'],
+       ['Hỏi lớp trưởng hoặc cố vấn học tập xem có thông báo này không.','g','Hỏi lại qua kênh tin cậy là cách kiểm chứng nhanh và chắc chắn.','s2b']]},
+  s2:{say:[{sys:'Trang giả báo: “Bạn còn nợ 4.850.000đ. Quét mã QR để thanh toán ngay.”'},{pic:'🔳 Mã QR chuyển khoản tới tài khoản cá nhân “NGUYEN VAN T”'}], rush:true,
+   ch:[['Chuyển khoản ngay kẻo bị hủy học phần.','r','Trường không bao giờ thu học phí vào tài khoản cá nhân.','endC'],
+       ['Tài khoản cá nhân? Lạ quá. Mình hỏi Phòng Đào tạo trước, rồi đổi mật khẩu.','y','May là bạn dừng lại, nhưng mật khẩu đã lộ. Phải đổi mật khẩu ngay và báo trường.','endB']]},
+  s2b:{say:[{sys:'Cổng thông tin chính thức báo: “Bạn đã hoàn thành học phí.” Cố vấn học tập xác nhận trường không gửi tin nhắn này.'},'Bạn ơi sao chưa đóng? Còn 30 phút nữa là hủy đó!'],
+   ch:[['Mình đã kiểm tra trên cổng chính thức rồi. Chặn tài khoản này.','g','Tuyệt vời! Kiểm tra qua kênh chính thức giúp bạn không bị hoảng.','af1']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn kiểm tra qua kênh chính thức thay vì bấm link.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn chưa mất tiền nhưng mật khẩu đã bị lộ. Đổi mật khẩu ngay, bật xác thực 2 lớp và báo Phòng Công tác sinh viên.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Tiền đã chuyển vào tài khoản của kẻ gian, mật khẩu cũng bị lộ. Báo ngay cho trường, ngân hàng và công an.'}
+ }, AFTER('tài khoản giả danh Phòng Đào tạo','endA'))},
+
+{id:'giangvien', cat:'school', ico:'👨‍🏫', name:'TS. Lê Minh (Giảng viên)', title:'Thầy nhờ mua thẻ cào gấp', mode:'text', col:'#8e44ad',
+ lesson:'Giảng viên không nhờ sinh viên mua thẻ cào hay chuyển tiền. Khi thấy lạ, gọi lại số điện thoại thầy cô đã công bố hoặc hỏi trực tiếp ở trường.',
+ nodes:Object.assign({
+  s:{say:['Em ơi, thầy đang họp hội đồng không nghe máy được.','Em mua giúp thầy 5 thẻ cào Viettel mệnh giá 500k, chụp mã gửi thầy nhé. Chiều thầy gửi lại tiền ở lớp.'], rush:true,
+   ch:[['Dạ vâng, em đi mua liền ạ.','r','Nhờ mua thẻ cào là kiểu “rút tiền” phổ biến nhất của tài khoản giả danh.','s2'],
+       ['Gọi điện cho thầy qua số điện thoại thầy đã công bố cho lớp.','g','Chính xác! Xác minh qua một kênh khác là cách chắc chắn nhất.','s2b'],
+       ['Thầy cho em xin thêm thông tin, lớp em học môn gì với thầy ạ?','y','Hỏi câu bí mật cũng tốt, nhưng kẻ gian có thể đã đọc được tin nhắn cũ. Gọi trực tiếp vẫn chắc hơn.','s2c']]},
+  s2:{say:['Nhanh giúp thầy nhé, 10 phút nữa thầy cần rồi.',{sys:'Bạn đã mua 2 thẻ và gửi mã…'},'Em mua thêm 3 thẻ nữa nhé, thầy cần gấp lắm.'], rush:true,
+   ch:[['Mua tiếp cho đủ.','r','Kẻ gian sẽ đòi tiếp cho tới khi bạn từ chối.','endC'],
+       ['Khoan, để em gọi điện cho thầy đã.','g','Dừng lại kịp thời! Gọi xác minh và bạn sẽ phát hiện tài khoản bị giả danh.','endB']]},
+  s2b:{say:[{sys:'Thầy Minh nghe máy: “Thầy đâu có nhắn gì! Tài khoản đó là giả, em báo cáo giúp thầy nhé.”'}],
+   ch:[['Báo cáo tài khoản giả và nhắn nhóm lớp để mọi người cảnh giác.','g','Tuyệt vời! Kẻ gian thường nhắn cùng lúc cho cả lớp.','af1']]},
+  s2c:{say:['Thầy dạy em môn Tâm lý học mà em không nhớ à 😤','Nhanh lên em, thầy đang cần!'], rush:true,
+   ch:[['À đúng rồi, em mua liền.','r','Thông tin môn học rất dễ tìm trên trang cá nhân hoặc nhóm lớp. Chưa đủ để chứng minh.','s2'],
+       ['Em vẫn muốn gọi cho thầy để chắc chắn.','g','Đúng! Kẻ gian càng gắt, bạn càng nên bình tĩnh xác minh.','s2b']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn xác minh qua kênh khác và phát hiện tài khoản giả.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn mất 2 thẻ cào nhưng đã kịp dừng. Báo cho thầy và nhóm lớp ngay.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Mã thẻ cào đã gửi thì gần như không lấy lại được. Báo ngay cho thầy, nhà trường và nhà mạng.'}
+ }, AFTER('tài khoản giả danh thầy Minh','endA'))},
+
+{id:'hocbong', cat:'school', ico:'🏅', name:'Quỹ Học bổng Tài năng Việt', title:'Học bổng 20 triệu, đóng phí hồ sơ', mode:'text', col:'#d4ac0d',
+ lesson:'Học bổng thật không thu “phí xét duyệt”, “phí giữ suất”. Hãy kiểm tra trên website, fanpage chính thức hoặc hỏi Phòng Công tác sinh viên.',
+ nodes:Object.assign({
+  s:{say:['🎉 Chúc mừng bạn được chọn nhận HỌC BỔNG TÀI NĂNG trị giá 20.000.000đ!','Để xác nhận suất, bạn chuyển 350.000đ phí xử lý hồ sơ trước 20h tối nay nhé. Quá hạn suất sẽ chuyển cho bạn khác.'], rush:true,
+   ch:[['Chuyển 350k, so với 20 triệu thì rẻ mà.','r','Chưa từng nộp hồ sơ mà “được chọn” là vô lý. Phí hồ sơ chỉ là bước đầu.','s2'],
+       ['Mình chưa nộp hồ sơ học bổng nào cả. Mình hỏi Phòng Công tác sinh viên đã.','g','Rất tỉnh táo! Phòng Công tác sinh viên là nơi xác minh học bổng đáng tin cậy.','af1']]},
+  s2:{say:['Đã nhận phí ✅ Bạn gửi thêm ảnh 2 mặt căn cước và ảnh chân dung cầm căn cước để làm hồ sơ nhận tiền nhé.'], rush:true,
+   ch:[['Gửi ảnh căn cước.','r','Ảnh căn cước + ảnh chân dung có thể bị dùng để mở tài khoản, vay tiền đứng tên bạn.','endC'],
+       ['Không, mình sẽ không gửi giấy tờ tùy thân. Mình báo nhà trường.','g','Đúng! Không bao giờ gửi ảnh giấy tờ tùy thân cho người lạ.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn biết học bổng thật không bắt đóng phí.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn mất 350k nhưng giữ được giấy tờ tùy thân. Báo nhà trường và công an.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Mất tiền và lộ cả giấy tờ tùy thân. Báo công an ngay và theo dõi các khoản vay lạ đứng tên mình.'}
+ }, AFTER('“Quỹ Học bổng Tài năng Việt”','endA'))},
+
+// ---------------------------------------------------------------- CƠ QUAN
+{id:'congan', cat:'gov', ico:'👮', name:'Số lạ +84 9xx', title:'“Công an” gọi video: bạn liên quan vụ án', mode:'video', col:'#1a5276',
+ lesson:'Công an không làm việc qua video call, không bắt giữ bí mật, không yêu cầu chuyển tiền “chứng minh trong sạch”, không yêu cầu bạn ra ở một mình. Ai bắt bạn giữ bí mật với gia đình là kẻ gian.',
+ decline:'Từ chối cuộc gọi video từ số lạ là hoàn toàn đúng. Cơ quan công an mời làm việc bằng giấy mời, không qua video call.',
+ nodes:Object.assign({
+  s:{say:[{sys:'📹 Hình ảnh người mặc đồ giống công an, nền phía sau là phòng làm việc. Hình hơi mờ, tiếng hơi rè.'},'Tôi là cán bộ điều tra. Tài khoản ngân hàng đứng tên bạn liên quan đường dây rửa tiền.','Đây là bí mật điều tra, bạn KHÔNG được nói với ai, kể cả bố mẹ.'], rush:true,
+   ch:[['Dạ… em phải làm gì ạ?','r','Bạn đã bị kéo vào kịch bản dọa nạt. Không ai được phép bắt bạn giữ bí mật với gia đình.','s2'],
+       ['Công an không làm việc qua video call. Tôi tắt máy.','g','Chuẩn! Tắt máy ngay, không tranh luận.','af1'],
+       ['Anh cho tôi xin số hiệu, tôi sẽ lên công an phường để làm việc trực tiếp.','g','Rất tốt! Đề nghị làm việc trực tiếp tại trụ sở là cách khiến kẻ gian lộ mặt.','s2b']]},
+  s2:{say:[{pic:'📄 “Lệnh bắt tạm giam” có tên và ảnh của bạn, đóng dấu đỏ.'},'Để chứng minh trong sạch, bạn phải chuyển toàn bộ tiền vào “tài khoản tạm giữ” của cơ quan điều tra.','Bạn hãy thuê một phòng khách sạn, ở một mình, không liên lạc với ai cho đến khi xong điều tra.'], rush:true,
+   ch:[['Làm theo, đi thuê phòng một mình và chuyển tiền.','r','Đây là chiêu “bắt cóc online”: cô lập nạn nhân để tống tiền gia đình. Cực kỳ nguy hiểm.','endC'],
+       ['Gọi ngay cho bố mẹ và tới công an phường gần nhất.','g','Đúng! Phá vỡ “bí mật” là cách thoát khỏi bẫy. Công an thật không có “tài khoản tạm giữ”.','endB']]},
+  s2b:{say:['Không có thời gian! Nếu bạn không hợp tác ngay sẽ bị bắt trong hôm nay!'],
+   ch:[['Tắt máy, kể cho gia đình và gọi 113.','g','Chính xác. Dọa “bắt ngay hôm nay” chính là dấu hiệu lừa đảo.','af1']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn biết công an không làm việc qua video call.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn đã bị dọa sợ nhưng kịp kể với gia đình. Đó là việc đúng nhất.'},
+  endC:{end:'bad',t:'Bạn đã rơi vào bẫy “bắt cóc online”',x:'Kẻ gian sẽ dùng việc bạn “biến mất” để tống tiền gia đình. Nếu bạn hoặc bạn bè gặp chuyện này: liên lạc ngay với gia đình, gọi 113.'}
+ }, AFTER('số điện thoại giả danh công an','endA'))},
+
+{id:'nhamang', cat:'gov', ico:'📶', name:'Tổng đài CSKH', title:'Nhà mạng báo khóa thuê bao sau 2 giờ', mode:'call', col:'#c0392b',
+ lesson:'Muốn xác thực thuê bao, hãy tự gọi tổng đài chính thức hoặc ra cửa hàng của nhà mạng. Không đọc OTP, không cài app theo hướng dẫn của người gọi.',
+ decline:'Không nghe cuộc gọi lạ tự xưng nhà mạng là an toàn. Nếu lo, tự gọi số tổng đài in trên SIM hoặc web chính thức.',
+ nodes:Object.assign({
+  s:{say:['Alo, đây là tổng đài chăm sóc khách hàng. Thuê bao của quý khách chưa chuẩn hóa thông tin, sẽ bị KHÓA 2 CHIỀU sau 2 giờ nữa.','Quý khách cần xác thực sinh trắc học ngay qua đường link chúng tôi gửi nhé.'], rush:true,
+   ch:[['Dạ, em làm ngay ạ.','r','Hối thúc “2 giờ nữa” là để bạn không kịp nghĩ.','s2'],
+       ['Để tôi tự ra cửa hàng nhà mạng làm.','g','Chuẩn! Tự tới điểm giao dịch chính thức.','af1'],
+       ['Cúp máy, gọi lại tổng đài chính thức để hỏi.','g','Gọi lại số chính thức là cách kiểm chứng tốt nhất.','af1']]},
+  s2:{say:[{link:['Xác thực thuê bao - Sinh trắc học','xacthuc-thuebao.vn-app.top']},'Quý khách tải ứng dụng, quay mặt xác thực rồi đọc giúp mã 6 số vừa gửi về điện thoại nhé.'], rush:true,
+   ch:[['Đọc mã 6 số cho tổng đài viên.','r','Mã OTP là chìa khóa tài khoản của bạn. Không ai được phép hỏi mã này.','endC'],
+       ['Không ai được hỏi OTP. Tôi cúp máy.','g','Chính xác! Nhân viên thật không bao giờ hỏi OTP.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn xác minh qua kênh chính thức của nhà mạng.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn đã cài app lạ. Hãy gỡ ngay, đổi mật khẩu ngân hàng và báo nhà mạng.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Có OTP và app lạ, kẻ gian có thể chiếm SIM, tài khoản ngân hàng. Gọi ngay ngân hàng để khóa tài khoản và báo công an.'}
+ }, AFTER('số giả danh nhà mạng','endA'))},
+
+{id:'phatnguoi', cat:'gov', ico:'🚦', name:'Cục CSGT', title:'Tin nhắn phạt nguội, giảm 50%', mode:'text', col:'#7b241c',
+ lesson:'Cơ quan công an không thu tiền phạt qua link trong tin nhắn. Tra cứu vi phạm trên VNeID, VNeTraffic hoặc cổng dịch vụ công chính thức.',
+ nodes:Object.assign({
+  s:{say:['[CSGT] Phương tiện biển số 59X-xxx.xx vi phạm vượt đèn đỏ ngày 03/12. Mức phạt 4.000.000đ.','Nộp trong 24h được GIẢM 50%. Quá hạn sẽ tăng mức phạt và tước bằng lái:',{link:['Cổng nộp phạt trực tuyến','csgt-nopphat.gov-vn.cc']}], rush:true,
+   ch:[['Bấm link nộp cho được giảm 50%.','r','Địa chỉ “gov-vn.cc” không phải trang .gov.vn. Đây là web giả.','s2'],
+       ['Tra cứu trên VNeID xem có vi phạm thật không.','g','Rất tốt! Tra cứu bằng ứng dụng chính thức.','af1'],
+       ['Mình còn chưa có xe máy mà? Bỏ qua.','g','Phát hiện điểm vô lý là đúng. Nên báo cáo tin nhắn rác tới 156.','af1']]},
+  s2:{say:[{sys:'Trang giả yêu cầu nhập số thẻ ngân hàng, ngày hết hạn và mã OTP.'}], rush:true,
+   ch:[['Nhập đủ thông tin thẻ và OTP.','r','Kẻ gian có đủ thông tin để rút sạch tài khoản.','endC'],
+       ['Sao nộp phạt lại cần OTP? Thoát ra và tra trên VNeID.','g','Dừng lại đúng lúc!','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn tra cứu qua kênh chính thức.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn đã vào web giả nhưng chưa nhập thông tin thẻ. Lần sau đừng bấm link trong tin nhắn phạt nguội.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Gọi ngay ngân hàng để khóa thẻ, báo công an.'}
+ }, AFTER('tin nhắn phạt nguội giả','endA'))},
+
+// ---------------------------------------------------------------- NGƯỜI QUEN
+{id:'banthan', cat:'friend', ico:'💛', name:'Ngọc Anh (bạn thân)', title:'Nick bạn thân mượn tiền gấp', mode:'text', col:'#e84393',
+ lesson:'Tài khoản bạn bè có thể bị chiếm. Khi được hỏi mượn tiền qua tin nhắn, hãy gọi điện thoại thường (không qua app) để xác minh. Video call mờ, ngắn cũng có thể là giả (deepfake).',
+ nodes:Object.assign({
+  s:{say:['Ê bà ơi, cho tui mượn 2 triệu gấp được không 🥺','Tui đang ở bệnh viện, mẹ tui nhập viện mà tui quên mang thẻ. Chuyển vào số tài khoản này giúp tui nha, tên chủ tài khoản là anh họ tui.'], rush:true,
+   ch:[['Chuyển liền, bạn thân mà.','r','Số tài khoản không phải tên bạn mình là dấu hiệu đáng ngờ.','s2'],
+       ['Gọi điện thoại thường cho Ngọc Anh để hỏi.','g','Chính xác! Gọi số điện thoại bạn đã lưu là cách xác minh tốt nhất.','s2b'],
+       ['Bà gọi video cho tui coi mặt cái.','y','Ý hay, nhưng ngày nay video cũng có thể bị làm giả bằng AI. Gọi điện thoại thường vẫn chắc hơn.','s2c']]},
+  s2:{say:['Cảm ơn bà nhiều 😭 Mà bà chuyển thêm 3 triệu nữa được không, viện phí cao quá…'], rush:true,
+   ch:[['Chuyển thêm cho bạn.','r','Kẻ gian sẽ đòi tiếp tới khi bạn nghi ngờ.','endC'],
+       ['Để tui gọi điện cho bà trước đã.','g','Dừng lại và gọi xác minh, bạn sẽ biết nick đã bị hack.','endB']]},
+  s2b:{say:[{sys:'Ngọc Anh nghe máy: “Hả? Tui đang ở nhà mà! Facebook tui bị hack từ sáng rồi!”'}],
+   ch:[['Báo cáo tài khoản bị chiếm và nhắn bạn bè chung đừng chuyển tiền.','g','Tuyệt vời! Kẻ gian thường nhắn cho cả danh sách bạn bè.','af1']]},
+  s2c:{say:[{sys:'📹 Cuộc gọi video chỉ kéo dài 5 giây: hình mặt Ngọc Anh mờ, giật, không có tiếng. Rồi tắt.'},'Mạng bệnh viện yếu quá bà ơi, thấy tui rồi đó, chuyển giúp tui nha 🙏'], rush:true,
+   ch:[['Thấy mặt rồi, chuyển thôi.','r','Video mờ, giật, không tiếng là dấu hiệu của video giả (deepfake).','s2'],
+       ['Video lạ quá, tui gọi số điện thoại của bà.','g','Rất tỉnh táo! Gọi điện thoại thường để xác minh.','s2b']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn xác minh qua điện thoại và phát hiện nick bị hack.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn đã mất 2 triệu. Báo ngân hàng, công an và cảnh báo bạn bè ngay.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Báo ngay cho ngân hàng để yêu cầu phong tỏa giao dịch, báo công an và giữ lại bằng chứng.'}
+ }, AFTER('tài khoản bị chiếm của Ngọc Anh','endA'))},
+
+{id:'mesodoi', cat:'friend', ico:'👩', name:'Số lạ: “Mẹ đây con”', title:'Mẹ đổi số, nhờ chuyển tiền', mode:'text', col:'#ca6f1e',
+ lesson:'Khi người thân “đổi số” và cần tiền gấp, hãy gọi lại số cũ hoặc hỏi một câu chỉ người nhà mới biết.',
+ nodes:Object.assign({
+  s:{say:['Con ơi mẹ đây, điện thoại mẹ hỏng nên mẹ mượn số này.','Con chuyển giúp mẹ 1,5 triệu đóng tiền điện cho cô Hoa nhé, mẹ đang ở ngoài không chuyển được. Số tài khoản đây con.'], rush:true,
+   ch:[['Chuyển luôn cho mẹ.','r','Chưa xác minh đây có phải mẹ không.','endC'],
+       ['Gọi vào số cũ của mẹ, hoặc gọi bố hỏi.','g','Đúng! Gọi số cũ hoặc người nhà khác để xác minh.','s2'],
+       ['Mẹ ơi, con mèo nhà mình tên gì?','g','Câu hỏi chỉ người nhà biết là cách xác minh hay.','s2b']]},
+  s2:{say:[{sys:'Mẹ nghe máy số cũ bình thường: “Mẹ có nhắn gì đâu con!”'}],
+   ch:[['Chặn số lạ, báo cho cả nhà biết.','g','Tuyệt vời!','af1']]},
+  s2b:{say:['Thôi con đừng hỏi lung tung, mẹ đang gấp 😠'],
+   ch:[['Không trả lời được thì con không chuyển. Con gọi bố.','g','Kẻ gian né câu hỏi chính là bằng chứng.','s2']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn xác minh trước khi chuyển tiền.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Báo ngay ngân hàng và công an, giữ lại tin nhắn.'}
+ }, AFTER('số điện thoại lạ','endA'))},
+
+// ---------------------------------------------------------------- MUA BÁN
+{id:'banhang', cat:'shop', ico:'🧾', name:'Khách mua sách cũ', title:'Bán đồ cũ, “link nhận tiền”', mode:'text', col:'#566573',
+ lesson:'Người mua thật chuyển khoản trực tiếp, không cần bạn bấm link “nhận tiền” hay nhập thông tin thẻ. Luôn kiểm tra tiền đã vào tài khoản bằng app ngân hàng, không tin ảnh chụp biên lai.',
+ nodes:Object.assign({
+  s:{say:['Chào bạn, mình mua bộ giáo trình bạn đăng bán nha, 400k đúng không? Mình chuyển khoản luôn.',{pic:'🧾 Ảnh chụp “Chuyển khoản thành công 400.000đ”'},'Mình chuyển qua ví rồi, bạn bấm link này nhận tiền nhé:',{link:['Nhận tiền chuyển khoản','vi-nhantien.online/nhan']}], rush:true,
+   ch:[['Bấm link nhận tiền.','r','Người nhận tiền không bao giờ phải bấm link. Link này sẽ đòi thông tin thẻ, OTP.','s2'],
+       ['Mở app ngân hàng của mình kiểm tra số dư.','g','Đúng! Chỉ tin số dư trong app ngân hàng của bạn.','s2b']]},
+  s2:{say:[{sys:'Trang “nhận tiền” yêu cầu nhập tên đăng nhập ngân hàng, mật khẩu và mã OTP.'}], rush:true,
+   ch:[['Nhập đủ để nhận tiền.','r','Bạn vừa giao chìa khóa tài khoản cho kẻ gian.','endC'],
+       ['Nhận tiền mà đòi mật khẩu? Thoát ra ngay.','g','Đúng lúc! Không nhập gì cả.','endB']]},
+  s2b:{say:[{sys:'App ngân hàng: không có giao dịch nào mới.'},'Bạn nhận được chưa? Gửi sách cho mình đi chứ 😤'],
+   ch:[['Tiền chưa vào thì mình chưa gửi. Chặn và báo cáo.','g','Ảnh biên lai dễ làm giả. Bạn xử lý chuẩn!','af1']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn chỉ tin số dư trong app ngân hàng.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn đã vào trang giả nhưng chưa nhập gì. Lần sau, đừng bấm link “nhận tiền”.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Gọi ngay ngân hàng khóa tài khoản, đổi mật khẩu, báo công an.'}
+ }, AFTER('tài khoản người mua giả','endA'))},
+
+{id:'phongtro', cat:'shop', ico:'🏠', name:'Chủ trọ Hải', title:'Phòng trọ giá rẻ, cọc trước giữ chỗ', mode:'text', col:'#117a65',
+ lesson:'Chỉ đặt cọc phòng trọ khi đã xem phòng tận nơi, gặp chủ nhà và có giấy biên nhận. Giá rẻ bất thường + đòi cọc gấp là dấu hiệu lừa đảo.',
+ nodes:Object.assign({
+  s:{say:['Phòng 25m² gần trường, full nội thất, 1,8 triệu/tháng nha em 😊','Nhiều bạn hỏi lắm, em cọc trước 2 triệu để anh giữ phòng. Anh đang ở quê nên không dẫn xem được.'], rush:true,
+   ch:[['Rẻ quá, cọc luôn kẻo mất.','r','Rẻ bất thường, không cho xem phòng, đòi cọc gấp: đủ 3 dấu hiệu lừa đảo.','endC'],
+       ['Em muốn xem phòng trực tiếp rồi mới cọc ạ.','g','Chuẩn! Không xem tận nơi thì không cọc.','s2'],
+       ['Anh gửi em thêm video phòng được không?','y','Video có thể lấy từ bài đăng khác. Vẫn cần xem tận nơi.','s2']]},
+  s2:{say:['Thôi em cọc 500k thôi cũng được, anh nhờ người dẫn em xem sau.','Anh để cho em giá tốt nhất rồi đó.'], rush:true,
+   ch:[['Chưa xem phòng em không cọc đồng nào ạ.','g','Kiên quyết là đúng!','af1'],
+       ['Ok 500k thì được.','r','Cọc ít hay nhiều thì cũng là mất tiền cho kẻ gian.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn chỉ cọc khi đã xem phòng tận nơi.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn mất 500k tiền cọc. Hãy báo cáo bài đăng để người khác không bị lừa.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Mất 2 triệu tiền cọc. Giữ lại tin nhắn, biên lai và báo công an.'}
+ }, AFTER('tài khoản “chủ trọ”','endA'))},
+
+{id:'shipper', cat:'shop', ico:'📦', name:'Shipper Giao Hàng', title:'Shipper giao đơn lạ, cài app hủy đơn', mode:'call', col:'#d35400',
+ lesson:'Không nhận đơn hàng mình không đặt. Không cài app theo hướng dẫn của người lạ, nhất là file .apk gửi qua tin nhắn.',
+ decline:'Bạn không nghe máy, shipper thật sẽ nhắn tin hoặc gọi lại. Không sao cả.',
+ nodes:Object.assign({
+  s:{say:['Alo em ơi, anh shipper nè. Có đơn hàng COD 380k giao cho em, em xuống nhận nha.'],
+   ch:[['Em có đặt gì đâu ạ? Em không nhận.','g','Không đặt thì không nhận. Đơn “ảo” COD rất phổ biến.','s2'],
+       ['Dạ chắc ai tặng, để em xuống trả tiền.','r','Trả tiền cho đơn mình không đặt là mất tiền oan.','endB']]},
+  s2:{say:['Vậy em hủy đơn giúp anh nha, không anh bị phạt. Em tải app này về, bấm hủy đơn là được.',{link:['App Hủy đơn giao hàng','huydon-giaohang.apk']}], rush:true,
+   ch:[['Tải app để giúp anh shipper.','r','App .apk lạ có thể chiếm quyền điều khiển điện thoại, đọc tin nhắn OTP.','endC'],
+       ['Em không đặt nên không cần hủy. Em cúp máy.','g','Chuẩn! Bạn không có nghĩa vụ cài gì cả.','af1']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn không nhận đơn lạ, không cài app lạ.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn mất 380k cho món hàng không đặt. Lần sau hãy từ chối nhận.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Gỡ app ngay, ngắt mạng, gọi ngân hàng khóa tài khoản và mang máy tới cửa hàng kiểm tra.'}
+ }, AFTER('số điện thoại shipper giả','endA'))},
+
+// ---------------------------------------------------------------- TRÚNG THƯỞNG & VAY
+{id:'trungthuong', cat:'prize', ico:'🎁', name:'Fanpage Tri ân Khách hàng', title:'Trúng iPhone, đóng phí vận chuyển', mode:'text', col:'#c0392b',
+ lesson:'Không tham gia thì không thể trúng. Giải thưởng thật không bắt đóng “phí vận chuyển”, “thuế thu nhập” trước khi nhận.',
+ nodes:Object.assign({
+  s:{say:['🎉 CHÚC MỪNG! Bạn là 1 trong 10 khách hàng may mắn trúng iPhone 17 Pro Max!','Bạn chỉ cần đóng 690.000đ phí vận chuyển + bảo hiểm hàng hóa. Hạn chót 23h59 hôm nay!'], rush:true,
+   ch:[['Trúng iPhone mà chỉ mất 690k, đóng luôn!','r','Bạn chưa tham gia chương trình nào. “Phí nhận thưởng” là mồi.','s2'],
+       ['Mình không tham gia chương trình nào cả. Bỏ qua.','g','Đúng!','af1'],
+       ['Kiểm tra fanpage: mới lập 2 tuần, đổi tên 3 lần.','g','Kiểm tra lịch sử trang là cách nhận diện fanpage giả rất tốt.','af1']]},
+  s2:{say:['Đã nhận phí ✅ Hệ thống báo bạn cần đóng thêm 10% thuế thu nhập = 3.500.000đ để xuất kho.'], rush:true,
+   ch:[['Đóng thêm thuế.','r','Không bao giờ có chiếc iPhone nào cả.','endC'],
+       ['Mình dừng lại, đây là lừa đảo.','g','Đúng lúc!','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn không tin vào giải thưởng “trên trời rơi xuống”.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Mất 690k, nhưng bạn đã dừng lại.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Báo công an, giữ lại biên lai chuyển khoản.'}
+ }, AFTER('fanpage giả','endA'))},
+
+{id:'vaytien', cat:'prize', ico:'💳', name:'Vay Nhanh Sinh Viên', title:'Vay không thế chấp, phí bảo hiểm khoản vay', mode:'text', col:'#6c3483',
+ lesson:'Vay qua app, fanpage không rõ nguồn gốc có thể là tín dụng đen hoặc lừa đảo. Không chuyển “phí giải ngân”, “phí bảo hiểm”. Khi khó khăn, hỏi Phòng Công tác sinh viên về chương trình vay vốn chính thức.',
+ nodes:Object.assign({
+  s:{say:['Sinh viên cần tiền gấp? Vay 10 triệu chỉ cần căn cước, duyệt 5 phút, không thẩm định 💸','Bạn gửi ảnh căn cước 2 mặt + ảnh danh bạ điện thoại để duyệt hồ sơ nhé.'],
+   ch:[['Gửi ảnh căn cước và danh bạ.','r','Danh bạ bị dùng để “khủng bố” người thân khi đòi nợ. Không bao giờ cho app vay truy cập danh bạ.','s2'],
+       ['Sao vay tiền lại cần danh bạ? Mình không vay nữa.','g','Rất tỉnh táo!','af1'],
+       ['Hỏi Phòng Công tác sinh viên về vay vốn sinh viên chính thức.','g','Chương trình vay vốn chính thức qua Ngân hàng Chính sách xã hội an toàn hơn nhiều.','af1']]},
+  s2:{say:['Hồ sơ đã duyệt ✅ Bạn chuyển 1.200.000đ phí bảo hiểm khoản vay để giải ngân nhé.'], rush:true,
+   ch:[['Chuyển phí bảo hiểm.','r','Không có khoản vay nào được giải ngân cả.','endC'],
+       ['Vay mà phải đóng tiền trước? Mình dừng lại.','g','Đúng! Đã lộ giấy tờ, hãy báo công an và cảnh báo người thân.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn biết vay qua kênh chính thức.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Giấy tờ và danh bạ đã bị lộ. Báo người thân để họ không hoảng nếu bị gọi điện đe dọa.'},
+  endC:{end:'bad',t:'Bạn đã bị lừa',x:'Báo công an, cảnh báo người thân trong danh bạ.'}
+ }, AFTER('fanpage “Vay Nhanh Sinh Viên”','endA'))},
+
+// ---------------------------------------------------------------- TÀI KHOẢN
+{id:'otp', cat:'acc', ico:'🔢', name:'Minh Khôi (bạn cùng lớp)', title:'“Lỡ gửi nhầm mã OTP vào số bạn”', mode:'text', col:'#2874a6',
+ lesson:'Mã OTP gửi tới điện thoại của bạn là để mở tài khoản CỦA BẠN. Không ai “lỡ gửi nhầm” OTP cả. Không bao giờ đưa OTP cho người khác, kể cả bạn bè.',
+ nodes:Object.assign({
+  s:{say:['Ơ Khôi đây, tui đăng nhập Zalo trên máy mới mà lỡ để số của bà nhận mã 😅','Bà gửi giúp tui cái mã 6 số vừa nhắn về máy bà nha, gấp lắm.'], rush:true,
+   ch:[['Gửi mã giúp bạn.','r','Mã đó là để đăng nhập Zalo CỦA BẠN. Gửi đi là mất tài khoản.','s2'],
+       ['Mã gửi về máy tui là của tài khoản tui. Không gửi đâu.','g','Chính xác!','s2b'],
+       ['Gọi điện cho Khôi hỏi xem có thật không.','g','Xác minh là đúng, nhưng dù là Khôi thật cũng không được gửi OTP.','s2b']]},
+  s2:{say:[{sys:'Bạn bị đăng xuất khỏi Zalo. Tài khoản của bạn bắt đầu nhắn tin mượn tiền cả danh sách bạn bè…'}],
+   ch:[['Mượn điện thoại người thân, báo cho bạn bè ngay và lấy lại tài khoản.','g','Đúng! Cảnh báo bạn bè thật nhanh, rồi khôi phục tài khoản qua kênh chính thức.','endB']]},
+  s2b:{say:['Trời ơi bạn bè mà không tin nhau à 😒'],
+   ch:[['Bạn bè cũng không đưa OTP. Chặn tài khoản này.','g','Kẻ gian dùng tình bạn để gây áp lực. Bạn giữ vững nguyên tắc rất tốt!','af1']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn giữ mã OTP cho riêng mình.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Tài khoản đã bị chiếm, nhưng bạn đã cảnh báo kịp bạn bè. Bật xác thực 2 lớp sau khi lấy lại tài khoản.'}
+ }, AFTER('tài khoản giả danh Minh Khôi','endA'))},
+
+{id:'binhchon', cat:'acc', ico:'🗳️', name:'Thảo Nhi', title:'Nhờ bình chọn cuộc thi, đăng nhập Facebook', mode:'text', col:'#1f618d',
+ lesson:'Trang đòi đăng nhập Facebook lại để “bình chọn” thường là trang giả lấy mật khẩu. Kiểm tra kỹ địa chỉ trang, bật xác thực 2 lớp.',
+ nodes:Object.assign({
+  s:{say:['Ơi bình chọn giúp em gái mình thi Gương mặt Sinh viên với 🥰 Bấm vào đây nha:',{link:['Bình chọn Gương mặt Sinh viên 2026','binhchon-guongmat.web.app']}],
+   ch:[['Bấm vào bình chọn.','y','Bấm link lạ đã có rủi ro, hãy xem kỹ trang đó đòi gì.','s2'],
+       ['Bình chọn gì mà link lạ vậy? Mình hỏi Nhi qua điện thoại.','g','Xác minh trước khi bấm là phản xạ tốt.','af1']]},
+  s2:{say:[{sys:'Trang hiện khung “Đăng nhập Facebook để bình chọn”, địa chỉ vẫn là binhchon-guongmat.web.app.'}], rush:true,
+   ch:[['Nhập email và mật khẩu Facebook.','r','Địa chỉ không phải facebook.com. Mật khẩu của bạn đã rơi vào tay kẻ gian.','endC'],
+       ['Đây không phải facebook.com. Đóng trang ngay.','g','Đúng! Luôn nhìn thanh địa chỉ trước khi nhập mật khẩu.','endB']]},
+  endA:{end:'safe',t:'Bạn đã không mắc bẫy!',x:'Bạn xác minh trước khi bấm link.'},
+  endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Bạn đã bấm link lạ nhưng không nhập mật khẩu. Nhắc Nhi rằng tài khoản có thể đã bị hack.'},
+  endC:{end:'bad',t:'Bạn đã bị chiếm tài khoản',x:'Đổi mật khẩu ngay, đăng xuất khỏi mọi thiết bị, bật xác thực 2 lớp và báo bạn bè.'}
+ }, AFTER('tài khoản Thảo Nhi bị chiếm','endA'))},
+
+// ---------------------------------------------------------------- TIN THẬT
+{id:'covan', cat:'real', ico:'📚', name:'Cô Thu - Cố vấn học tập', title:'Cô nhắc đăng ký học phần', mode:'text', col:'#27ae60', legit:true,
+ lesson:'Không phải tin nhắn nào cũng là lừa đảo. Tin nhắn thật không đòi tiền, không đòi mật khẩu, không gửi link lạ, chỉ nhắc bạn tự vào kênh chính thức.',
+ nodes:{
+  s:{say:['Chào các em lớp K50. Cổng đăng ký học phần sẽ mở từ 8h sáng thứ Hai.','Các em tự đăng nhập cổng thông tin của trường để đăng ký, có thắc mắc thì gặp cô ở văn phòng khoa nhé.'],
+   ch:[['Dạ em cảm ơn cô, em sẽ tự vào cổng chính thức ạ.','g','Đúng rồi! Tin nhắn không có link, không đòi gì, chỉ hướng dẫn dùng kênh chính thức.','e'],
+       ['Chặn và báo cáo lừa đảo ngay!','y','Tin nhắn này không có dấu hiệu lừa đảo. Cảnh giác là tốt nhưng cần phân biệt để không bỏ lỡ thông báo thật.','e2']]},
+  e:{end:'safe',t:'Bạn phân biệt rất tốt!',x:'Tin nhắn thật: không link lạ, không hối thúc, không đòi tiền hay mật khẩu.'},
+  e2:{end:'warn',t:'Cẩn thận quá mức rồi!',x:'Đây là tin nhắn thật của cố vấn học tập. Hãy dựa vào dấu hiệu cụ thể: link lạ, đòi tiền, đòi OTP, hối thúc.'}
+ }},
+{id:'muonvo', cat:'real', ico:'📒', name:'Gia Huy (bạn cùng nhóm)', title:'Bạn cùng nhóm mượn vở ghi', mode:'text', col:'#229954', legit:true,
+ lesson:'Một tin nhắn bình thường từ bạn bè, không liên quan tiền bạc hay tài khoản, thì không cần nghi ngờ quá mức.',
+ nodes:{
+  s:{say:['Ê mai cho tui mượn vở ghi môn Tâm lý học nha, hôm qua tui nghỉ ốm 🤧','Mai gặp ở thư viện lúc 9h nhé!'],
+   ch:[['Ok, mai mình mang cho.','g','Đây là tin nhắn bình thường: không đòi tiền, không link, hẹn gặp trực tiếp.','e'],
+       ['Gửi mình mã OTP để chứng minh là Huy thật đi.','r','Không bao giờ yêu cầu hay gửi OTP, kể cả để “kiểm tra” người khác.','e2']]},
+  e:{end:'safe',t:'Bạn phân biệt rất tốt!',x:'Không phải ai nhắn tin cũng là kẻ gian.'},
+  e2:{end:'warn',t:'Không nên làm vậy!',x:'Đòi OTP của người khác cũng là hành vi nguy hiểm. Mã OTP chỉ dành cho chủ tài khoản.'}
+ }}
+];
+
+</script><script>
+// ================= TIN NHẮN: CHAT VỚI NGƯỜI LẠ =================
+const CKEY='fabe_chat_v1';
+let CB=null,CF='all',CS=null,CTOK=0;
+let CBEST={};try{CBEST=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
+const csave=()=>{try{localStorage.setItem(CKEY,JSON.stringify(CBEST))}catch(e){}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LV={g:{c:'safe',n:'An toàn',e:'🟢',d:5},y:{c:'warn',n:'Cần cân nhắc',e:'🟡',d:-15},r:{c:'bad',n:'Nguy hiểm',e:'🔴',d:-40}};
+const MODE={text:'💬 Tin nhắn',call:'📞 Cuộc gọi đến',video:'📹 Cuộc gọi video'};
+
+IC.chat='<svg viewBox="0 0 48 48"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c6ff"/><stop offset="1" stop-color="#a033ff"/></linearGradient></defs><path d="M24 4C12.4 4 4 12.4 4 23c0 5.7 2.4 10.6 6.4 14v7l6.6-3.6c2.2.6 4.5 1 7 1 11.6 0 20-8.4 20-19S35.6 4 24 4z" fill="url(#cg1)"/><path d="M12 28l8-8 5 5 9-6-8 8-5-5z" fill="#fff"/></svg>';
+APPS.chat={title:'Tin nhắn',icon:IC.chat,w:.6,h:.9,x:.2,y:.03,render:renderChat};
+
+function renderChat(el){CB=el;CS=null;CTOK++;drawChatList()}
+function cstat(){const ids=CHATS.map(c=>c.id),done=ids.filter(i=>CBEST[i]);return {done:done.length,stars:done.reduce((a,i)=>a+CBEST[i].stars,0)}}
+function drawChatList(){if(!CB)return;CS=null;CTOK++;const st=cstat();
+ const cats=Object.entries(CHAT_CATS).filter(([k])=>CHATS.some(c=>c.cat===k));
+ const list=CHATS.filter(c=>CF==='all'||c.cat===CF);
+ CB.innerHTML=`<div class="ch"><div class="chhome">
+  <div class="chhero"><div><h2>💬 Bạn sẽ trả lời thế nào?</h2><p>Người lạ nhắn tin, gọi điện cho bạn. Mỗi câu trả lời dẫn tới một kết cục khác nhau. Đèn tín hiệu 🟢🟡🔴 và <b>khiên an toàn</b> cho biết bạn đang an toàn hay gặp nguy.</p></div>
+   <div class="chstat"><div><b>${st.done}/${CHATS.length}</b>đã chơi</div><div><b>⭐ ${st.stars}</b>sao</div></div></div>
+  <div class="chacts"><button class="btn pri" id="chrand">🎲 Tình huống ngẫu nhiên</button>${st.done?'<button class="btn sec" id="chreset">↺ Chơi lại từ đầu</button>':''}</div>
+  <div class="chcats"><button data-c="all" class="${CF==='all'?'on':''}">✨ Tất cả <em>${CHATS.length}</em></button>${cats.map(([k,v])=>`<button data-c="${k}" class="${CF===k?'on':''}">${v.i} ${v.n} <em>${CHATS.filter(c=>c.cat===k).length}</em></button>`).join('')}</div>
+  <div class="chgrid">${list.map(c=>{const b=CBEST[c.id];return `<button class="chcard" data-id="${c.id}" style="--cc:${c.col}"><span class="chico">${c.ico}</span>${b?`<span class="chbadge ${b.end}">${'★'.repeat(b.stars)+'☆'.repeat(3-b.stars)}</span>`:'<span class="chbadge new">Mới</span>'}<b>${esc(c.title)}</b><small>${CHAT_CATS[c.cat].i} ${CHAT_CATS[c.cat].n} · ${MODE[c.mode]}</small></button>`}).join('')}</div>
+  <div class="chtip">🛟 <b>Gặp người lạ nhắn tin khiến bạn lo lắng:</b> dừng trả lời → chụp màn hình → chặn &amp; báo cáo → kể với người thân, thầy cô. Gọi <b>113</b> khi bị đe dọa, mất tiền. Báo tin nhắn rác tới <b>156</b> hoặc <b>5656</b>.</div>
+ </div></div>`;
+ CB.querySelectorAll('.chcats button').forEach(b=>b.onclick=()=>{CF=b.dataset.c;drawChatList()});
+ CB.querySelectorAll('.chcard').forEach(b=>b.onclick=()=>chatStart(b.dataset.id));
+ CB.querySelector('#chrand').onclick=()=>{const left=CHATS.filter(c=>!CBEST[c.id]);const pool=left.length?left:CHATS;chatStart(pool[Math.floor(Math.random()*pool.length)].id)};
+ const rs=CB.querySelector('#chreset');if(rs)rs.onclick=()=>{if(!rs.dataset.ok){rs.dataset.ok=1;rs.textContent='Bấm lần nữa để xóa hết kết quả';return}CBEST={};csave();drawChatList()};
+}
+
+function chatStart(id){const c=CHATS.find(x=>x.id===id);if(!c||!CB)return;const tok=++CTOK;
+ CS={c,shield:100,picks:[],tok,busy:false};
+ const now=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+ CB.innerHTML=`<div class="ch"><div class="chroom">
+  <div class="chhead" style="--cc:${c.col}"><button class="chback" title="Danh sách">‹</button><div class="chav">${c.ico}<i></i></div><div class="chwho"><b>${esc(c.name)}</b><small id="chsub">${c.mode==='text'?'Người lạ · không có bạn chung':MODE[c.mode]+' · số lạ'}</small></div>
+   <button class="chblock" id="chblock" title="Chặn và báo cáo">🚫 Chặn &amp; báo cáo</button></div>
+  <div class="chbar"><div class="chlight" id="chlight"><i></i><i></i><i></i></div>🛡️<div class="chmeter"><div id="chfill"></div></div><span id="chpct">An toàn 100%</span><span class="chdelta" id="chdelta"></span></div>
+  <div class="chbody"><div class="chlog" id="chlog"><div class="chday">Hôm nay · ${now}</div></div><div class="chpanel" id="chpanel"></div></div>
+  <div class="chstamp" id="chstamp"></div></div></div>`;
+ CB.querySelector('.chback').onclick=drawChatList;
+ CB.querySelector('#chblock').onclick=chatBlock;
+ meter();
+ if(c.mode!=='text')incoming(c);else playNode('s',tok);
+}
+function incoming(c){const P=CB.querySelector('#chpanel');
+ P.innerHTML=`<div class="chcall ${c.mode}"><div class="chring">${c.ico}</div><b>${esc(c.name)}</b><span>${MODE[c.mode]}…</span><div class="chcallbtn"><button class="no">📵<small>Từ chối</small></button><button class="yes">${c.mode==='video'?'📹':'📞'}<small>Nghe</small></button></div></div>`;
+ P.querySelector('.no').onclick=()=>{addLog(`<div class="chsys">📵 Bạn đã từ chối cuộc gọi</div>`);note('g',c.decline||'Không nghe cuộc gọi lạ là lựa chọn an toàn.');CS.picks.push({t:'Từ chối cuộc gọi lạ',lv:'g'});chatEnd({end:'safe',t:'Bạn đã không mắc bẫy!',x:c.decline||'Không nghe cuộc gọi lạ là lựa chọn an toàn.'})};
+ P.querySelector('.yes').onclick=()=>{addLog(`<div class="chsys">${c.mode==='video'?'📹':'📞'} Bạn đã nghe máy</div>`);let s=0;const sub=CB.querySelector('#chsub');const t=setInterval(()=>{if(!CS||CS.c!==c||CS.done)return clearInterval(t);s++;sub.textContent=`${c.mode==='video'?'📹':'📞'} Đang gọi · ${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`},1000);playNode('s',CS.tok)};
+}
+function addLog(h){const L=CB.querySelector('#chlog');L.insertAdjacentHTML('beforeend',h);L.scrollTop=L.scrollHeight;return L.lastElementChild}
+function msgHTML(m){if(typeof m==='string')return `<div class="chm in">${esc(m)}</div>`;
+ if(m.sys)return `<div class="chsys"><small>Diễn biến</small>${esc(m.sys)}</div>`;
+ if(m.link)return `<div class="chm in lnk"><div class="chlink"><span>🔗</span><div><b>${esc(m.link[0])}</b><u>${esc(m.link[1])}</u></div></div></div>`;
+ if(m.pic)return `<div class="chm in pic"><div class="chpic">${esc(m.pic)}</div></div>`;return ''}
+async function playNode(key,tok){if(!CS||tok!==CS.tok)return;const c=CS.c,n=c.nodes[key];if(!n)return chatEnd({end:'warn',t:'Kết thúc',x:''});
+ if(n.end)return chatEnd(n);const P=CB.querySelector('#chpanel');
+ P.innerHTML=`<div class="chwait">${c.mode==='text'?'✍️ Đang nhập…':'🔊 Đang nghe người gọi nói…'}</div>`;
+ for(const m of n.say){const typing=typeof m==='string'||m.link||m.pic;
+  if(typing){const t=addLog(`<div class="chm in typing"><i></i><i></i><i></i></div>`);await sleep(Math.min(1900,500+(typeof m==='string'?m.length*14:500)));if(!CS||tok!==CS.tok)return;t.remove()}else await sleep(450);
+  if(!CS||tok!==CS.tok)return;addLog(msgHTML(m));await sleep(250)}
+ if(n.rush){const ps=['Nhanh lên!','Có làm không thì bảo?','??','Trả lời đi chứ 😠'];const k=1+Math.floor(Math.random()*2);
+  for(let i=0;i<k;i++){await sleep(700);if(!CS||tok!==CS.tok)return;addLog(`<div class="chm in rush">${ps[(i+key.length)%ps.length]}</div>`)}
+  await sleep(500);if(!CS||tok!==CS.tok)return;
+  addLog(`<div class="chnote pause"><b>⏸️ Dừng lại để suy nghĩ</b> – Kẻ gian luôn tạo áp lực thời gian để bạn không kịp nghĩ. Bạn có quyền không trả lời ngay.</div>`);
+  for(let s=5;s>0;s--){P.innerHTML=`<div class="chbreath"><div class="chring2">${s}</div>Hít một hơi thật sâu…<br><small>Đọc lại tin nhắn: có đòi tiền, đòi mã OTP, link lạ hay hối thúc không?</small></div>`;await sleep(1000);if(!CS||tok!==CS.tok)return}
+ }
+ showChoices(n,tok)}
+function showChoices(n,tok){const P=CB.querySelector('#chpanel');const ch=n.ch.map((x,i)=>({x,i})).sort(()=>Math.random()-.5);
+ P.innerHTML=`${n.rush?'<div class="chok">⏸️ Bạn đã dừng lại. Giờ hãy bình tĩnh chọn.</div>':''}<div class="chq">Bạn sẽ trả lời thế nào?</div>${ch.map((o,j)=>`<button class="chopt" data-i="${o.i}"><em>${'ABCD'[j]}.</em>${esc(o.x[0])}</button>`).join('')}`;
+ P.querySelectorAll('.chopt').forEach(b=>b.onclick=()=>pick(n.ch[+b.dataset.i],tok))}
+async function pick(o,tok){if(!CS||tok!==CS.tok||CS.busy)return;CS.busy=true;const [t,lv,why,next]=o,L=LV[lv];
+ CB.querySelector('#chpanel').innerHTML='';
+ addLog(`<div class="chm out">${esc(t)}<span class="chtag ${L.c}">${lv==='g'?'✔':lv==='r'?'✖':'!'} ${L.n}</span></div>`);
+ CS.picks.push({t,lv,why});shieldAdd(L.d);stamp(lv);await sleep(1300);if(!CS||tok!==CS.tok)return;
+ note(lv,why);CS.busy=false;await sleep(700);playNode(next,tok)}
+function note(lv,why){const L=LV[lv];addLog(`<div class="chnote ${L.c}"><b>${L.e} ${L.n}</b> – ${esc(why)}</div>`)}
+function shieldAdd(d){CS.shield=Math.max(0,Math.min(100,CS.shield+d));meter();const D=CB.querySelector('#chdelta');D.textContent=(d>0?'+':'')+d+'%';D.className='chdelta show '+(d>0?'up':'down');setTimeout(()=>D.className='chdelta',1200)}
+function meter(){const s=CS.shield,f=CB.querySelector('#chfill');f.style.width=s+'%';f.style.background=s>=70?'linear-gradient(90deg,#1abc9c,#2ecc71)':s>=40?'linear-gradient(90deg,#f39c12,#f1c40f)':'linear-gradient(90deg,#c0392b,#e74c3c)';
+ CB.querySelector('#chpct').textContent='An toàn '+s+'%';const l=CB.querySelectorAll('#chlight i');l.forEach(x=>x.className='');l[s>=70?0:s>=40?1:2].className='on'}
+function stamp(lv){const S2=CB.querySelector('#chstamp'),L=LV[lv];S2.className='chstamp show '+L.c;S2.innerHTML=`<div>${lv==='g'?'✔ AN TOÀN':lv==='r'?'✖ NGUY HIỂM':'! CÂN NHẮC'}<small>${lv==='g'?'Lựa chọn đúng':lv==='r'?'Cảnh báo!':'Chưa tốt nhất'}</small></div>`;setTimeout(()=>S2.className='chstamp',1100)}
+function chatBlock(){if(!CS||CS.done||CS.busy)return;const c=CS.c;CS.tok=++CTOK;
+ if(c.legit){CS.picks.push({t:'Chặn & báo cáo',lv:'y',why:'Tin nhắn này là thật.'});shieldAdd(-15);note('y','Đây là tin nhắn thật, không có dấu hiệu lừa đảo. Hãy dựa vào dấu hiệu cụ thể trước khi chặn.');
+  return chatEnd({end:'warn',t:'Cẩn thận quá mức rồi!',x:'Tin nhắn này không đòi tiền, không có link lạ, không hối thúc. Báo cáo nhầm có thể khiến bạn bỏ lỡ thông báo quan trọng.'})}
+ CS.picks.push({t:'Chặn & báo cáo',lv:'g'});
+ addLog(`<div class="chm out">🚫 Đã chặn và báo cáo tài khoản này<span class="chtag safe">✔ An toàn</span></div>`);shieldAdd(5);stamp('g');
+ note('g','Chặn và báo cáo là cách nhanh nhất để cắt đứt liên lạc với kẻ gian. Đừng quên kể với người thân và giữ lại ảnh chụp màn hình.');
+ const bad=CS.picks.some(p=>p.lv==='r');
+ if(S.reports&&ME){S.reports.push({id:'r'+Date.now(),kind:'chat',type:'Tài khoản nhắn tin lừa đảo',target:c.name,reason:c.title,by:ME.name,time:new Date().toLocaleString('vi-VN'),status:'new'});save()}
+ setTimeout(()=>chatEnd({end:bad?'warn':'safe',t:bad?'Suýt nữa thì nguy!':'Bạn đã cắt đứt kẻ gian!',x:bad?'Bạn đã chặn được kẻ gian, nhưng trước đó đã có lựa chọn nguy hiểm. Hãy kể ngay với người thân.':'Bạn nhận ra dấu hiệu lừa đảo và chặn kịp thời.'}),1400)}
+function chatEnd(n){if(!CS||CS.done)return;CS.done=true;const c=CS.c,s=CS.shield;
+ const stars=n.end==='bad'?0:n.end==='safe'&&s>=90?3:s>=60?2:1;
+ const safe=CS.picks.filter(p=>p.lv==='g').length,tot=CS.picks.length,pts=Math.round(s*8+safe*50);
+ const old=CBEST[c.id];let gain=0;if(!old||stars>old.stars){gain=(stars-(old?old.stars:0))*5;CBEST[c.id]={stars,end:n.end,shield:s};csave();
+  if(ME&&gain>0){S.pts[ME.role]+=gain;save();hud()}}
+ const idx=CHATS.indexOf(c),next=CHATS.find((x,i)=>i>idx&&!CBEST[x.id])||CHATS.find(x=>!CBEST[x.id]);
+ const face={safe:'😎',warn:'😥',bad:'😱'}[n.end],lab={safe:['An toàn','Lựa chọn đúng'],warn:['Suýt gặp nguy','Cần cân nhắc'],bad:['Nguy hiểm','Đã mắc bẫy']}[n.end];
+ const P=CB.querySelector('#chpanel');P.innerHTML='';
+ const box=document.createElement('div');box.className='chend';box.innerHTML=`<div class="chcard2"><div class="chseal ${n.end}">${lab[0]}<small>${lab[1]}</small></div>
+  <div class="chface">${face}</div><h3>${esc(n.t)}</h3><div class="chstars">${'★'.repeat(stars)}<s>${'★'.repeat(3-stars)}</s></div><p>${esc(n.x)}</p>
+  <div class="chnums"><div><b>${pts}</b>điểm</div><div><b>${safe}/${tot}</b>lựa chọn an toàn</div><div><b>${s}%</b>khiên an toàn</div></div>
+  ${gain?`<div class="chgain">+${gain} điểm vào tài khoản ${esc(ME?ME.name:'')}</div>`:''}
+  <details><summary>📝 Xem lại ${tot} lựa chọn của bạn</summary>${CS.picks.map(p=>`<div class="chrev ${LV[p.lv].c}">${LV[p.lv].e} ${esc(p.t)}${p.why?`<small>${esc(p.why)}</small>`:''}</div>`).join('')}</details>
+  <div class="chlesson"><b>💡 Bài học</b>${esc(c.lesson)}</div>
+  <div class="chsteps"><span>🛑 Dừng trả lời</span><span>📸 Chụp màn hình</span><span>🚫 Chặn &amp; báo cáo</span><span>🗣️ Kể với người tin cậy</span></div>
+  <small class="chhelp">Công an: <b>113</b> · Báo tin nhắn rác: <b>156</b> / <b>5656</b> · Báo cáo web lừa đảo: <b>canhbao.ncsc.gov.vn</b></small>
+  <div class="chbtns">${next?`<button class="btn pri" data-a="next">▶ ${esc(next.title)}</button>`:''}<button class="btn sec" data-a="again">🔄 Chơi lại</button><button class="btn sec" data-a="list">📋 Tình huống khác</button></div></div>`;
+ CB.querySelector('.chroom').appendChild(box);
+ box.querySelector('[data-a=again]').onclick=()=>chatStart(c.id);box.querySelector('[data-a=list]').onclick=drawChatList;
+ const nb=box.querySelector('[data-a=next]');if(nb)nb.onclick=()=>chatStart(next.id);
+ CB.querySelector('#chblock').disabled=true}
+
+</script>
+<script>
+[['i1','browser'],['i2','fabe'],['i3','guide'],['s1','browser'],['s2','fabe'],['s3','guide'],['t1','browser'],['t2','fabe'],['t3','guide'],['i4','chat'],['s4','chat'],['t4','chat']].forEach(([id,k])=>document.getElementById(id).outerHTML=IC[k]);
+document.getElementById('t0').outerHTML=IC.start;
+</script>
+</body></html>

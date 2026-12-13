@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fabe – Giả lập mạng xã hội phòng chống lừa đảo</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="wall"></div>
+<div id="login">
+ <div class="time" id="lt"></div><div class="date" id="ld"></div>
+ <div class="accs">
+  <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b><small>Duyệt bài vào nhóm</small></button>
+  <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b><small>Thành viên nhóm</small></button>
+ </div>
+</div>
+<div id="desk" class="hidden">
+ <div class="icons">
+  <button class="dico" ondblclick="iconOpen('browser',event)" onclick="iconOpen('browser',event)"><span id="i1"></span>Trình duyệt</button>
+  <button class="dico" ondblclick="iconOpen('fabe',event)" onclick="iconOpen('fabe',event)"><span id="i2"></span>Fabe</button>
+  <button class="dico" ondblclick="iconOpen('chat',event)" onclick="iconOpen('chat',event)"><span id="i4"></span>Tin nhắn</button>
+  <button class="dico" ondblclick="iconOpen('guide',event)" onclick="iconOpen('guide',event)"><span id="i3"></span>Hướng dẫn</button>
+ </div>
+ <div id="wins"></div>
+ <div id="start" class="hidden"><div class="sbody"><h4>Ứng dụng</h4><div class="sapps">
+  <button class="sapp" onclick="openApp('browser');$('#start').classList.add('hidden')"><span id="s1"></span>Trình duyệt</button>
+  <button class="sapp" onclick="openApp('fabe');$('#start').classList.add('hidden')"><span id="s2"></span>Fabe</button>
+  <button class="sapp" onclick="openApp('chat');$('#start').classList.add('hidden')"><span id="s4"></span>Tin nhắn</button>
+  <button class="sapp" onclick="openApp('guide');$('#start').classList.add('hidden')"><span id="s3"></span>Hướng dẫn</button></div></div>
+  <div class="sfoot"><span id="sav"></span><b id="sname"></b><button onclick="logout()">Đổi tài khoản</button></div></div>
+ <div class="tb">
+  <div class="tbhud" id="tbhud"></div>
+  <button class="tbi" id="bstart" title="Bắt đầu" onclick="$('#start').classList.toggle('hidden')"><span id="t0"></span></button>
+  <div class="tsearch">🔍 Tìm kiếm</div>
+  <button class="tbi" data-app="browser" title="Trình duyệt" onclick="tbClick('browser')"><span id="t1"></span></button>
+  <button class="tbi" data-app="fabe" title="Fabe" onclick="tbClick('fabe')"><span id="t2"></span></button>
+  <button class="tbi" data-app="chat" title="Tin nhắn" onclick="tbClick('chat')"><span id="t4"></span></button>
+  <button class="tbi" data-app="guide" title="Hướng dẫn" onclick="tbClick('guide')"><span id="t3"></span></button>
+  <div class="tray" id="tray"></div>
+ </div>
+</div>
+<script src="data.js"></script><script src="app.js"></script><script src="chat-data.js"></script><script src="chat.js"></script>
+<script>
+[['i1','browser'],['i2','fabe'],['i3','guide'],['s1','browser'],['s2','fabe'],['s3','guide'],['t1','browser'],['t2','fabe'],['t3','guide'],['i4','chat'],['s4','chat'],['t4','chat']].forEach(([id,k])=>document.getElementById(id).outerHTML=IC[k]);
+document.getElementById('t0').outerHTML=IC.start;
+</script>
+</body></html>
