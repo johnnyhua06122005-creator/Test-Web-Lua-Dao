@@ -7,21 +7,22 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LV={g:{c:'safe',n:'An toàn',e:'🟢',d:5},y:{c:'warn',n:'Cần cân nhắc',e:'🟡',d:-15},r:{c:'bad',n:'Nguy hiểm',e:'🔴',d:-40}};
 const MODE={text:'💬 Tin nhắn',call:'📞 Cuộc gọi đến',video:'📹 Cuộc gọi video'};
 
-IC.chat='<svg viewBox="0 0 48 48"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c6ff"/><stop offset="1" stop-color="#a033ff"/></linearGradient></defs><path d="M24 4C12.4 4 4 12.4 4 23c0 5.7 2.4 10.6 6.4 14v7l6.6-3.6c2.2.6 4.5 1 7 1 11.6 0 20-8.4 20-19S35.6 4 24 4z" fill="url(#cg1)"/><path d="M12 28l8-8 5 5 9-6-8 8-5-5z" fill="#fff"/></svg>';
+IC.chat='<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#ff4d5e"/><rect x="8" y="13" width="32" height="23" rx="3" fill="#fff"/><path d="M9 15l15 11 15-11" fill="none" stroke="#ff4d5e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="27" r="6" fill="#ffd84d" stroke="#1b1340" stroke-width="1.6"/><path d="M21.3 27l1.9 1.9 3.6-3.8" fill="none" stroke="#1b1340" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 APPS.chat={title:'Tin nhắn',icon:IC.chat,w:.6,h:.9,x:.2,y:.03,render:renderChat};
 
 function renderChat(el){CB=el;CS=null;CTOK++;drawChatList()}
-function cstat(){const ids=CHATS.map(c=>c.id),done=ids.filter(i=>CBEST[i]);return {done:done.length,stars:done.reduce((a,i)=>a+CBEST[i].stars,0)}}
+function cbp(b){return b.pts!=null?b.pts:(b.stars||0)*5}
+function cstat(){const ids=CHATS.map(c=>c.id),done=ids.filter(i=>CBEST[i]);return {done:done.length,pts:done.reduce((a,i)=>a+cbp(CBEST[i]),0)}}
 function drawChatList(){if(!CB)return;CS=null;CTOK++;const st=cstat();
  const cats=Object.entries(CHAT_CATS).filter(([k])=>CHATS.some(c=>c.cat===k));
  const list=CHATS.filter(c=>CF==='all'||c.cat===CF);
  CB.innerHTML=`<div class="ch"><div class="chhome">
-  <div class="chhero"><div><h2>💬 Bạn sẽ trả lời thế nào?</h2><p>Người lạ nhắn tin, gọi điện cho bạn. Mỗi câu trả lời dẫn tới một kết cục khác nhau. Đèn tín hiệu 🟢🟡🔴 và <b>khiên an toàn</b> cho biết bạn đang an toàn hay gặp nguy.</p></div>
-   <div class="chstat"><div><b>${st.done}/${CHATS.length}</b>đã chơi</div><div><b>⭐ ${st.stars}</b>sao</div></div></div>
-  <div class="chacts"><button class="btn pri" id="chrand">🎲 Tình huống ngẫu nhiên</button>${st.done?'<button class="btn sec" id="chreset">↺ Chơi lại từ đầu</button>':''}</div>
-  <div class="chcats"><button data-c="all" class="${CF==='all'?'on':''}">✨ Tất cả <em>${CHATS.length}</em></button>${cats.map(([k,v])=>`<button data-c="${k}" class="${CF===k?'on':''}">${v.i} ${v.n} <em>${CHATS.filter(c=>c.cat===k).length}</em></button>`).join('')}</div>
-  <div class="chgrid">${list.map(c=>{const b=CBEST[c.id];return `<button class="chcard" data-id="${c.id}" style="--cc:${c.col}"><span class="chico">${c.ico}</span>${b?`<span class="chbadge ${b.end}">${'★'.repeat(b.stars)+'☆'.repeat(3-b.stars)}</span>`:'<span class="chbadge new">Mới</span>'}<b>${esc(c.title)}</b><small>${CHAT_CATS[c.cat].i} ${CHAT_CATS[c.cat].n} · ${MODE[c.mode]}</small></button>`}).join('')}</div>
-  <div class="chtip">🛟 <b>Gặp người lạ nhắn tin khiến bạn lo lắng:</b> dừng trả lời → chụp màn hình → chặn &amp; báo cáo → kể với người thân, thầy cô. Gọi <b>113</b> khi bị đe dọa, mất tiền. Báo tin nhắn rác tới <b>156</b> hoặc <b>5656</b>.</div>
+  <div class="chhero"><div><h2>Bạn sẽ trả lời thế nào?</h2><p>Người lạ nhắn tin, gọi điện cho bạn. Mỗi câu trả lời dẫn tới một kết cục khác. Thanh khiên cho biết bạn đang an toàn hay gặp nguy.</p></div>
+   <div class="chstat"><div><b>${st.done}/${CHATS.length}</b>đã chơi</div><div><b>${st.pts}</b>điểm</div></div></div>
+  <div class="chacts"><button class="btn pri" id="chrand">Chơi ngẫu nhiên</button>${st.done?'<button class="btn sec" id="chreset">↺ Chơi lại từ đầu</button>':''}</div>
+  <div class="chcats"><button data-c="all" class="${CF==='all'?'on':''}">Tất cả <em>${CHATS.length}</em></button>${cats.map(([k,v])=>`<button data-c="${k}" class="${CF===k?'on':''}">${v.n} <em>${CHATS.filter(c=>c.cat===k).length}</em></button>`).join('')}</div>
+  <div class="chgrid">${list.map(c=>{const b=CBEST[c.id];return `<button class="chcard" data-id="${c.id}" style="--cc:${c.col}"><span class="chico">${c.ico}</span>${b?`<span class="chbadge ${b.end}">${cbp(b)} điểm</span>`:'<span class="chbadge new">Mới</span>'}<b>${esc(c.title)}</b><small>${CHAT_CATS[c.cat].n} · ${MODE[c.mode].slice(MODE[c.mode].indexOf(' ')+1)}</small></button>`}).join('')}</div>
+  <div class="chtip">Gặp người lạ làm bạn lo: dừng trả lời, chụp màn hình, chặn và báo cáo, rồi kể với người thân hoặc thầy cô. Bị đe dọa hay mất tiền thì gọi 113.</div>
  </div></div>`;
  CB.querySelectorAll('.chcats button').forEach(b=>b.onclick=()=>{CF=b.dataset.c;drawChatList()});
  CB.querySelectorAll('.chcard').forEach(b=>b.onclick=()=>chatStart(b.dataset.id));
@@ -89,22 +90,21 @@ function chatBlock(){if(!CS||CS.done||CS.busy)return;const c=CS.c;CS.tok=++CTOK;
  if(S.reports&&ME){S.reports.push({id:'r'+Date.now(),kind:'chat',type:'Tài khoản nhắn tin lừa đảo',target:c.name,reason:c.title,by:ME.name,time:new Date().toLocaleString('vi-VN'),status:'new'});save()}
  setTimeout(()=>chatEnd({end:bad?'warn':'safe',t:bad?'Suýt nữa thì nguy!':'Bạn đã cắt đứt kẻ gian!',x:bad?'Bạn đã chặn được kẻ gian, nhưng trước đó đã có lựa chọn nguy hiểm. Hãy kể ngay với người thân.':'Bạn nhận ra dấu hiệu lừa đảo và chặn kịp thời.'}),1400)}
 function chatEnd(n){if(!CS||CS.done)return;CS.done=true;const c=CS.c,s=CS.shield;
- const stars=n.end==='bad'?0:n.end==='safe'&&s>=90?3:s>=60?2:1;
- const safe=CS.picks.filter(p=>p.lv==='g').length,tot=CS.picks.length,pts=Math.round(s*8+safe*50);
- const old=CBEST[c.id];let gain=0;if(!old||stars>old.stars){gain=(stars-(old?old.stars:0))*5;CBEST[c.id]={stars,end:n.end,shield:s};csave();
+ const award=n.end==='bad'?0:n.end==='safe'&&s>=90?15:s>=60?10:5;
+ const safe=CS.picks.filter(p=>p.lv==='g').length,tot=CS.picks.length;
+ const old=CBEST[c.id];let gain=0;if(!old||award>cbp(old)){gain=award-(old?cbp(old):0);CBEST[c.id]={pts:award,end:n.end,shield:s};csave();
   if(ME&&gain>0){S.pts[ME.role]+=gain;save();hud()}}
  const idx=CHATS.indexOf(c),next=CHATS.find((x,i)=>i>idx&&!CBEST[x.id])||CHATS.find(x=>!CBEST[x.id]);
  const face={safe:'😎',warn:'😥',bad:'😱'}[n.end],lab={safe:['An toàn','Lựa chọn đúng'],warn:['Suýt gặp nguy','Cần cân nhắc'],bad:['Nguy hiểm','Đã mắc bẫy']}[n.end];
  const P=CB.querySelector('#chpanel');P.innerHTML='';
- const box=document.createElement('div');box.className='chend';box.innerHTML=`<div class="chcard2"><div class="chseal ${n.end}">${lab[0]}<small>${lab[1]}</small></div>
-  <div class="chface">${face}</div><h3>${esc(n.t)}</h3><div class="chstars">${'★'.repeat(stars)}<s>${'★'.repeat(3-stars)}</s></div><p>${esc(n.x)}</p>
-  <div class="chnums"><div><b>${pts}</b>điểm</div><div><b>${safe}/${tot}</b>lựa chọn an toàn</div><div><b>${s}%</b>khiên an toàn</div></div>
+ const box=document.createElement('div');box.className='chend';box.innerHTML=`<div class="chcard2">${n.end==='bad'?'<div class="moc bad go"><div><span>THẤT BẠI</span></div></div>':'<div class="moc ok go"><div><span>THÀNH CÔNG</span></div></div>'}<h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>
+  <div class="chnums"><div><b>+${award}</b>điểm</div><div><b>${safe}/${tot}</b>lựa chọn an toàn</div><div><b>${s}%</b>khiên an toàn</div></div>
   ${gain?`<div class="chgain">+${gain} điểm vào tài khoản ${esc(ME?ME.name:'')}</div>`:''}
-  <details><summary>📝 Xem lại ${tot} lựa chọn của bạn</summary>${CS.picks.map(p=>`<div class="chrev ${LV[p.lv].c}">${LV[p.lv].e} ${esc(p.t)}${p.why?`<small>${esc(p.why)}</small>`:''}</div>`).join('')}</details>
-  <div class="chlesson"><b>💡 Bài học</b>${esc(c.lesson)}</div>
-  <div class="chsteps"><span>🛑 Dừng trả lời</span><span>📸 Chụp màn hình</span><span>🚫 Chặn &amp; báo cáo</span><span>🗣️ Kể với người tin cậy</span></div>
+  <details><summary>Xem lại ${tot} lựa chọn của bạn</summary>${CS.picks.map(p=>`<div class="chrev ${LV[p.lv].c}">${LV[p.lv].e} ${esc(p.t)}${p.why?`<small>${esc(p.why)}</small>`:''}</div>`).join('')}</details>
+  <div class="chlesson"><b>Bài học</b>${esc(c.lesson)}</div>
+  <div class="chsteps"><span>Dừng trả lời</span><span>Chụp màn hình</span><span>Chặn &amp; báo cáo</span><span>Kể với người tin cậy</span></div>
   <small class="chhelp">Công an: <b>113</b> · Báo tin nhắn rác: <b>156</b> / <b>5656</b> · Báo cáo web lừa đảo: <b>canhbao.ncsc.gov.vn</b></small>
-  <div class="chbtns">${next?`<button class="btn pri" data-a="next">▶ ${esc(next.title)}</button>`:''}<button class="btn sec" data-a="again">🔄 Chơi lại</button><button class="btn sec" data-a="list">📋 Tình huống khác</button></div></div>`;
+  <div class="chbtns">${next?`<button class="btn pri" data-a="next">Tiếp: ${esc(next.title)}</button>`:''}<button class="btn sec" data-a="again">Chơi lại</button><button class="btn sec" data-a="list">Tình huống khác</button></div></div>`;
  CB.querySelector('.chroom').appendChild(box);
  box.querySelector('[data-a=again]').onclick=()=>chatStart(c.id);box.querySelector('[data-a=list]').onclick=drawChatList;
  const nb=box.querySelector('[data-a=next]');if(nb)nb.onclick=()=>chatStart(next.id);

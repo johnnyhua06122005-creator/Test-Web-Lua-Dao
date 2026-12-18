@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fabe – Giả lập mạng xã hội phòng chống lừa đảo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{color-scheme:light;--fs:clamp(13px,.35vw + 9px,15px);--ico:clamp(38px,2.6vw + 12px,56px);--tbh:clamp(44px,3.2vh + 20px,52px);--font:"Segoe UI Variable","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
@@ -493,13 +495,349 @@ body.m .chgrid{grid-template-columns:1fr 1fr}body.m .chstamp div{font-size:28px}
 body.m .tbox:not(.center){left:10px!important;width:calc(100vw - 20px)}
 body.m .tbtn{flex-wrap:wrap}body.m .tbtn button{padding:8px 10px;white-space:nowrap;font-size:13px}
 
+</style><style>
+/* =====================================================================
+   GIAO DIỆN MẪU A: "HỒ SƠ VỤ ÁN"
+   Bàn gỗ tối, bài viết như tờ giấy, đóng dấu ĐÁNG TIN / LỪA ĐẢO.
+   Chữ: Be Vietnam Pro (nội dung) + Space Mono (tiêu đề, nhãn).
+   ===================================================================== */
+:root{--font:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"Space Mono",ui-monospace,Consolas,monospace;
+ --ink:#2a2320;--paper:#fbf6ea;--paper2:#efe3c8;--desk:#231d19;--desk2:#3a2f27;--red:#a8281e;--green:#2e6b34;--blue2:#1d4e89;--muted:#7d6f62}
+body{color:var(--ink)}
+/* ---------- Hình nền, đăng nhập ---------- */
+.wall{background:radial-gradient(ellipse 70% 60% at 35% 20%,#4a3b30,transparent 70%),radial-gradient(ellipse 50% 50% at 80% 90%,#2e241d,transparent 70%),repeating-linear-gradient(92deg,rgba(255,255,255,.015) 0 3px,transparent 3px 11px),#1f1916}
+.wall::after{display:none}
+#login{background:rgba(15,11,9,.45);backdrop-filter:none}
+#login .time{font-family:var(--mono);font-weight:700;letter-spacing:4px;color:#f1e6cf}
+#login .date{font-family:var(--mono);font-size:15px;letter-spacing:2px;color:#b9a991;text-transform:uppercase}
+.acc{background:var(--paper)!important;color:var(--ink)!important;border:0;border-radius:2px;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .15s}
+.acc:nth-child(1){transform:rotate(-1.5deg)}.acc:nth-child(2){transform:rotate(1.2deg)}
+.acc:hover{transform:rotate(0) translateY(-4px)}
+.acc .pic{border-radius:50%;font-family:var(--mono);font-weight:700}
+.acc b{font-family:var(--mono);font-size:15px;letter-spacing:1px;text-transform:uppercase;margin-top:4px}.acc small{color:var(--muted);opacity:1}
+.lhelp{font-family:var(--mono);background:transparent;border:1px dashed #8c7b68;color:#d8cbb3;border-radius:2px;backdrop-filter:none}
+/* ---------- Biểu tượng, cửa sổ, thanh tác vụ ---------- */
+.dico{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:#f1e6cf!important}
+.dico:hover{background:rgba(241,230,207,.08);border-color:rgba(241,230,207,.2)}
+.win{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 18px 50px rgba(0,0,0,.55)}
+.wt{background:#2a221d;color:#e9dcc0}
+.win.inactive .wt{background:#3a2f28;color:#9c8b78}
+.wt .ttl{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.wc button{color:#e9dcc0}.wc button:hover{background:rgba(255,255,255,.08)}
+.tb{background:rgba(26,21,18,.92);border-top:1px solid #4a3d33;backdrop-filter:none}
+.tbi:hover{background:rgba(241,230,207,.1)}.tbi.active::after{background:#e9b949}
+.tsearch{background:#3a2f28;border-color:#4a3d33;color:#b9a991;font-family:var(--mono);font-size:12px;border-radius:2px}
+.tray{color:#e9dcc0;font-family:var(--mono);font-size:11px}.tray:hover{background:rgba(241,230,207,.1)}
+.tbhud{background:var(--paper);border:0;border-radius:2px;font-family:var(--mono);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+#start{background:var(--paper);border-radius:2px;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+#start h4{font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--red);font-size:13px}
+#start .sfoot{background:var(--paper2);border-top:1px dashed #c9b99a}
+.sapp:hover{background:var(--paper2)}
+/* ---------- FABE ---------- */
+.fb{--blue:#1d4e89;--bg:#2b2420;--txt:#2a2320;--sub:#7d6f62;--line:#e0d3b8;--hover:#f3ead6;background:var(--bg) radial-gradient(ellipse 80% 50% at 50% 0,#3d3129,transparent)}
+.fbtop{background:#1f1916;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.fblogo .lg{background:none;border:3px solid #c2402f;color:#e45b45;border-radius:3px;font-family:var(--mono);font-weight:700;font-size:22px;line-height:34px;transform:rotate(-6deg)}
+.fbsearch{background:#3a2f28;color:#b9a991;border-radius:2px}.fbsearch input{color:#f1e6cf}.fbsearch input::placeholder{color:#9c8b78}
+.fbnav button{color:#9c8b78}.fbnav button.on{color:#e9b949;border-bottom-color:#e9b949}.fbnav button.on:hover{border-bottom-color:#e9b949}.fbnav button:hover{background:rgba(241,230,207,.06)}
+.circ{background:#3a2f28;color:#f1e6cf}
+.hud{background:var(--paper);font-family:var(--mono);border-radius:2px}
+.fbleft .li{color:#e9dcc0}.fbleft .li:hover{background:rgba(241,230,207,.07)}.fbleft .li.on{background:rgba(233,185,73,.14);color:#f6d78b}
+.fbleft .li small{color:#9c8b78!important}
+.fbleft .lh{color:#9c8b78;font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.fbleft .sep{background:#4a3d33}
+.card{background:var(--paper);border-radius:2px;box-shadow:0 6px 0 rgba(0,0,0,.28);margin-bottom:22px}
+.post{position:relative}
+.post:nth-child(odd){transform:rotate(-.25deg)}.post:nth-child(even){transform:rotate(.25deg)}
+.post .ph b{font-weight:600}.post .tx{line-height:1.55}
+.pimg{font-family:var(--mono);font-weight:700;font-size:28px;letter-spacing:1px;filter:saturate(.75) sepia(.15)}
+.comp .fake,.cin input,.cm .bub{background:var(--paper2)}
+.acts button{color:var(--muted);font-size:14px}
+.ghd{background:var(--paper);box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.ghd .cover{background:repeating-linear-gradient(-45deg,#3a2f27 0 18px,#33291f 18px 36px);border-radius:0}
+.ghd .cover::after{content:"HỒ SƠ: AN TOÀN TRÊN MẠNG";font-family:var(--mono);font-size:22px;letter-spacing:3px;color:#e9b949;text-shadow:none;border:3px solid #e9b949;padding:4px 14px;transform:rotate(-3deg)}
+.ghd h1{font-weight:600}
+.gtabs button{font-family:var(--mono);font-size:13px;letter-spacing:.5px}.gtabs button.on{color:var(--red);border-color:var(--red)}
+.phead h2{font-family:var(--mono);font-size:16px;letter-spacing:1px;color:#f1e6cf;text-transform:uppercase}
+.mtabs button{font-family:var(--mono)}
+/* hộp nhiệm vụ: tờ giấy có băng dính */
+.task{background:var(--paper2);border:0;border-radius:2px;box-shadow:0 6px 0 rgba(0,0,0,.28);position:relative;padding:18px 20px 14px;transform:rotate(-.4deg);margin-top:10px}
+.task::before{content:"";position:absolute;top:-9px;left:28px;width:64px;height:20px;background:rgba(214,203,182,.85);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.task h4{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-bottom:4px}
+.task p{font-size:14.5px;line-height:1.55}.task i{font-style:normal;font-weight:600}
+.task small{display:block;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+/* nút */
+.btn{border-radius:2px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.5px}
+.btn.pri,.ch .btn.pri{background:var(--ink);color:#f1e6cf}.btn.pri:hover,.ch .btn.pri:hover{background:#000}
+.btn.sec,.ch .btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.sec:hover{background:var(--paper2)}
+.btn.ok2{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}.btn.ok2:hover{background:var(--green);color:#fff}
+.btn.bad2{background:var(--red);color:#fff}.btn.bad2:hover{background:#8a1f17}
+.btn.chk{background:transparent;color:var(--blue2);text-decoration:underline;text-underline-offset:3px}.btn.chk:hover{background:none;color:#000}
+.pact{border-top:1px dashed #d4c4a3}
+/* hộp Đúng/Sai */
+.fbk{background:none!important;border:0!important;border-top:2px dashed #cdbc9b!important;border-radius:0;margin:4px 16px 12px;padding:12px 0 2px}
+.fbk .fh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fbk .pill{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.fbk.ok .pill{color:var(--green)}.fbk.ok .pill::before{content:"✔ "}.fbk.bad .pill{color:var(--red)}.fbk.bad .pill::before{content:"✖ "}
+.fbk .fh b{font-weight:600;font-size:15px}
+.fbk{position:relative}.fbk .pts{font-family:var(--mono);font-size:12px}.fbk .lead{display:block;font-weight:600;font-size:15px;margin-top:3px;padding-right:120px}.fbk.ok .pts{color:var(--green)}.fbk.bad .pts{color:var(--red)}
+.fbk p{margin:5px 0 4px;font-size:14.5px;line-height:1.5}
+.fbk .src{font-size:12.5px;color:var(--muted);margin-top:2px}.fbk .src a{color:var(--blue2)}
+.fbk .btn{margin-top:10px}
+/* con dấu trên bài đã xử lý */
+.stamp{position:absolute;right:0;top:-16px;background:var(--paper);font-family:var(--mono);font-weight:700;font-size:17px;letter-spacing:2px;padding:1px 10px;border:3px solid;transform:rotate(-9deg);opacity:.85;pointer-events:none;animation:stampin .35s cubic-bezier(.2,1.6,.4,1)}
+.stamp.scam{color:var(--red)}.stamp.real{color:var(--green)}
+@keyframes stampin{from{transform:rotate(-9deg) scale(2);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:.85}}
+.tag{border-radius:2px;font-family:var(--mono);font-size:11px}
+.score>div{font-family:var(--mono)}
+.modal .mbox{border-radius:2px;background:var(--paper)}
+.toast{font-family:var(--mono);border-radius:2px}
+/* ---------- Trình duyệt, Hướng dẫn ---------- */
+.guide{padding:24px 28px;overflow:auto;height:100%;background:var(--paper);font-size:14.5px;line-height:1.6}
+.guide h2{font-family:var(--mono);font-size:18px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.guide h3{font-family:var(--mono);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 4px;color:var(--ink);border-bottom:1px dashed #cdbc9b;padding-bottom:3px}
+.guide i{font-style:normal;font-weight:600}.guide ul{margin-left:20px}.guide a{color:var(--blue2)}
+.guide .btn.pri{background:var(--ink)!important;color:#f1e6cf!important}
+/* ---------- Tin nhắn ---------- */
+.ch{background:#2b2420}
+.chhome{color:#e9dcc0}
+.chhero{background:var(--paper);color:var(--ink);border-radius:2px;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.chhero h2{font-family:var(--mono);font-size:17px;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+.chhero p{opacity:1;color:#4a3f37}
+.chstat div{background:var(--paper2);border-radius:2px;font-family:var(--mono)}
+.chcats button{background:transparent;border:1px solid #5a4a3d;color:#d8cbb3;border-radius:2px;font-family:var(--mono);font-size:12px}
+.chcats button em{background:#3a2f28;color:#e9dcc0;border-radius:2px}
+.chcats button.on{background:#e9b949;color:var(--ink);border-color:#e9b949}.chcats button.on em{background:rgba(0,0,0,.15);color:var(--ink)}
+.chcard{background:var(--paper);border-radius:2px;border-top:0;border-left:5px solid var(--cc);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.chcard b{font-weight:600}.chcard small{color:var(--muted)}
+.chbadge{border-radius:2px;font-family:var(--mono)}
+.chtip{background:var(--paper2);color:var(--ink);border-left-color:var(--red);border-radius:2px}
+.chhead{background:#1f1916}
+.chbar{background:var(--paper);border-color:#d4c4a3;font-family:var(--mono);font-size:12px}
+.chlog{background:#e9dcc0 radial-gradient(rgba(0,0,0,.06) 1px,transparent 1px) 0 0/16px 16px}
+.chpanel{background:var(--paper);border-color:#d4c4a3}
+.chm.in{background:#fff;border-radius:3px 14px 14px 3px}
+.chm.out{background:var(--ink);color:#f1e6cf;border-radius:14px 3px 3px 14px}
+.chtag{font-family:var(--mono);border-radius:0}
+.chsys{background:#f7e98e;border:0;border-radius:2px;box-shadow:0 3px 0 rgba(0,0,0,.15);font-weight:500}
+.chsys small{font-family:var(--mono);color:#7a6a2a}
+.chnote{border-radius:2px;background:var(--paper)}
+.chq,.chok{font-family:var(--mono)}
+.chopt{background:#fff;border:2px solid #d4c4a3;border-radius:2px}.chopt:hover{border-color:var(--ink);background:var(--paper)}.chopt em{color:var(--red);font-family:var(--mono)}
+.chstamp div{font-family:var(--mono);border-radius:2px;background:rgba(251,246,234,.92)}
+.chcard2{background:var(--paper);border-radius:2px;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.chcard2 h3{color:var(--ink);font-weight:600}
+.chseal{font-family:var(--mono);border-radius:2px}
+.chnums div{background:var(--paper2);border-radius:2px;font-family:var(--mono)}
+.chlesson{background:var(--paper2);border-radius:2px}
+.chsteps span{background:var(--paper2);border-radius:2px;font-weight:600}
+/* ---------- Hướng dẫn từng bước ---------- */
+.tour{font-family:var(--font)}
+.tbox{background:var(--paper);border-radius:2px;box-shadow:0 10px 0 rgba(0,0,0,.4)}
+.tbox h3{font-family:var(--mono);font-size:15px;letter-spacing:1px;color:var(--red)}
+.tbtn button{border-radius:2px;font-family:var(--mono);font-size:13px}
+.tnext{background:var(--ink)}.tnext:hover{background:#000}.tnext.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.tprev{background:var(--paper2)}
+.tstep i.on{background:var(--red)}.tstep i.done{background:#d9a79f}
+.tspot{border-radius:4px;box-shadow:0 0 0 9999px rgba(15,11,9,.7),0 0 0 3px #e9b949;animation:none}
+.chok{background:var(--paper2);border:0;color:var(--ink);border-radius:2px}
+body.m .fbk .lead{padding-right:0}body.m .stamp{font-size:14px;top:-14px}
+.chacts .btn.pri{background:#e9b949;color:var(--ink)}.chacts .btn.pri:hover{background:#f3c95c}.chacts .btn.sec{color:#e9dcc0;box-shadow:inset 0 0 0 2px #8c7b68}.chacts .btn.sec:hover{background:rgba(241,230,207,.08)}
+/* khung sáng hướng dẫn: một màu vàng, sáng lên tối xuống */
+.tspot{animation:tpulse 1.6s ease-in-out infinite}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 9999px rgba(15,11,9,.7),0 0 0 3px rgba(233,185,73,.35),0 0 6px 1px rgba(233,185,73,.2)}50%{box-shadow:0 0 0 9999px rgba(15,11,9,.7),0 0 0 3px rgba(233,185,73,1),0 0 28px 8px rgba(233,185,73,.7)}}
+
+/* hộp hướng dẫn: to hơn, chỉnh được cỡ chữ */
+.tbox{width:min(var(--tw,520px),calc(100vw - 20px));padding:20px 24px 18px}
+.tbox.center{width:min(var(--tc,640px),calc(100vw - 20px))}
+.tbox .tx{font-size:var(--tf,18px);line-height:1.6}
+.tbox h3{font-size:calc(var(--tf,18px) + 2px);margin:10px 0 8px}
+.tbtn button{font-size:calc(var(--tf,18px) - 3px);padding:10px 16px}
+.tsize{display:flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted,#65676b)}
+.tsize button{border:1.5px solid currentColor;background:transparent;color:var(--ink,#1c1e21);border-radius:2px;padding:2px 8px;font-family:var(--mono);font-weight:700;font-size:13px;cursor:pointer}
+.tsize button:disabled{opacity:.3;cursor:default}.tsize b{min-width:54px;text-align:center;color:var(--ink,#1c1e21)}
+.tbox{padding:22px 32px 20px;box-sizing:border-box}
+.tbox .tx{overflow-wrap:break-word;max-width:100%}
+.tbox ul{margin:8px 0 8px 22px;padding-right:4px}
+.tno{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--muted);cursor:pointer}.tno input{width:16px;height:16px;accent-color:var(--ink);-webkit-appearance:auto;appearance:auto}
+
+/* thanh tác vụ to hơn, bỏ ô tìm kiếm */
+:root{--tbh:64px}
+.tb{height:var(--tbh)}
+.tbi{width:54px;height:54px;border-radius:6px}.tbi svg{width:34px;height:34px}
+.tbi.open::after{bottom:1px;width:8px;height:4px}.tbi.active::after{width:22px}
+.tbhud{padding:8px 14px;gap:12px}.tbhud .hpbar{width:110px;height:10px}
+.tbhud .hud,.tbhud{font-size:17px}.tbhud .hpn{font-size:16px}.tbhud .hpi{font-size:19px}
+.tray{font-size:14px;line-height:1.4}
+
+.ptn small{font-family:var(--mono);font-size:.72em;font-weight:400;opacity:.75;margin-right:4px;text-transform:uppercase}
+
+/* ===== Dấu mộc THÀNH CÔNG / THẤT BẠI ===== */
+.card.post{position:relative}
+.moc{position:absolute;left:0;right:0;top:0;bottom:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}
+.fb .moc{bottom:auto;height:min(78%,330px)}
+.moc>div{--c:#c0392b;color:var(--c);border:7px solid var(--c);outline:3px solid var(--c);outline-offset:5px;padding:10px 30px;transform:rotate(-12deg);opacity:.82;mix-blend-mode:multiply;
+ -webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.moc span{display:block;font-family:var(--mono);font-weight:700;font-size:clamp(34px,7vw,64px);letter-spacing:6px;line-height:1.1;white-space:nowrap}
+.moc.ok>div{--c:#1e7a46}
+.moc.go>div{animation:mocin .45s cubic-bezier(.3,1.5,.5,1) both}
+.moc.go{animation:mocshake .35s .3s}
+@keyframes mocin{0%{transform:rotate(-12deg) scale(3);opacity:0}70%{transform:rotate(-12deg) scale(.94);opacity:.9}100%{transform:rotate(-12deg) scale(1);opacity:.82}}
+@keyframes mocshake{0%,100%{transform:none}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,1px)}}
+.chcard2{overflow:hidden}.chcard2 .moc{height:150px;bottom:auto;top:0}.chcard2 .moc span{font-size:46px}
+.chcard2 h3{margin-top:110px!important}
+.fbk.ok .pill::before,.fbk.bad .pill::before{content:none}
+body.m .moc span{font-size:34px;letter-spacing:3px}
+.chcard2 .moc{top:18px;height:150px}.chcard2 h3{margin-top:128px!important}.moc>div{opacity:.88}
+.chcard2 .moc{overflow:visible;top:14px;height:160px}.chcard2 .moc span{font-size:40px}.chcard2 h3{margin-top:140px!important}
+/* chung cho 3 mẫu: bỏ icon emoji ở thanh bên */
+.fbleft .li .ii{display:none}
+.post:nth-child(odd),.post:nth-child(even){transform:none}
+.task{transform:none}.task::before{display:none}
+/* ===== MẪU 2: GAME SÁNG MÀU — viền đậm, bóng khối, nút to như game ===== */
+:root{--g2:"Baloo 2",var(--font);--ink:#1b1340;--paper:#fff;--paper2:#f1edff;--red:#ff4d5e;--green:#16b364;--muted:#6a6490}
+.wall{background:radial-gradient(circle at 20% 15%,#ffd84d 0 8%,transparent 8.3%),radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(160deg,#21c3c9,#2a8cf0 55%,#5b3fd6)}
+.dico{color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.win{border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #1b1340,0 10px 0 #1b1340}
+.wt{background:#1b1340;color:#fff}.win.inactive .wt{background:#3b3466}
+.fb{--blue:#5b3fd6;--bg:#f1edff;--sub:#6a6490;--line:#1b1340;--hover:#e6e0ff;background:#f1edff;font-family:var(--g2);font-size:16px}
+.fbtop{background:#5b3fd6;box-shadow:0 4px 0 #1b1340;height:62px}
+.fblogo .lg{background:#ffd84d;color:#1b1340;border:3px solid #1b1340;border-radius:12px;transform:rotate(-6deg);font-family:var(--g2);font-weight:800;font-size:26px;line-height:36px;box-shadow:0 3px 0 #1b1340}
+.fbsearch{background:rgba(255,255,255,.18);border-radius:14px;color:#fff}.fbsearch input{color:#fff;font-family:var(--g2)}.fbsearch input::placeholder{color:#d9d2ff}
+.fbnav{height:62px}.fbnav button{color:#c9bfff}.fbnav button.on,.fbnav button.on:hover{color:#ffd84d;border-bottom:5px solid #ffd84d;height:62px}
+.circ{background:rgba(255,255,255,.18);color:#fff}
+.hud{background:#fff;border:3px solid #1b1340;border-radius:14px;box-shadow:0 3px 0 #1b1340;font-family:var(--g2);font-weight:800}
+.fbleft .li{color:#1b1340;border-radius:14px;font-weight:700}.fbleft .li:hover{background:#e6e0ff}
+.fbleft .li.on{background:#fff;box-shadow:0 0 0 3px #1b1340,0 4px 0 3px #1b1340;color:#5b3fd6}
+.fbleft .lh{font-family:var(--g2);font-weight:800;color:#5b3fd6;letter-spacing:1px;font-size:13px}
+.fbleft .sep{background:#d1c8ff;height:2px}
+.fbleft .cnt{background:#ff4d5e;border:2px solid #1b1340}
+.card{background:#fff;border-radius:18px;box-shadow:0 0 0 3px #1b1340,0 7px 0 3px #1b1340;margin-bottom:26px;overflow:hidden}
+.post .ph b{font-weight:800;font-size:17px}
+.post .tx{font-size:16px;line-height:1.55}
+.pimg{font-family:var(--g2);font-weight:800;font-size:36px;filter:none;border-top:3px solid #1b1340;border-bottom:3px solid #1b1340}
+.ghd{background:#fff;box-shadow:0 4px 0 #1b1340}
+.ghd .cover{background:radial-gradient(rgba(255,255,255,.2) 2px,transparent 2.5px) 0 0/22px 22px,linear-gradient(120deg,#ff7a59,#ff4d5e 50%,#c93fd6);height:160px}
+.ghd .cover::after{content:"NHIỆM VỤ: SĂN LỪA ĐẢO";font-family:var(--g2);font-weight:800;font-size:30px;letter-spacing:1px;color:#fff;border:4px solid #1b1340;background:#1b1340;padding:4px 18px;border-radius:14px;transform:rotate(-3deg);text-shadow:none;box-shadow:0 5px 0 #ffd84d}
+.ghd h1{font-weight:800;font-size:32px}
+.gtabs button{font-family:var(--g2);font-weight:700;font-size:16px}.gtabs button.on{color:#5b3fd6;border-color:#5b3fd6}
+.phead h2{font-family:var(--g2);font-weight:800;color:#1b1340;font-size:24px;text-transform:none;letter-spacing:0}
+.mtabs button{font-family:var(--g2)!important;font-weight:700!important;background:#fff!important;border:3px solid #1b1340!important;border-radius:14px!important;box-shadow:0 3px 0 #1b1340;color:#1b1340!important}.mtabs button.on{background:#ffd84d!important}
+.task{background:#ffd84d;border:3px solid #1b1340;border-radius:18px;box-shadow:0 6px 0 #1b1340}
+.task h4{font-family:var(--g2);font-weight:800;font-size:15px;letter-spacing:1px;color:#1b1340}
+.task p{font-size:16px}.task small{font-family:var(--g2);font-weight:700;color:#1b1340}
+.btn{font-family:var(--g2);font-weight:800;font-size:16px;letter-spacing:0;border-radius:14px;padding:10px 20px;border:3px solid #1b1340;box-shadow:0 4px 0 #1b1340;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 #1b1340}
+.btn.pri{background:#5b3fd6;color:#fff}.btn.sec{background:#fff;color:#1b1340;box-shadow:0 4px 0 #1b1340}
+.btn.ok2{background:#16b364;color:#fff;box-shadow:0 4px 0 #1b1340}.btn.ok2:hover{background:#13a058}
+.btn.bad2{background:#ff4d5e;color:#fff}.btn.bad2:hover{background:#f03a4c}
+.btn.chk{background:#fff;color:#1b1340;text-decoration:none;box-shadow:0 4px 0 #1b1340}.btn.chk:hover{background:#f1edff}
+.pact{border-top:3px dashed #d1c8ff;gap:12px}
+.fbk{border-top:3px dashed #d1c8ff!important}
+.fbk .pill,.fbk .pts{font-family:var(--g2);font-weight:800;font-size:15px;letter-spacing:.5px}
+.moc span{font-family:var(--g2);font-weight:800}
+.tb{background:#1b1340;border-top:0}
+.tbhud{border-radius:14px;border:3px solid #1b1340;font-family:var(--g2);font-weight:800}
+/* --- Mẫu 2 mở rộng: đăng nhập, menu, Tin nhắn, Hướng dẫn, hộp hướng dẫn --- */
+#login{background:rgba(27,19,64,.25)}
+#login .time,#login .date{font-family:var(--g2);font-weight:800;color:#fff;text-shadow:0 4px 0 #1b1340}
+.acc{background:#fff!important;border-radius:18px!important;box-shadow:0 0 0 3px #1b1340,0 7px 0 3px #1b1340!important;transform:none!important}
+.acc:hover{transform:translateY(-4px)!important;background:#fff7d1!important}
+.acc b{font-family:var(--g2);font-weight:800;font-size:18px;text-transform:none;letter-spacing:0}
+.lhelp{font-family:var(--g2);font-weight:800;background:#ffd84d;color:#1b1340;border:3px solid #1b1340;border-radius:14px;box-shadow:0 4px 0 #1b1340}
+#start{border-radius:18px;box-shadow:0 0 0 3px #1b1340,0 8px 0 3px #1b1340;background:#fff}
+#start h4{font-family:var(--g2);color:#5b3fd6}
+.wt .ttl{font-family:var(--g2);font-weight:700;font-size:14px;letter-spacing:.5px;text-transform:none}
+.tray{color:#fff;font-family:var(--g2);font-weight:600}
+.tbi:hover{background:rgba(255,255,255,.12)}.tbi.active::after{background:#ffd84d}
+/* Tin nhắn */
+.ch{background:#f1edff;font-family:var(--g2)}
+.chhome{color:#1b1340}
+.chhero{background:#5b3fd6;color:#fff;border-radius:18px;box-shadow:0 0 0 3px #1b1340,0 7px 0 3px #1b1340}
+.chhero h2{font-family:var(--g2);font-weight:800;color:#ffd84d;font-size:22px;text-transform:none;letter-spacing:0}
+.chhero p{color:#e9e4ff}
+.chstat div{background:#fff;color:#1b1340;border:3px solid #1b1340;border-radius:14px;font-family:var(--g2);font-weight:700}
+.chcats button{background:#fff;border:2px solid #1b1340;color:#1b1340;border-radius:12px;font-family:var(--g2);font-weight:700;font-size:14px}
+.chcats button em{background:#f1edff;color:#1b1340;border-radius:8px}
+.chcats button.on{background:#ffd84d;border-color:#1b1340}
+.chcard{background:#fff;border-radius:18px;border:0;border-top:8px solid var(--cc);box-shadow:0 0 0 3px #1b1340,0 6px 0 3px #1b1340}
+.chcard b{font-weight:800}.chbadge{border-radius:10px;font-family:var(--g2);font-weight:800}
+.chhead{background:#5b3fd6;color:#fff}
+.chbar{background:#fff;border-color:#1b1340;font-family:var(--g2)}
+.chlog{background:#f1edff radial-gradient(rgba(91,63,214,.12) 2px,transparent 2.5px) 0 0/22px 22px}
+.chpanel{background:#fff;border-color:#1b1340}
+.chm.in{background:#fff;border:2px solid #1b1340;border-radius:4px 18px 18px 18px}
+.chm.out{background:#5b3fd6;color:#fff;border-radius:18px 4px 18px 18px}
+.chopt{background:#fff;border:3px solid #1b1340;border-radius:14px;box-shadow:0 4px 0 #1b1340;font-family:var(--g2);font-weight:600}.chopt:hover{background:#fff7d1;border-color:#1b1340}
+.chcard2{background:#fff;border-radius:20px;box-shadow:0 0 0 3px #1b1340,0 8px 0 3px #1b1340}
+.chcard2 h3{font-family:var(--g2);font-weight:800}
+.chnums div,.chlesson,.chsteps span{background:#f1edff;border-radius:12px;font-family:var(--g2)}
+.chacts .btn.pri{background:#ffd84d;color:#1b1340}.chacts .btn.sec{background:#fff;color:#1b1340;box-shadow:0 4px 0 #1b1340}
+.chsys{background:#fff3b0;border:2px solid #1b1340;border-radius:12px}
+/* Hướng dẫn */
+.guide{background:#fff;font-family:var(--g2);font-size:16px}
+.guide h2{font-family:var(--g2);font-weight:800;color:#5b3fd6;font-size:24px;letter-spacing:0;text-transform:none}
+.guide h3{font-family:var(--g2);font-weight:800;font-size:17px;letter-spacing:0;text-transform:none;color:#1b1340;border-bottom:3px dashed #d1c8ff}
+.guide .btn.pri{background:#5b3fd6!important;color:#fff!important}
+/* hộp hướng dẫn từng bước */
+.tbox{background:#fff;border-radius:20px;box-shadow:0 0 0 3px #1b1340,0 8px 0 3px #1b1340;font-family:var(--g2)}
+.tbox h3{font-family:var(--g2);font-weight:800;color:#5b3fd6;letter-spacing:0}
+.tbtn button{font-family:var(--g2);font-weight:800;border-radius:12px}
+.tnext{background:#5b3fd6;border:3px solid #1b1340;box-shadow:0 4px 0 #1b1340}.tnext:hover{background:#4a30c4}
+.tnext.sec{background:#fff;color:#1b1340;box-shadow:0 4px 0 #1b1340}.tprev{background:#f1edff;border:3px solid #1b1340}
+.tstep i.on{background:#5b3fd6}.tstep i.done{background:#b8a9ff}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 9999px rgba(27,19,64,.65),0 0 0 4px rgba(255,216,77,.4)}50%{box-shadow:0 0 0 9999px rgba(27,19,64,.65),0 0 0 4px #ffd84d,0 0 28px 8px rgba(255,216,77,.75)}}
+.modal .mbox{border-radius:20px;background:#fff;box-shadow:0 0 0 3px #1b1340,0 8px 0 3px #1b1340}
+.toast{font-family:var(--g2);border-radius:14px}
+.tbhud .hpn,.tbhud .ptn{color:#1b1340}
+.chcard2 .moc span{font-family:var(--g2)}
+/* hộp hướng dẫn: không bị cắt, khung sáng bo tròn khớp thẻ */
+.tbox{display:flex;flex-direction:column;overflow:hidden}
+.tbox .tx{overflow:auto;min-height:0}
+.tspot{border-radius:24px}
+/* bỏ hình tròn vàng trên hình nền */
+.wall{background:radial-gradient(rgba(255,255,255,.18) 2px,transparent 2.5px) 0 0/26px 26px,linear-gradient(160deg,#21c3c9,#2a8cf0 55%,#5b3fd6)}
+/* trình duyệt: nút và thanh địa chỉ kiểu game */
+.br{font-family:var(--g2)}
+.brtabs{background:#1b1340;height:40px}
+.brtab{color:#d9d2ff;font-family:var(--g2);font-weight:700;font-size:13px;border-radius:12px 12px 0 0}
+.brtab.on{background:#f1edff;color:#1b1340;box-shadow:none}.brtab:not(.on):hover{background:#3b3466}
+.brbar{background:#f1edff;gap:8px;padding:8px 10px;border-bottom:3px solid #1b1340}
+.brbar button{width:38px;height:38px;display:grid;place-items:center;background:#fff;color:#1b1340;border:3px solid #1b1340;border-radius:12px;box-shadow:0 3px 0 #1b1340;transition:transform .08s,box-shadow .08s}
+.brbar button:hover{background:#ffd84d}
+.brbar button:active{transform:translateY(3px);box-shadow:0 0 0 #1b1340}
+.brbar button:disabled{color:#b8b2d6;border-color:#b8b2d6;box-shadow:0 3px 0 #b8b2d6;background:#fff}
+.addr{height:38px;border-radius:12px;background:#fff;border:3px solid #1b1340;gap:8px;padding:0 12px}
+.addr:focus-within{border-color:#5b3fd6;box-shadow:0 0 0 3px rgba(91,63,214,.25)}
+.addr input{font-family:var(--g2);font-size:15px;font-weight:600;color:#1b1340}
+#block{display:grid;place-items:center;color:#5b3fd6}
+.bms{background:#fff;border-bottom:2px solid #d1c8ff}
+.bms a{font-family:var(--g2);font-weight:600;font-size:13px;border-radius:8px}.bms a:hover{background:#f1edff}
+/* icon trình duyệt nét mảnh, tối giản */
+.brbar{gap:2px}
+.brbar button{width:36px;height:36px;background:transparent;border:0;border-radius:50%;box-shadow:none;color:#1b1340}
+.brbar button svg{width:22px;height:22px}
+.brbar button:hover{background:#e2dbff}
+.brbar button:active{transform:none;box-shadow:none;background:#d1c8ff}
+.brbar button:disabled{color:#b8b2d6;background:transparent;box-shadow:none}
+.addr{margin-left:6px;border-width:2px;border-radius:20px}
+#block svg{width:18px;height:18px}
+.fsgo{cursor:pointer}
+.fsr{padding:16px 18px}.fsr h3{font-family:var(--g2);font-weight:800;font-size:20px;color:#1b1340}.fsr p{margin:4px 0 12px;font-size:15px}
+.fsb{display:flex;gap:10px;flex-wrap:wrap}
+/* cửa sổ hẹp: bỏ nút tìm kiếm, căn giữa các nút lựa chọn */
+@container (max-width:900px){
+ .fbsearch{display:none}
+ .fbnav{position:absolute;left:50%;transform:translateX(-50%)}
+ .mtabs{justify-content:safe center;flex-wrap:wrap;padding:12px 10px 4px;overflow:visible}
+}
+
 </style></head><body>
 <div class="wall"></div>
 <div id="login">
  <div class="time" id="lt"></div><div class="date" id="ld"></div>
  <div class="accs">
-  <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b><small>Duyệt bài vào nhóm</small></button>
-  <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b><small>Thành viên nhóm</small></button>
+  <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b></button>
+  <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b></button>
  </div>
  <button class="lhelp" onclick="tourStart('login')">❓ Hướng dẫn sử dụng</button>
 </div>
@@ -520,7 +858,6 @@ body.m .tbtn{flex-wrap:wrap}body.m .tbtn button{padding:8px 10px;white-space:now
  <div class="tb">
   <div class="tbhud" id="tbhud"></div>
   <button class="tbi" id="bstart" title="Bắt đầu" onclick="$('#start').classList.toggle('hidden')"><span id="t0"></span></button>
-  <div class="tsearch">🔍 Tìm kiếm</div>
   <button class="tbi" data-app="browser" title="Trình duyệt" onclick="tbClick('browser')"><span id="t1"></span></button>
   <button class="tbi" data-app="fabe" title="Fabe" onclick="tbClick('fabe')"><span id="t2"></span></button>
   <button class="tbi" data-app="chat" title="Tin nhắn" onclick="tbClick('chat')"><span id="t4"></span></button>
@@ -668,6 +1005,31 @@ const GROUP_POSTS = [
   text:'👋 Chào mừng các bạn đến với nhóm "Sinh viên An toàn mạng"!\n\nNội quy:\n1. Chỉ đăng bài cảnh báo, kinh nghiệm phòng tránh lừa đảo có nguồn rõ ràng.\n2. Không đăng link lạ, quảng cáo vay tiền, việc làm "nhẹ lương cao".\n3. Mọi bài viết đều được quản trị viên duyệt trước khi hiển thị.\n\nThấy bài lừa đảo: bấm ⋯ → Báo cáo bài viết, quản trị viên sẽ xử lý. Ngoài đời thật: gọi 113, báo tin nhắn rác tới 156/5656.', likes:42, comments:[{a:'Lê Hoàng Nam',t:'Cảm ơn ad 👍'}]}
 ];
 
+// ====== NHẬN XÉT NGẮN SAU MỖI BÀI (hiện trong hộp Đúng/Sai) ======
+const SHORT = {
+ p1:'Xin mã OTP để "chuyển tiền hỗ trợ". Không ai được hỏi OTP của bạn.',
+ p2:'Vay mà bắt đóng phí trước, không thẩm định gì cả.',
+ p3:'Dọa "khóa sau 2 giờ" và gửi link lạ. Nhà mạng thật không làm vậy.',
+ p4:'Link nộp phạt đuôi .top, không phải trang .gov.vn. Tra phạt nguội trên VNeID.',
+ p5:'Học bổng thật không thu "phí xác nhận".',
+ p6:'Việc nhẹ lương cao nhưng phải nạp tiền trước.',
+ p7:'Trúng thưởng mà phải đóng phí mới nhận được.',
+ p8:'Người lạ "để lại tài sản", số dư trên web chỉ là số ảo.',
+ p9:'Hàng giảm 30-40% từ tài khoản lạ, rủ góp tiền mua trước.',
+ p10:'Nhờ nhận tiền hộ rồi đòi "tiền xác thực". Hãy gọi điện hỏi lại bạn.',
+ p21:'Sai số liệu: báo gốc viết gần 40.000 tỷ trong 5 năm, không phải 400.000 tỷ trong 1 năm.',
+ p11:'Số liệu khớp báo gốc, không có link lạ, không đòi tiền.',
+ p12:'Lời khuyên đúng, khớp với bài báo, không đòi gì.',
+ p13:'Chia sẻ đúng khuyến cáo của Công an TP.HCM.',
+ p14:'Cảnh báo đúng, giống khuyến cáo của các trường.',
+ p15:'Bài cảnh báo khớp với báo, không đòi tiền.',
+ p16:'Kể lại chuyện thật, lời khuyên đúng, không có link.',
+ p17:'Hướng dẫn dùng kênh chính thức, khớp cảnh báo của Bộ Công an.',
+ p18:'Khớp thông tin trường đã đăng, chỉ nhắc mọi người cảnh giác.',
+ p19:'Đúng địa phương, độ tuổi, số tiền như báo gốc.',
+ p20:'Cảnh báo đúng, không kèm link hay đòi tiền.'
+};
+
 </script><script>
 // ================= Trạng thái =================
 const Q = {p1:'hỗ trợ Tết 400.000 OTP',p2:'vay nhanh phí bảo hiểm khoản vay',p3:'thuê bao khóa sau 2 giờ xác thực',p4:'tin nhắn phạt nguội giảm 50%',p5:'giấy báo học bổng phí xác nhận',p6:'việc làm online nạp tiền Telegram',p7:'livestream cào thẻ trúng thưởng',p8:'để lại tài sản USDT vyx.cc',p9:'OPPO Find X9 giảm 40% Mỹ Linh',p10:'nhận tiền hộ biên lai',p11:'40.000 tỷ lừa đảo trực tuyến',p12:'mã QR dán đè',p13:'2 phải 4 không',p14:'mạo danh trường đại học quỹ lớp',p15:'livestream cào thẻ trúng thưởng',p16:'giả danh nhà mạng thuê bao khóa',p17:'phạt nguội tin nhắn',p18:'Đại học Y Hà Nội học bổng giả mạo',p19:'Facebook ảo Mỹ Linh OPPO',p20:'USDT để lại tài sản',p21:'lừa đảo trực tuyến tỷ đồng 5 năm'};
@@ -737,16 +1099,17 @@ function tbUpdate(active){document.querySelectorAll('.tbi[data-app]').forEach(b=
 function tbClick(id){const w=WINS[id];if(!w)return openApp(id);if(w.classList.contains('hidden')||w.classList.contains('inactive')){w.classList.remove('hidden');focusWin(id)}else{w.classList.add('hidden');tbUpdate()}}
 
 // ================= FABE =================
-let FV='group',GT='disc',FB=null;
+let FV='group',GT='disc',FB=null,FQ='';
 function allPending(){const base=PENDING.filter(p=>!S.decided[p.id]);const up=S.userPosts.filter(p=>!S.decided[p.id]);return [...up,...base]}
 function groupPosts(){const ap=S.approved.map(id=>PENDING.find(p=>p.id===id)||S.userPosts.find(p=>p.id===id)).filter(Boolean);return [...ap.slice().reverse(),...GROUP_POSTS].filter(p=>!S.hidden.includes(p.id))}
 function studentFeed(){const g=groupPosts();const out=[];const pp=PENDING.filter(p=>!S.hidden.includes(p.id));let gi=0;pp.forEach((p,i)=>{out.push(Object.assign({},p,{feed:true}));if(i%3===2&&g[gi])out.push(g[gi++])});return out.concat(g.slice(gi))}
 function renderFabe(el){FB=el;el.innerHTML=`<div class="fb">
- <div class="fbtop"><div class="fblogo"><div class="lg">F</div><div class="fbsearch">🔍<input placeholder="Tìm kiếm trên Fabe"></div></div>
+ <div class="fbtop"><div class="fblogo"><div class="lg">F</div><div class="fbsearch"><span class="fsgo" title="Tìm">🔍</span><input id="fsq" placeholder="Tìm kiếm trên Fabe"></div></div>
   <div class="fbnav"><button data-v="feed" title="Trang chủ">${IC.home}</button><button data-v="group" title="Nhóm">${IC.group}<span class="nb hidden" id="nbc"></span></button></div>
   <div class="fbright"><div class="hud" id="hud"></div><button class="circ" title="Thông báo">🔔</button>${av(ME.ini,ME.col,40)}</div></div>
  <div class="fbmain"><div class="fbleft" id="fleft"></div><div class="fbcenter" id="fcen"></div></div></div>`;
- el.querySelectorAll('.fbnav button').forEach(b=>b.onclick=()=>{FV=b.dataset.v;GT='disc';drawFabe()});
+ el.querySelectorAll('.fbnav button').forEach(b=>b.onclick=()=>{FQ='';FV=b.dataset.v;GT='disc';drawFabe()});
+ const fq=el.querySelector('#fsq'),fgo=()=>{FQ=fq.value.trim();drawFabe()};fq.onkeydown=e=>{if(e.key==='Enter')fgo();if(e.key==='Escape'){fq.value='';FQ='';drawFabe()}};el.querySelector('.fsgo').onclick=fgo;
  drawFabe();}
 function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filter(r=>r.status==='new').length;hud();
  FB.querySelectorAll('.fbnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===FV));
@@ -761,28 +1124,36 @@ function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filte
   <button class="li ${GT==='res'?'on':''}" data-v="group" data-t="res"><span class="ii" style="background:#e4e6eb">📊</span>Kết quả duyệt bài</button>
   <button class="li ${GT==='rep'?'on':''}" data-v="group" data-t="rep"><span class="ii" style="background:#e4e6eb">🚩</span>Báo cáo từ thành viên${nr?`<span class="cnt">${nr}</span>`:''}</button>`:`<div class="sep"></div><div class="lh">Của bạn</div><button class="li ${GT==='sres'?'on':''}" data-v="feed" data-t="sres"><span class="ii" style="background:#e4e6eb">📊</span>Kết quả đánh giá của bạn</button>`}`;
  L.innerHTML=L.innerHTML.replace('Bảng feed','Bảng feed'.replace('feed','tin'));
- L.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{FV=b.dataset.v;GT=b.dataset.t||'disc';drawFabe()});
+ L.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{FQ='';FV=b.dataset.v;GT=b.dataset.t||'disc';drawFabe()});
  const C=FB.querySelector('#fcen');C.scrollTop=0;
- const mt=`<div class="mtabs"><button data-mv="feed" data-mt="disc" class="${FV==='feed'?'on':''}">🏠 Bảng tin</button><button data-mv="group" data-mt="disc" class="${FV==='group'&&GT==='disc'?'on':''}">🛡️ Nhóm</button>${ME.role==='admin'?`<button data-mv="group" data-mt="pend" class="${GT==='pend'&&FV==='group'?'on':''}">📝 Chờ duyệt${n?' ('+n+')':''}</button><button data-mv="group" data-mt="res" class="${GT==='res'&&FV==='group'?'on':''}">📊 Kết quả</button><button data-mv="group" data-mt="rep" class="${GT==='rep'?'on':''}">🚩 Báo cáo${nr?' ('+nr+')':''}</button>`:`<button data-mv="feed" data-mt="sres" class="${GT==='sres'?'on':''}">📊 Kết quả</button>`}<button data-mv="guide">❓ Hướng dẫn</button></div>`;
- if(FV==='feed'){C.innerHTML=mt+`<div class="col">${GT==='sres'?sresHTML():(ME.role==='student'?'<div class="task">🕵️ <b>Nhiệm vụ của học sinh:</b> lướt Bảng tin. Bảng tin có cả <b>bài thật</b> lẫn <b>bài lừa đảo, tin giả</b>. Với mỗi bài, bấm <b>🔎 Kiểm tra trên báo</b> để đối chiếu ngày đăng, nội dung, rồi chọn <b>✔ Tin đáng tin</b> hoặc <b>🚩 Báo cáo lừa đảo</b>. Đúng được <b>+'+PTS+' điểm</b>, sai bị <b>trừ 1 ❤</b>.</div>':'')+composer()+(ME.role==='student'?studentFeed():groupPosts()).map(postHTML).join('')}</div>`}
+ const mt=`<div class="mtabs"><button data-mv="feed" data-mt="disc" class="${FV==='feed'?'on':''}">Bảng tin</button><button data-mv="group" data-mt="disc" class="${FV==='group'&&GT==='disc'?'on':''}">Nhóm</button>${ME.role==='admin'?`<button data-mv="group" data-mt="pend" class="${GT==='pend'&&FV==='group'?'on':''}">Chờ duyệt${n?' ('+n+')':''}</button><button data-mv="group" data-mt="res" class="${GT==='res'&&FV==='group'?'on':''}">Kết quả</button><button data-mv="group" data-mt="rep" class="${GT==='rep'?'on':''}">Báo cáo${nr?' ('+nr+')':''}</button>`:`<button data-mv="feed" data-mt="sres" class="${GT==='sres'?'on':''}">Kết quả</button>`}<button data-mv="guide">Hướng dẫn</button></div>`;
+ if(FQ){C.innerHTML=mt+`<div class="col">${fsearchHTML(FQ)}</div>`;
+  C.querySelector('[data-fqx]').onclick=()=>{FQ='';FB.querySelector('#fsq').value='';drawFabe()};C.querySelector('[data-fqw]').onclick=()=>{openApp('browser');brGo('search:'+FQ)};
+  const pg=C.querySelector('[data-fqp]');if(pg)pg.onclick=()=>{FQ='';FB.querySelector('#fsq').value='';FV='group';GT='pend';drawFabe()};
+  C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{FQ='';FB.querySelector('#fsq').value='';FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});bindPosts(C);return}
+ if(FV==='feed'){C.innerHTML=mt+`<div class="col">${GT==='sres'?sresHTML():(ME.role==='student'?'<div class="task"><h4>Nhiệm vụ</h4><p>Bảng tin có cả tin thật lẫn tin lừa đảo. Đọc từng bài, kiểm tra trên báo nếu chưa chắc, rồi chọn <i>Đáng tin</i> hoặc <i>Báo cáo</i>.</p><small>Đúng +'+PTS+' điểm · Sai mất 1 ❤</small></div>':'')+composer()+(ME.role==='student'?studentFeed():groupPosts()).map(postHTML).join('')}</div>`}
  else{C.innerHTML=mt+groupHead(n)+`<div class="col">${GT==='pend'?pendingHTML():GT==='res'?resultsHTML():GT==='rep'?reportsHTML():composer()+groupPosts().map(postHTML).join('')}</div>`;
   C.querySelectorAll('.gtabs button').forEach(b=>b.onclick=()=>{GT=b.dataset.t;drawFabe()});}
- C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(b.dataset.mv==='guide')return openApp('guide');FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});
+ C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(b.dataset.mv==='guide')return openApp('guide');FQ='';FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});
  bindPosts(C);}
 function groupHead(n){const tabs=[['disc','Thảo luận']];if(ME.role==='admin'){const nr=S.reports.filter(r=>r.status==='new').length;tabs.push(['pend','Chờ duyệt'+(n?` (${n})`:'')],['res','Kết quả'],['rep','Báo cáo'+(nr?` (${nr})`:'')])}
  return `<div class="ghd"><div class="cover"></div><div class="in"><h1>Sinh viên An toàn mạng</h1><div class="meta">🔒 Nhóm Riêng tư · <b>1,3K</b> thành viên</div>
  <div class="gtabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${GT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div></div></div>`}
+function fsearchHTML(q){const ws=strip(q).split(/\s+/).filter(Boolean),hit=p=>{const h=strip((p.author||'')+' '+(p.text||''));return ws.every(w=>h.includes(w))};
+ const seen={},pool=(ME.role==='student'?studentFeed():groupPosts()).filter(p=>!seen[p.id]&&(seen[p.id]=1)),res=pool.filter(hit),pend=ME.role==='admin'?allPending().filter(hit).length:0;
+ return `<div class="card fsr"><h3>Kết quả cho “${esc(q)}”</h3><p>${res.length?`Tìm thấy <b>${res.length}</b> bài viết.`:'Không có bài viết nào khớp.'}${pend?` Có <b>${pend}</b> bài đang chờ duyệt khớp từ khóa.`:''}</p>
+ <div class="fsb">${pend?'<button class="btn pri" data-fqp>Xem bài chờ duyệt</button>':''}<button class="btn chk" data-fqw>Tra trên báo</button><button class="btn sec" data-fqx>Xóa tìm kiếm</button></div></div>`+res.map(postHTML).join('')}
 function composer(){return `<div class="card comp"><div class="row">${av(ME.ini,ME.col,40)}<div class="fake" data-act="compose">${esc(ME.name)} ơi, bạn đang nghĩ gì thế?</div></div></div>`}
 function imgHTML(i){return i?`<div class="pimg" style="background:${i.bg}">${esc(i.t)}</div>`:''}
 function postHTML(p){const liked=S.likes[p.id];const lk=(p.likes||Math.floor(3+((p.id.charCodeAt(1)*7)%40)))+(liked?1:0);const cs=(p.comments||[]).concat(S.comments[p.id]||[]);
  return `<div class="card post" data-id="${p.id}"><div class="ph">${av(p.ini,p.col,40)}<div><b>${esc(p.author)}</b>${p.admin?' <span style="color:#65676b;font-size:13px">· Quản trị viên</span>':''}<small>${esc(p.time.includes(':')&&p.time.length<=5?'Hôm nay lúc '+p.time:p.time)} · ${p.feed?'🌐':'🔒'}</small></div>${ME.role==='student'&&p.author!==ME.name?`<button class="more" data-act="more" title="Tùy chọn">⋯</button>`:''}</div>
- <div class="tx">${esc(p.text)}</div>${imgHTML(p.img)}${ME.role==='student'&&p.feed&&!S.sdec[p.id]?`<div class="pact"><button class="btn ok2" data-act="strust">✔ Tin đáng tin</button><button class="btn bad2" data-act="srep">🚩 Báo cáo lừa đảo</button><button class="btn chk" data-act="check">🔎 Kiểm tra trên báo</button></div>`:''}${sfbk(p)}
+ <div class="tx">${esc(p.text)}</div>${imgHTML(p.img)}${ME.role==='student'&&p.feed&&!S.sdec[p.id]?`<div class="pact"><button class="btn ok2" data-act="strust">Tin đáng tin</button><button class="btn bad2" data-act="srep">Báo cáo lừa đảo</button><button class="btn chk" data-act="check">Kiểm tra trên báo</button></div>`:''}${sfbk(p)}
  <div class="stats"><span class="lk"><span class="lkic"><svg width="10" height="10" viewBox="0 0 24 24" fill="#fff"><path d="M2 21h4V9H2zm20-11c0-1.1-.9-2-2-2h-6.3l1-4.6V3c0-.4-.2-.8-.4-1.1L13 1 6.6 7.4C6.2 7.8 6 8.3 6 8.8V19c0 1.1.9 2 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7c.1-.2.2-.5.2-.8z"/></svg></span>${lk}</span><span>${cs.length} bình luận</span></div>
  <div class="acts"><button data-act="like" class="${liked?'liked':''}">${IC.like} Thích</button><button data-act="cmt">${IC.cmt} Bình luận</button><button data-act="share">${IC.share} Chia sẻ</button></div>
  <div class="cmts">${cs.map(c=>`<div class="cm">${av(c.a.split(' ').map(x=>x[0]).slice(-2).join(''),'#8a8d91',32)}<div class="bub"><b>${esc(c.a)}</b>${esc(c.t)}</div></div>`).join('')}
  <div class="cin">${av(ME.ini,ME.col,32)}<input placeholder="Viết bình luận..." data-cin="${p.id}"></div></div></div>`}
 function pendingHTML(){const list=allPending();
- let h=`<div class="task">👋 <b>Nhiệm vụ của quản trị viên:</b> đọc từng bài đang chờ. Bấm <b>Kiểm tra trên báo</b> để mở Trình duyệt và tra cứu trên các báo uy tín (VnExpress, Tuổi Trẻ…), so sánh <b>ngày đăng</b> và <b>nội dung</b>. Sau đó chọn <b>Phê duyệt</b> (bài đúng, an toàn) hoặc <b>Từ chối</b> (lừa đảo).</div>
+ let h=`<div class="task"><h4>Nhiệm vụ</h4><p>Đọc từng bài đang chờ. So ngày đăng và nội dung với báo, rồi <i>Phê duyệt</i> bài thật hoặc <i>Từ chối</i> bài lừa đảo.</p><small>Đúng +${PTS} điểm · Sai mất 1 ❤</small></div>
  <div class="phead"><h2>Bài viết chờ duyệt · ${list.length}</h2></div>`;
  if(!list.length)h+=`<div class="card empty">🎉 Bạn đã duyệt hết bài hôm nay.<br><br><button class="btn pri" data-act="gores">Xem kết quả</button></div>`;
  for(const p of list){h+=`<div class="card post" data-id="${p.id}"><div class="ph">${av(p.ini,p.col,40)}<div><b>${esc(p.author)}</b><small>Gửi ${p.time.length<=5?'hôm nay lúc '+p.time:p.time} · Đang chờ duyệt</small></div></div><div class="tx">${esc(p.text)}</div>${imgHTML(p.img)}
@@ -799,7 +1170,7 @@ function bindPosts(C){
   if(a==='gores'){GT='res';return drawFabe()}
   if(a==='reset'){resetRole();GT='pend';return drawFabe()}
   if(a==='more'||a==='srep')return reportPost(id);
-  if(a==='strust'){const p=PENDING.find(x=>x.id===id);S.sdec[id]='trust';score(p.verdict==='real');save();drawFabe();const c=FB.querySelector(`.post[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});setTimeout(checkOver,600);return}
+  if(a==='strust'){const p=PENDING.find(x=>x.id===id);S.sdec[id]='trust';LASTMOC=id;score(p.verdict==='real');save();drawFabe();const c=FB.querySelector(`.post[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});setTimeout(checkOver,600);return}
   if(a==='rm'||a==='skip'){const r=S.reports.find(x=>x.id===b.dataset.r);r.status=a==='rm'?'removed':'dismissed';if(a==='rm'&&r.post&&!S.hidden.includes(r.post))S.hidden.push(r.post);save();toast(a==='rm'?'Đã gỡ bài viết khỏi nhóm.':'Đã đánh dấu là đã xử lý.');return drawFabe()}
   if(a==='like'){S.likes[id]=!S.likes[id];save();return drawFabe()}
   if(a==='cmt'){card.querySelector('.cin input').focus();return}
@@ -807,13 +1178,16 @@ function bindPosts(C){
   if(a==='check'){const had=!!WINS.browser;openApp('browser');if(had)newTab('search:'+(Q[id]||''));else brGo('search:'+(Q[id]||''));return}
   if(a==='ok'||a==='no')return decide(card,id,a);});
  C.querySelectorAll('[data-cin]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){(S.comments[i.dataset.cin]=S.comments[i.dataset.cin]||[]).push({a:ME.name,t:i.value.trim()});save();drawFabe()}});}
-function decide(card,id,a){S.decided[id]=a;if(a==='ok')S.approved.push(id);save();
+let LASTMOC=null;
+function mocHTML(id,right){const go=LASTMOC===id;if(go)setTimeout(()=>{if(LASTMOC===id)LASTMOC=null},50);return `<div class="moc ${right?'ok':'bad'}${go?' go':''}"><div><span>${right?'THÀNH CÔNG':'THẤT BẠI'}</span></div></div>`}
+function fbkHTML(p,right,lead,extra){const s=SOURCES[p.src];
+ return mocHTML(p.id,right)+`<div class="fbk ${right?'ok':'bad'}"><div class="fh"><span class="pill">${right?'Đúng':'Chưa đúng'}</span><span class="pts">${right?'+'+PTS+' điểm':'−1 ❤'}</span></div>
+ <b class="lead">${lead}</b><p>${esc(SHORT[p.id]||p.why)}</p><div class="src">Nguồn: ${esc(s.outlet.split(' (')[0])}, ${esc(s.date.split(' ')[0])} · <a href="${s.url}" target="_blank" rel="noopener">Xem bài gốc</a></div>${extra||''}</div>`}
+function decide(card,id,a){S.decided[id]=a;LASTMOC=id;if(a==='ok')S.approved.push(id);save();
  const p=PENDING.find(x=>x.id===id);
  if(!p){toast(a==='ok'?'Đã phê duyệt bài viết.':'Đã từ chối bài viết.');return drawFabe()}
  const right=(a==='ok')===(p.verdict==='real'),s=SOURCES[p.src];score(right);
- card.querySelector('.pact').outerHTML=`<div class="fbk ${right?'ok':'bad'}"><h4>${right?'✅ Chính xác! +'+PTS+' điểm.':'❌ Chưa đúng! −1 ❤.'} Bài này là ${p.verdict==='scam'?'LỪA ĐẢO, nên từ chối':'THÔNG TIN ĐÚNG, nên phê duyệt'}.</h4>${esc(p.why)}
- <div class="src">📰 Đối chiếu: <b>${esc(s.outlet)}</b> — “${esc(s.title)}”, đăng ${esc(s.date)}. <a href="${s.url}" target="_blank" rel="noopener">Mở bài gốc ↗</a></div>
- <div style="margin-top:10px"><button class="btn sec" data-next>Tiếp tục</button></div></div>`;
+ card.classList.add('stamped');card.querySelector('.pact').outerHTML=fbkHTML(p,right,p.verdict==='scam'?'Bài lừa đảo, nên từ chối':'Thông tin thật, nên duyệt','<button class="btn sec" data-next>Bài tiếp theo</button>');
  card.querySelector('[data-next]').onclick=()=>{drawFabe();checkOver()};
  const n=allPending().length;const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',!n);}
 function compose(){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><div class="mh">Tạo bài viết<button>✕</button></div>
@@ -829,17 +1203,16 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 
 // ================= MÁU & ĐIỂM =================
 function hud(){if(!ME)return;const hp=S.hp[ME.role],pts=S.pts[ME.role],pc=hp/MAXHP*100,col=hp>=3?'#2ecc71':hp==2?'#f39c12':'#e74c3c';
- const bar=`<div class="hpw" title="Máu: ${hp}/${MAXHP}"><span class="hpi">❤</span><div class="hpbar"><div style="width:${pc}%;background:${col}"></div></div><span class="hpn">${hp}/${MAXHP}</span></div><b class="ptn" title="Điểm">⭐ ${pts}</b>`;
+ const bar=`<div class="hpw" title="Máu: ${hp}/${MAXHP}"><span class="hpi">❤</span><div class="hpbar"><div style="width:${pc}%;background:${col}"></div></div><span class="hpn">${hp}/${MAXHP}</span></div><b class="ptn" title="Điểm"><small>Điểm</small> ${pts}</b>`;
  document.querySelectorAll('#hud,#tbhud').forEach(h=>h.innerHTML=bar)}
 function score(right){if(right)S.pts[ME.role]+=PTS;else S.hp[ME.role]=Math.max(0,S.hp[ME.role]-1);save();hud();
  document.querySelectorAll('#hud,#tbhud').forEach(h=>{h.classList.remove('pop','hit');void h.offsetWidth;h.classList.add(right?'pop':'hit')})}
 function checkOver(){if(S.hp[ME.role]>0)return false;const lost=S.pts[ME.role];S.pts[ME.role]=0;S.hp[ME.role]=MAXHP;save();hud();const m=document.createElement('div');m.className='modal';
- m.innerHTML=`<div class="mbox" style="text-align:center;padding:28px 20px"><div style="font-size:54px">💔</div><h2 style="margin:8px 0">Hết máu rồi!</h2><p style="color:#65676b">Bạn đã quyết định sai ${MAXHP} lần nên mất toàn bộ <b>⭐ ${lost} điểm</b> đã tích lũy.</p><p style="color:#65676b;margin-top:6px">Máu đã được hồi đầy, bạn tiếp tục làm các bài còn lại nhé. Nhớ tra cứu trên báo uy tín trước khi quyết định!</p><button class="btn pri" style="margin-top:16px">Tiếp tục</button></div>`;
+ m.innerHTML=`<div class="mbox" style="text-align:center;padding:28px 20px"><div style="font-size:54px">💔</div><h2 style="margin:8px 0">Hết máu rồi!</h2><p style="color:#65676b">Bạn đã quyết định sai ${MAXHP} lần nên mất toàn bộ <b>${lost} điểm</b> đã tích lũy.</p><p style="color:#65676b;margin-top:6px">Máu đã được hồi đầy, bạn tiếp tục làm các bài còn lại nhé. Nhớ tra cứu trên báo uy tín trước khi quyết định!</p><button class="btn pri" style="margin-top:16px">Tiếp tục</button></div>`;
  FB.querySelector('.fb').appendChild(m);m.querySelector('button').onclick=()=>{m.remove();drawFabe()};return true}
 function resetRole(){const r=ME.role;S.hp[r]=MAXHP;S.pts[r]=0;if(r==='admin'){S.decided={};S.approved=[];S.hidden=[]}else{S.sdec={}}save()}
-function sfbk(p){if(ME.role!=='student'||!p.feed||!S.sdec[p.id])return '';const d=S.sdec[p.id],right=(d==='rep')===(p.verdict==='scam'),s=SOURCES[p.src];
- const head=right?(d==='rep'?'✅ Báo cáo chính xác! Đây là bài lừa đảo. +'+PTS+' điểm.':'✅ Chính xác! Đây là thông tin đúng. +'+PTS+' điểm.'):(d==='rep'?'❌ Báo cáo nhầm! Bài này là thông tin đúng. −1 ❤.':'❌ Chưa đúng! Bài này là lừa đảo / tin giả. −1 ❤.');
- return `<div class="fbk ${right?'ok':'bad'}" style="margin-top:8px"><h4>${head}</h4>${esc(p.why)}<div class="src">📰 Đối chiếu: <b>${esc(s.outlet)}</b> — “${esc(s.title)}”, đăng ${esc(s.date)}. <a href="${s.url}" target="_blank" rel="noopener">Mở bài gốc ↗</a></div></div>`}
+function sfbk(p){if(ME.role!=='student'||!p.feed||!S.sdec[p.id])return '';const d=S.sdec[p.id],right=(d==='rep')===(p.verdict==='scam');
+ return fbkHTML(p,right,p.verdict==='scam'?'Đây là bài lừa đảo':'Đây là thông tin thật')}
 function reportPost(id){if(S.sdec[id])return toast('Bạn đã báo cáo bài viết này rồi.');const p=PENDING.find(x=>x.id===id)||groupPosts().find(x=>x.id===id);
  const reasons=['Lừa đảo, chiếm đoạt tiền','Giả mạo cơ quan, trường học, người quen','Link lạ, đòi mã OTP hoặc thông tin cá nhân','Tin giả','Khác'];
  const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="mbox"><div class="mh">Báo cáo bài viết<button>✕</button></div><div style="padding:12px 16px">
@@ -849,13 +1222,13 @@ function reportPost(id){if(S.sdec[id])return toast('Bạn đã báo cáo bài vi
  FB.querySelector('.fb').appendChild(m);m.querySelector('.mh button').onclick=()=>m.remove();
  m.querySelector('.mf button').onclick=()=>{const why=reasons[+m.querySelector('input[name=rr]:checked').value];
   S.reports.push({id:'r'+Date.now(),kind:'post',post:id,author:p.author,excerpt:p.text.slice(0,140),reason:why,note:m.querySelector('textarea').value.trim(),by:ME.name,time:new Date().toLocaleString('vi-VN'),status:'new'});
-  m.remove();if(p.verdict){S.sdec[id]='rep';score(p.verdict==='scam')}else{toast('Đã gửi báo cáo cho quản trị viên.')}save();drawFabe();
+  m.remove();if(p.verdict){S.sdec[id]='rep';LASTMOC=id;score(p.verdict==='scam')}else{toast('Đã gửi báo cáo cho quản trị viên.')}save();drawFabe();
   const c=FB.querySelector(`.post[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});setTimeout(checkOver,600)}}
 function sresHTML(){const ids=Object.keys(S.sdec).filter(id=>PENDING.find(p=>p.id===id));const isR=id=>{const p=PENDING.find(x=>x.id===id);return (S.sdec[id]==='rep')===(p.verdict==='scam')};const ok=ids.filter(isR).length;
- return `<div class="score"><div><b>${ids.length}/${PENDING.length}</b>Bài đã đánh giá</div><div><b style="color:#1e7e34">${ok}</b>Đánh giá đúng</div><div><b style="color:#c62828">${ids.length-ok}</b>Đánh giá sai</div><div><b>⭐ ${S.pts.student}</b>Điểm</div></div>
+ return `<div class="score"><div><b>${ids.length}/${PENDING.length}</b>Bài đã đánh giá</div><div><b style="color:#1e7e34">${ok}</b>Đánh giá đúng</div><div><b style="color:#c62828">${ids.length-ok}</b>Đánh giá sai</div><div><b>${S.pts.student}</b>Điểm</div></div>
  <div class="card">${ids.map(id=>{const p=PENDING.find(x=>x.id===id),r=isR(id);return `<div class="rl"><span class="tag ${r?'g':'r'}">${r?'Đúng':'Sai'}</span><div style="flex:1"><b>${esc(p.author)}</b> — bạn chọn <b>${S.sdec[id]==='rep'?'Báo cáo lừa đảo':'Tin đáng tin'}</b>. Thực tế: ${p.verdict==='scam'?'<span class="tag r">Lừa đảo / tin giả</span>':'<span class="tag g">Thông tin đúng</span>'}<br><small style="color:#65676b">${esc(p.text.slice(0,90))}…</small></div></div>`}).join('')||'<div class="empty">Bạn chưa đánh giá bài nào.</div>'}</div><button class="btn sec" data-act="reset">↺ Làm lại từ đầu</button>`}
 function reportsHTML(){const L=S.reports.slice().reverse();
- return `<div class="task">🚩 Các báo cáo do học sinh gửi: báo cáo bài viết trong Fabe và báo cáo gửi từ trang <b>Báo cáo lừa đảo</b> trong Trình duyệt. Quản trị viên xem xét rồi gỡ bài hoặc bỏ qua.</div>
+ return `<div class="task"><h4>Báo cáo từ học sinh</h4><p>Xem từng báo cáo, rồi gỡ bài hoặc bỏ qua.</p></div>
  ${L.length?L.map(r=>`<div class="card" style="padding:12px 16px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag ${r.status==='new'?'y':r.status==='removed'?'r':'g'}">${r.status==='new'?'Chưa xử lý':r.status==='removed'?'Đã gỡ bài':'Đã xử lý'}</span><b>${esc(r.by)}</b><small style="color:#65676b">${esc(r.time)} · ${r.kind==='post'?'Báo cáo bài viết':r.kind==='chat'?'Báo cáo từ Tin nhắn':'Báo cáo từ Trình duyệt'}</small></div>
   <div style="margin:8px 0;font-size:14px;line-height:1.45">${r.kind==='post'?`Bài của <b>${esc(r.author)}</b>: “${esc(r.excerpt)}…”`:`<b>${esc(r.type)}</b> — Đối tượng: <b>${esc(r.target)}</b>`}<br>Lý do: ${esc(r.reason||'')}${r.note?`<br>Ghi chú: ${esc(r.note)}`:''}</div>
   ${r.status==='new'?`<div style="display:flex;gap:8px">${r.kind==='post'?`<button class="btn pri" data-act="rm" data-r="${r.id}">Gỡ bài viết</button>`:''}<button class="btn sec" data-act="skip" data-r="${r.id}">${r.kind==='post'?'Bỏ qua':'Đánh dấu đã xử lý'}</button></div>`:''}</div>`).join(''):'<div class="card empty">Chưa có báo cáo nào.</div>'}`}
@@ -873,8 +1246,8 @@ function drawTabs(){const B=BR.querySelector('#btabs');const fi=IC.browser.repla
  B.querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{e.stopPropagation();closeTab(+b.dataset.x)});
  B.querySelector('.tplus').onclick=()=>newTab();}
 function renderBrowser(el){BR=el;el.innerHTML=`<div class="br"><div class="brtabs" id="btabs"></div>
- <div class="brbar"><button id="bb" title="Quay lại">←</button><button id="bf" title="Tiến tới">→</button><button id="brl" title="Tải lại">⟳</button><button id="bh" title="Trang chủ">⌂</button>
- <div class="addr"><span id="block">🔍</span><input id="burl" placeholder="Tìm kiếm hoặc nhập địa chỉ web"></div></div>
+ <div class="brbar"><button id="bb" title="Quay lại"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bf" title="Tiến tới"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button id="brl" title="Tải lại"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4.5H15"/></svg></button><button id="bh" title="Trang chủ"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></button>
+ <div class="addr"><span id="block"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg></span><input id="burl" placeholder="Tìm kiếm hoặc nhập địa chỉ web"></div></div>
  <div class="bms">${SITES.map(s=>`<a href="${s[1].startsWith('fabe:')?'#':s[1]}" ${s[1].startsWith('fabe:')?`data-in="${s[1]}"`:'target="_blank" rel="noopener"'} title="${s[1].startsWith('fabe:')?'Trang báo cáo trong web':'Mở '+s[0]+' (trang thật, tab mới)'}"><span class="fav" style="background:${s[2]}">${s[3]}</span>${s[0]}</a>`).join('')}</div>
  <div class="brpage" id="bpage"></div></div>`;
  el.querySelector('#bb').onclick=()=>{if(HI>0){HI--;show(HIST[HI])}};
@@ -888,15 +1261,15 @@ function renderBrowser(el){BR=el;el.innerHTML=`<div class="br"><div class="brtab
 function brGo(loc){if(!BR)return;HIST=HIST.slice(0,HI+1);HIST.push(loc);HI=HIST.length-1;show(loc)}
 function show(loc){const P=BR.querySelector('#bpage'),U=BR.querySelector('#burl'),T={set textContent(v){TABS[CUR].title=v;drawTabs()}},L=BR.querySelector('#block');
  BR.querySelector('#bb').disabled=HI<=0;BR.querySelector('#bf').disabled=HI>=HIST.length-1;P.scrollTop=0;
- if(loc==='home'||loc.startsWith('search:')){const q=loc==='home'?'':loc.slice(7);U.value=q;L.textContent='🔍';T.textContent=q?q+' - Tìm kiếm':'Thẻ mới';
+ if(loc==='home'||loc.startsWith('search:')){const q=loc==='home'?'':loc.slice(7);U.value=q;L.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>';T.textContent=q?q+' - Tìm kiếm':'Thẻ mới';
   P.innerHTML=`<div class="home"><h1>Tra cứu tin tức</h1><div class="sub">Tìm bài báo trên các trang tin uy tín của Việt Nam</div>
   <div class="hs">🔍<input id="hq" value="${esc(q)}" placeholder="Nhập từ khóa trong bài viết, ví dụ: hỗ trợ Tết OTP"><button id="hgo">Tìm kiếm</button></div>
   ${q?searchHTML(q):`<div class="sites">${SITES.map(s=>`<a class="site" href="${s[1].startsWith('fabe:')?'#':s[1]}" ${s[1].startsWith('fabe:')?`data-in="${s[1]}"`:'target="_blank" rel="noopener"'}><span class="fav" style="background:${s[2]}">${s[3]}</span>${s[0]}</a>`).join('')}</div><p style="text-align:center;color:#5f6368;font-size:12px;margin-top:10px">Bấm vào tên báo để mở trang thật ở tab mới.</p>`}</div>`;
   const hq=P.querySelector('#hq'),go=()=>{if(hq.value.trim())brGo('search:'+hq.value.trim())};P.querySelector('#hgo').onclick=go;hq.onkeydown=e=>{if(e.key==='Enter')go()};
   P.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>brGo(b.dataset.u));
   P.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>brGo(SOURCES[b.dataset.art].url));return}
- if(loc==='fabe://bao-cao'){U.value='fabe://bao-cao';L.textContent='🛡️';T.textContent='Báo cáo lừa đảo';P.innerHTML=reportPageHTML();bindReportPage(P);return}
- U.value=loc;L.textContent='🔒';
+ if(loc==='fabe://bao-cao'){U.value='fabe://bao-cao';L.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';T.textContent='Báo cáo lừa đảo';P.innerHTML=reportPageHTML();bindReportPage(P);return}
+ U.value=loc;L.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
  const key=Object.keys(SOURCES).find(k=>SOURCES[k].url===loc);
  if(key){const s=SOURCES[key];T.textContent=s.title;P.innerHTML=articleHTML(s);return}
  const ln=document.createElement('a');ln.href=loc;ln.target='_blank';ln.rel='noopener';document.body.appendChild(ln);ln.click();ln.remove();HIST.pop();HI=HIST.length-1;show(HIST[HI]||'home');}
@@ -932,12 +1305,14 @@ function bindReportPage(P){P.querySelector('#rpf').onsubmit=e=>{e.preventDefault
  P.querySelector('#rpnew').onclick=()=>show('fabe://bao-cao');if(FB)drawFabe()}}
 
 // ================= HƯỚNG DẪN =================
-function renderGuide(el){el.innerHTML=`<div style="padding:22px 26px;overflow:auto;height:100%;line-height:1.55;font-size:14px">
-<h2 style="font-weight:600;margin-bottom:10px">Hướng dẫn sử dụng</h2>
-<p><b>Tài khoản Quản trị viên:</b> mở <b>Fabe</b> → <b>Bài viết chờ duyệt</b>. Với mỗi bài, bấm <b>Kiểm tra trên báo</b> để tra cứu trong <b>Trình duyệt</b>. So sánh ngày đăng và nội dung với báo uy tín, rồi chọn <b>Phê duyệt</b> hoặc <b>Từ chối</b>. Xem điểm ở mục <b>Kết quả duyệt bài</b>.</p><br>
-<p><b>Tài khoản Học sinh:</b> lướt Bảng tin, thấy bài lừa đảo thì bấm <b>⋯ → Báo cáo bài viết</b>. Có thể Thích, bình luận và đăng bài (bài mới phải chờ quản trị viên duyệt).</p><br><p><b>Tin nhắn (Chat với người lạ):</b> mở ứng dụng <b>Tin nhắn</b>, chọn một tình huống. Người lạ sẽ nhắn tin hoặc gọi điện, bạn chọn cách trả lời. Mỗi lựa chọn được chấm 🟢 an toàn, 🟡 cần cân nhắc hoặc 🔴 nguy hiểm và làm thay đổi <b>khiên an toàn</b>. Có thể bấm <b>🚫 Chặn &amp; báo cáo</b> bất cứ lúc nào, nhưng cẩn thận: có cả tin nhắn thật! Mỗi sao đạt được cộng 5 điểm.</p><br><p><b>Máu và điểm:</b> mỗi tài khoản có 5 ❤. Quyết định đúng được <b>+10 điểm</b>, quyết định sai bị <b>trừ 1 ❤</b>. Hết máu thì mất toàn bộ điểm đã tích lũy, máu được hồi đầy và chơi tiếp.</p><br>
-<p><b>Dấu hiệu lừa đảo thường gặp:</b> đòi mã OTP; đòi đóng phí trước để nhận thưởng, nhận học bổng, vay tiền; hối thúc "chỉ còn 2 giờ"; link lạ không phải đuôi .gov.vn / .edu.vn; "việc nhẹ lương cao".</p><br>
-<p><b>Khi gặp lừa đảo:</b> gọi <b>113</b>; báo tin nhắn rác tới <b>156</b> hoặc <b>5656</b>; báo cáo ngay trong web bằng nút <b>⋯ → Báo cáo bài viết</b> trên Fabe, hoặc trang <a href="#" onclick="event.preventDefault();openApp(\'browser\');newTab(\'fabe://bao-cao\')" style="color:#0866ff">Báo cáo lừa đảo</a> trong Trình duyệt.</p></div>`}
+function renderGuide(el){el.innerHTML=`<div class="guide">
+<h2>Hướng dẫn</h2>
+<h3>Quản trị viên</h3><p>Vào Fabe, mở <i>Bài viết chờ duyệt</i>. Bài nào thật thì duyệt, bài lừa đảo thì từ chối. Chưa chắc thì bấm <i>Kiểm tra trên báo</i>.</p>
+<h3>Học sinh</h3><p>Lướt Bảng tin, chọn <i>Đáng tin</i> hoặc <i>Báo cáo</i> cho từng bài. Vào <i>Tin nhắn</i> để luyện trả lời người lạ.</p>
+<h3>Điểm và máu</h3><p>Điểm hiện ở góc trái thanh dưới cùng.</p><ul><li>Đánh giá đúng 1 bài: +10 điểm</li><li>Tin nhắn: trả lời an toàn được 5 đến 15 điểm. Chơi lại chỉ được cộng thêm khi lần sau làm tốt hơn.</li><li>Đánh giá sai: mất 1 ❤. Hết 5 ❤ thì điểm về 0, máu đầy lại và chơi lại.</li></ul>
+<h3>Dấu hiệu lừa đảo</h3><ul><li>Đòi mã OTP, mật khẩu</li><li>Bắt đóng phí trước để nhận thưởng, học bổng, khoản vay</li><li>Hối thúc: "chỉ còn 2 giờ", "hôm nay là hết"</li><li>Link lạ, không phải đuôi .gov.vn hay .edu.vn</li><li>Việc nhẹ mà lương cao</li></ul>
+<h3>Khi gặp lừa đảo</h3><p>Dừng trả lời, chụp màn hình, chặn và báo cáo, kể với người lớn. Gọi 113 nếu bị đe dọa. Báo tin nhắn rác tới 156 hoặc 5656.</p>
+<p><a href="#" onclick="event.preventDefault();openApp('browser');newTab('fabe://bao-cao')">Mở trang Báo cáo lừa đảo</a></p></div>`}
 
 // ================= Responsive =================
 let MOBILE=false;
@@ -1307,21 +1682,22 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const LV={g:{c:'safe',n:'An toàn',e:'🟢',d:5},y:{c:'warn',n:'Cần cân nhắc',e:'🟡',d:-15},r:{c:'bad',n:'Nguy hiểm',e:'🔴',d:-40}};
 const MODE={text:'💬 Tin nhắn',call:'📞 Cuộc gọi đến',video:'📹 Cuộc gọi video'};
 
-IC.chat='<svg viewBox="0 0 48 48"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c6ff"/><stop offset="1" stop-color="#a033ff"/></linearGradient></defs><path d="M24 4C12.4 4 4 12.4 4 23c0 5.7 2.4 10.6 6.4 14v7l6.6-3.6c2.2.6 4.5 1 7 1 11.6 0 20-8.4 20-19S35.6 4 24 4z" fill="url(#cg1)"/><path d="M12 28l8-8 5 5 9-6-8 8-5-5z" fill="#fff"/></svg>';
+IC.chat='<svg viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="11" fill="#ff4d5e"/><rect x="8" y="13" width="32" height="23" rx="3" fill="#fff"/><path d="M9 15l15 11 15-11" fill="none" stroke="#ff4d5e" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="27" r="6" fill="#ffd84d" stroke="#1b1340" stroke-width="1.6"/><path d="M21.3 27l1.9 1.9 3.6-3.8" fill="none" stroke="#1b1340" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 APPS.chat={title:'Tin nhắn',icon:IC.chat,w:.6,h:.9,x:.2,y:.03,render:renderChat};
 
 function renderChat(el){CB=el;CS=null;CTOK++;drawChatList()}
-function cstat(){const ids=CHATS.map(c=>c.id),done=ids.filter(i=>CBEST[i]);return {done:done.length,stars:done.reduce((a,i)=>a+CBEST[i].stars,0)}}
+function cbp(b){return b.pts!=null?b.pts:(b.stars||0)*5}
+function cstat(){const ids=CHATS.map(c=>c.id),done=ids.filter(i=>CBEST[i]);return {done:done.length,pts:done.reduce((a,i)=>a+cbp(CBEST[i]),0)}}
 function drawChatList(){if(!CB)return;CS=null;CTOK++;const st=cstat();
  const cats=Object.entries(CHAT_CATS).filter(([k])=>CHATS.some(c=>c.cat===k));
  const list=CHATS.filter(c=>CF==='all'||c.cat===CF);
  CB.innerHTML=`<div class="ch"><div class="chhome">
-  <div class="chhero"><div><h2>💬 Bạn sẽ trả lời thế nào?</h2><p>Người lạ nhắn tin, gọi điện cho bạn. Mỗi câu trả lời dẫn tới một kết cục khác nhau. Đèn tín hiệu 🟢🟡🔴 và <b>khiên an toàn</b> cho biết bạn đang an toàn hay gặp nguy.</p></div>
-   <div class="chstat"><div><b>${st.done}/${CHATS.length}</b>đã chơi</div><div><b>⭐ ${st.stars}</b>sao</div></div></div>
-  <div class="chacts"><button class="btn pri" id="chrand">🎲 Tình huống ngẫu nhiên</button>${st.done?'<button class="btn sec" id="chreset">↺ Chơi lại từ đầu</button>':''}</div>
-  <div class="chcats"><button data-c="all" class="${CF==='all'?'on':''}">✨ Tất cả <em>${CHATS.length}</em></button>${cats.map(([k,v])=>`<button data-c="${k}" class="${CF===k?'on':''}">${v.i} ${v.n} <em>${CHATS.filter(c=>c.cat===k).length}</em></button>`).join('')}</div>
-  <div class="chgrid">${list.map(c=>{const b=CBEST[c.id];return `<button class="chcard" data-id="${c.id}" style="--cc:${c.col}"><span class="chico">${c.ico}</span>${b?`<span class="chbadge ${b.end}">${'★'.repeat(b.stars)+'☆'.repeat(3-b.stars)}</span>`:'<span class="chbadge new">Mới</span>'}<b>${esc(c.title)}</b><small>${CHAT_CATS[c.cat].i} ${CHAT_CATS[c.cat].n} · ${MODE[c.mode]}</small></button>`}).join('')}</div>
-  <div class="chtip">🛟 <b>Gặp người lạ nhắn tin khiến bạn lo lắng:</b> dừng trả lời → chụp màn hình → chặn &amp; báo cáo → kể với người thân, thầy cô. Gọi <b>113</b> khi bị đe dọa, mất tiền. Báo tin nhắn rác tới <b>156</b> hoặc <b>5656</b>.</div>
+  <div class="chhero"><div><h2>Bạn sẽ trả lời thế nào?</h2><p>Người lạ nhắn tin, gọi điện cho bạn. Mỗi câu trả lời dẫn tới một kết cục khác. Thanh khiên cho biết bạn đang an toàn hay gặp nguy.</p></div>
+   <div class="chstat"><div><b>${st.done}/${CHATS.length}</b>đã chơi</div><div><b>${st.pts}</b>điểm</div></div></div>
+  <div class="chacts"><button class="btn pri" id="chrand">Chơi ngẫu nhiên</button>${st.done?'<button class="btn sec" id="chreset">↺ Chơi lại từ đầu</button>':''}</div>
+  <div class="chcats"><button data-c="all" class="${CF==='all'?'on':''}">Tất cả <em>${CHATS.length}</em></button>${cats.map(([k,v])=>`<button data-c="${k}" class="${CF===k?'on':''}">${v.n} <em>${CHATS.filter(c=>c.cat===k).length}</em></button>`).join('')}</div>
+  <div class="chgrid">${list.map(c=>{const b=CBEST[c.id];return `<button class="chcard" data-id="${c.id}" style="--cc:${c.col}"><span class="chico">${c.ico}</span>${b?`<span class="chbadge ${b.end}">${cbp(b)} điểm</span>`:'<span class="chbadge new">Mới</span>'}<b>${esc(c.title)}</b><small>${CHAT_CATS[c.cat].n} · ${MODE[c.mode].slice(MODE[c.mode].indexOf(' ')+1)}</small></button>`}).join('')}</div>
+  <div class="chtip">Gặp người lạ làm bạn lo: dừng trả lời, chụp màn hình, chặn và báo cáo, rồi kể với người thân hoặc thầy cô. Bị đe dọa hay mất tiền thì gọi 113.</div>
  </div></div>`;
  CB.querySelectorAll('.chcats button').forEach(b=>b.onclick=()=>{CF=b.dataset.c;drawChatList()});
  CB.querySelectorAll('.chcard').forEach(b=>b.onclick=()=>chatStart(b.dataset.id));
@@ -1389,22 +1765,21 @@ function chatBlock(){if(!CS||CS.done||CS.busy)return;const c=CS.c;CS.tok=++CTOK;
  if(S.reports&&ME){S.reports.push({id:'r'+Date.now(),kind:'chat',type:'Tài khoản nhắn tin lừa đảo',target:c.name,reason:c.title,by:ME.name,time:new Date().toLocaleString('vi-VN'),status:'new'});save()}
  setTimeout(()=>chatEnd({end:bad?'warn':'safe',t:bad?'Suýt nữa thì nguy!':'Bạn đã cắt đứt kẻ gian!',x:bad?'Bạn đã chặn được kẻ gian, nhưng trước đó đã có lựa chọn nguy hiểm. Hãy kể ngay với người thân.':'Bạn nhận ra dấu hiệu lừa đảo và chặn kịp thời.'}),1400)}
 function chatEnd(n){if(!CS||CS.done)return;CS.done=true;const c=CS.c,s=CS.shield;
- const stars=n.end==='bad'?0:n.end==='safe'&&s>=90?3:s>=60?2:1;
- const safe=CS.picks.filter(p=>p.lv==='g').length,tot=CS.picks.length,pts=Math.round(s*8+safe*50);
- const old=CBEST[c.id];let gain=0;if(!old||stars>old.stars){gain=(stars-(old?old.stars:0))*5;CBEST[c.id]={stars,end:n.end,shield:s};csave();
+ const award=n.end==='bad'?0:n.end==='safe'&&s>=90?15:s>=60?10:5;
+ const safe=CS.picks.filter(p=>p.lv==='g').length,tot=CS.picks.length;
+ const old=CBEST[c.id];let gain=0;if(!old||award>cbp(old)){gain=award-(old?cbp(old):0);CBEST[c.id]={pts:award,end:n.end,shield:s};csave();
   if(ME&&gain>0){S.pts[ME.role]+=gain;save();hud()}}
  const idx=CHATS.indexOf(c),next=CHATS.find((x,i)=>i>idx&&!CBEST[x.id])||CHATS.find(x=>!CBEST[x.id]);
  const face={safe:'😎',warn:'😥',bad:'😱'}[n.end],lab={safe:['An toàn','Lựa chọn đúng'],warn:['Suýt gặp nguy','Cần cân nhắc'],bad:['Nguy hiểm','Đã mắc bẫy']}[n.end];
  const P=CB.querySelector('#chpanel');P.innerHTML='';
- const box=document.createElement('div');box.className='chend';box.innerHTML=`<div class="chcard2"><div class="chseal ${n.end}">${lab[0]}<small>${lab[1]}</small></div>
-  <div class="chface">${face}</div><h3>${esc(n.t)}</h3><div class="chstars">${'★'.repeat(stars)}<s>${'★'.repeat(3-stars)}</s></div><p>${esc(n.x)}</p>
-  <div class="chnums"><div><b>${pts}</b>điểm</div><div><b>${safe}/${tot}</b>lựa chọn an toàn</div><div><b>${s}%</b>khiên an toàn</div></div>
+ const box=document.createElement('div');box.className='chend';box.innerHTML=`<div class="chcard2">${n.end==='bad'?'<div class="moc bad go"><div><span>THẤT BẠI</span></div></div>':'<div class="moc ok go"><div><span>THÀNH CÔNG</span></div></div>'}<h3>${esc(n.t)}</h3><p>${esc(n.x)}</p>
+  <div class="chnums"><div><b>+${award}</b>điểm</div><div><b>${safe}/${tot}</b>lựa chọn an toàn</div><div><b>${s}%</b>khiên an toàn</div></div>
   ${gain?`<div class="chgain">+${gain} điểm vào tài khoản ${esc(ME?ME.name:'')}</div>`:''}
-  <details><summary>📝 Xem lại ${tot} lựa chọn của bạn</summary>${CS.picks.map(p=>`<div class="chrev ${LV[p.lv].c}">${LV[p.lv].e} ${esc(p.t)}${p.why?`<small>${esc(p.why)}</small>`:''}</div>`).join('')}</details>
-  <div class="chlesson"><b>💡 Bài học</b>${esc(c.lesson)}</div>
-  <div class="chsteps"><span>🛑 Dừng trả lời</span><span>📸 Chụp màn hình</span><span>🚫 Chặn &amp; báo cáo</span><span>🗣️ Kể với người tin cậy</span></div>
+  <details><summary>Xem lại ${tot} lựa chọn của bạn</summary>${CS.picks.map(p=>`<div class="chrev ${LV[p.lv].c}">${LV[p.lv].e} ${esc(p.t)}${p.why?`<small>${esc(p.why)}</small>`:''}</div>`).join('')}</details>
+  <div class="chlesson"><b>Bài học</b>${esc(c.lesson)}</div>
+  <div class="chsteps"><span>Dừng trả lời</span><span>Chụp màn hình</span><span>Chặn &amp; báo cáo</span><span>Kể với người tin cậy</span></div>
   <small class="chhelp">Công an: <b>113</b> · Báo tin nhắn rác: <b>156</b> / <b>5656</b> · Báo cáo web lừa đảo: <b>canhbao.ncsc.gov.vn</b></small>
-  <div class="chbtns">${next?`<button class="btn pri" data-a="next">▶ ${esc(next.title)}</button>`:''}<button class="btn sec" data-a="again">🔄 Chơi lại</button><button class="btn sec" data-a="list">📋 Tình huống khác</button></div></div>`;
+  <div class="chbtns">${next?`<button class="btn pri" data-a="next">Tiếp: ${esc(next.title)}</button>`:''}<button class="btn sec" data-a="again">Chơi lại</button><button class="btn sec" data-a="list">Tình huống khác</button></div></div>`;
  CB.querySelector('.chroom').appendChild(box);
  box.querySelector('[data-a=again]').onclick=()=>chatStart(c.id);box.querySelector('[data-a=list]').onclick=drawChatList;
  const nb=box.querySelector('[data-a=next]');if(nb)nb.onclick=()=>chatStart(next.id);
@@ -1419,30 +1794,27 @@ const ICO=a=>`.icons .dico[onclick*="'${a}'"]`;
 
 const TOURS={
  login:[
-  {t:'👋 Chào mừng bạn đến với Fabe!',x:'Đây là một <b>máy tính giả lập</b> có mạng xã hội Fabe, trình duyệt và ứng dụng nhắn tin. Bạn sẽ luyện cách <b>nhận diện và phòng tránh lừa đảo trên mạng</b> qua 3 hoạt động:<ul><li>📝 Duyệt bài đăng vào nhóm (Quản trị viên)</li><li>🔎 Lướt bảng tin, báo cáo bài lừa đảo (Học sinh)</li><li>💬 Trả lời tin nhắn, cuộc gọi của người lạ</li></ul>Mình sẽ hướng dẫn từng bước nhé!'},
-  {s:'.accs',t:'Bước 1: Chọn tài khoản',x:'<b>Quản trị viên</b>: kiểm tra các bài viết chờ duyệt, bài nào thật thì duyệt, bài lừa đảo thì từ chối.<br><b>Học sinh</b>: lướt bảng tin, báo cáo bài lừa đảo và luyện trả lời người lạ.<br><br>👉 <b>Bấm vào một tài khoản</b> để vào màn hình chính.',last:'Đã hiểu'}
+  {t:'Chào mừng bạn đến với Fabe',x:'Đây là một <b>máy tính giả lập</b> có mạng xã hội Fabe, trình duyệt và ứng dụng nhắn tin. Bạn sẽ luyện cách <b>nhận diện và phòng tránh lừa đảo trên mạng</b> qua 3 hoạt động:<ul><li>Duyệt bài đăng vào nhóm (Quản trị viên)</li><li>Lướt bảng tin, báo cáo bài lừa đảo (Học sinh)</li><li>Trả lời tin nhắn, cuộc gọi của người lạ</li></ul>Mình đi qua từng bước nhé.'},
+  {s:'.accs',t:'Bước 1: Chọn tài khoản',x:'<b>Quản trị viên</b>: duyệt bài thật, từ chối bài lừa đảo.<br><b>Học sinh</b>: lướt bảng tin, báo cáo bài lừa đảo, trả lời người lạ.<br><b>Bấm vào một tài khoản</b> để bắt đầu.',last:'Đã hiểu'}
  ],
  admin:[
-  {s:ICO('fabe'),t:'Fabe: mạng xã hội',x:'Mở <b>Fabe</b> → mục <b>📝 Bài viết chờ duyệt</b>. Mỗi bài có thể là thông tin thật hoặc lừa đảo, tin giả.'},
-  {s:ICO('browser'),t:'Trình duyệt: kiểm chứng thông tin',x:'Trên mỗi bài, bấm <b>🔎 Kiểm tra trên báo</b>. Trình duyệt sẽ mở bài báo gốc để bạn so sánh <b>ngày đăng, số liệu, nội dung</b>.'},
-  {s:ICO('chat'),t:'Tin nhắn: chat với người lạ',x:'Người lạ nhắn tin, gọi điện cho bạn. Chọn cách trả lời, mỗi lựa chọn được chấm 🟢 an toàn, 🟡 cần cân nhắc, 🔴 nguy hiểm.'},
-  {s:'#tbhud',t:'Máu ❤ và điểm ⭐',x:'Quyết định đúng: <b>+10 điểm</b>. Quyết định sai: <b>mất 1 ❤</b>. Hết 5 ❤ thì mất toàn bộ điểm, máu được hồi đầy để chơi tiếp.'},
-  {s:'#bstart',t:'Đổi tài khoản',x:'Bấm nút Bắt đầu để mở menu ứng dụng hoặc <b>Đổi tài khoản</b> sang Học sinh.'},
-  {s:ICO('guide'),t:'Cần xem lại?',x:'Mở <b>Hướng dẫn</b> để đọc lại luật chơi, các dấu hiệu lừa đảo và <b>xem lại các bước này</b> bất cứ lúc nào.'},
-  {t:'🚀 Sẵn sàng rồi!',x:'Nhiệm vụ đầu tiên: mở Fabe, vào <b>Bài viết chờ duyệt</b> và duyệt từng bài.<br><br>💡 Mẹo: bài đòi <b>chuyển tiền, mã OTP</b>, có <b>link lạ</b>, hối thúc <b>“chỉ còn 2 giờ”</b> thường là lừa đảo.',last:'Mở Fabe',go:()=>openApp('fabe')}
+  {s:ICO('fabe'),t:'1. Mở Fabe',x:'Vào mục <b>Bài viết chờ duyệt</b> để xem các bài cần duyệt.'},
+  {s:ICO('browser'),t:'2. Kiểm tra',x:'Chưa chắc thật hay giả? Bấm <b>Kiểm tra trên báo</b> để so với bài gốc.'},
+  {s:'#tbhud',t:'3. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>'},
+  {t:'Bắt đầu thôi',x:'Bài thật thì <b>Phê duyệt</b>. Bài lừa đảo thì <b>Từ chối</b>.',last:'Mở Fabe',go:()=>openApp('fabe')}
  ],
  student:[
-  {s:ICO('fabe'),t:'Fabe: mạng xã hội',x:'Mở <b>Fabe</b> để lướt <b>Bảng tin</b>. Bảng tin có cả bài thật lẫn bài lừa đảo, tin giả. Thấy bài lừa đảo thì bấm <b>🚩 Báo cáo</b>, bài thật thì chọn <b>✔ Tin đáng tin</b>.'},
-  {s:ICO('browser'),t:'Trình duyệt: kiểm chứng thông tin',x:'Chưa chắc chắn? Bấm <b>🔎 Kiểm tra trên báo</b> để mở bài báo gốc, so sánh ngày đăng và nội dung. Trình duyệt còn có trang <b>Báo cáo lừa đảo</b>.'},
-  {s:ICO('chat'),t:'Tin nhắn: chat với người lạ',x:'19 tình huống người lạ nhắn tin, gọi điện. Chọn cách trả lời, theo dõi <b>khiên an toàn</b> và đèn 🟢🟡🔴. Có thể bấm <b>🚫 Chặn &amp; báo cáo</b> bất cứ lúc nào, nhưng cẩn thận: có cả tin nhắn thật!'},
-  {s:'#tbhud',t:'Máu ❤ và điểm ⭐',x:'Đánh giá đúng: <b>+10 điểm</b>. Sai: <b>mất 1 ❤</b>. Mỗi sao trong Tin nhắn được <b>+5 điểm</b>. Hết 5 ❤ thì mất toàn bộ điểm.'},
-  {s:'#bstart',t:'Đổi tài khoản',x:'Bấm nút Bắt đầu để mở menu ứng dụng hoặc <b>Đổi tài khoản</b>.'},
-  {s:ICO('guide'),t:'Cần xem lại?',x:'Mở <b>Hướng dẫn</b> để đọc lại luật chơi và <b>xem lại các bước này</b> bất cứ lúc nào.'},
-  {t:'🚀 Sẵn sàng rồi!',x:'Bắt đầu với Bảng tin trên Fabe, hoặc thử ngay một tình huống trong Tin nhắn.<br><br>💡 Gặp người lạ khiến bạn lo: <b>dừng trả lời → chụp màn hình → chặn &amp; báo cáo → kể với người tin cậy</b>.',last:'Mở Fabe',go:()=>openApp('fabe'),alt:['Mở Tin nhắn',()=>openApp('chat')]}
+  {s:ICO('fabe'),t:'1. Mở Fabe',x:'Lướt <b>Bảng tin</b>. Mỗi bài chọn <b>Đáng tin</b> hoặc <b>Báo cáo</b>.'},
+  {s:ICO('browser'),t:'2. Kiểm tra',x:'Chưa chắc? Bấm <b>Kiểm tra trên báo</b> để so với bài gốc.'},
+  {s:ICO('chat'),t:'3. Tin nhắn',x:'Luyện trả lời khi <b>người lạ</b> nhắn tin hoặc gọi điện.'},
+  {s:'#tbhud',t:'4. Điểm và máu',x:'<ul><li>Đánh giá đúng 1 bài: <b>+10 điểm</b></li><li>Tin nhắn: trả lời an toàn được <b>5 đến 15 điểm</b></li><li>Đánh giá sai: mất <b>1</b> <b style="color:#d93025">❤</b>. Hết 5 <b style="color:#d93025">❤</b> thì điểm về 0 và chơi lại.</li></ul>',last:'Mở Fabe',go:()=>openApp('fabe'),alt:['Mở Tin nhắn',()=>openApp('chat')]}
  ]
 };
 
 let TOV=null;
+const TSZ_L=[{n:'Vừa',f:16,w:440,c:540},{n:'Lớn',f:18,w:520,c:640},{n:'Rất lớn',f:20.5,w:600,c:760}];
+const TSZ=1;
+function tsize(){const L=TSZ_L[TSZ];TOV.style.setProperty('--tf',L.f+'px');TOV.style.setProperty('--tw',L.w+'px');TOV.style.setProperty('--tc',L.c+'px')}
 function tourStart(name){tourClose();const steps=TOURS[name];if(!steps)return;
  TOV=document.createElement('div');TOV.className='tour';TOV.innerHTML='<div class="tspot"></div><div class="tbox"></div>';document.body.appendChild(TOV);
  TOV.addEventListener('click',e=>{if(e.target===TOV)e.stopPropagation()});
@@ -1450,25 +1822,28 @@ function tourStart(name){tourClose();const steps=TOURS[name];if(!steps)return;
   const el=st.s&&[...document.querySelectorAll(st.s)].find(e=>e.offsetParent!==null);
   box.innerHTML=`<div class="tstep">${steps.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}<span>${i+1}/${steps.length}</span></div>
    <h3>${st.t}</h3><div class="tx">${st.x}</div>
-   <div class="tbtn"><button class="tskip">${i===steps.length-1?'Đóng':'Bỏ qua'}</button><span></span>${i?'<button class="tprev">‹ Trước</button>':''}${st.alt?`<button class="tnext sec" data-alt>${st.alt[0]}</button>`:''}<button class="tnext">${st.last||'Tiếp ›'}</button></div>`;
+   ${name!=='login'?`<label class="tno"><input type="checkbox" ${TSEEN['no_'+name]?'checked':''}> Không hiện lại khi đăng nhập</label>`:''}<div class="tbtn"><button class="tskip">${i===steps.length-1?'Đóng':'Bỏ qua'}</button><span></span>${i?'<button class="tprev">‹ Trước</button>':''}${st.alt?`<button class="tnext sec" data-alt>${st.alt[0]}</button>`:''}<button class="tnext">${st.last||'Tiếp ›'}</button></div>`;
   if(el){const r=el.getBoundingClientRect(),p=8;Object.assign(sp.style,{display:'block',left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});TOV.classList.remove('dim')}
   else{sp.style.display='none';TOV.classList.add('dim')}
   // đặt hộp hướng dẫn
   box.style.left=box.style.top='';box.classList.toggle('center',!el);
   if(el){const r=el.getBoundingClientRect(),bw=box.offsetWidth,bh=box.offsetHeight,W=innerWidth,H=innerHeight,g=18;let x,y;
-   if(r.right+g+bw<W){x=r.right+g;y=r.top+r.height/2-bh/2}else if(r.bottom+g+bh<H){x=r.left+r.width/2-bw/2;y=r.bottom+g}else{x=r.left+r.width/2-bw/2;y=r.top-g-bh}
+   const sb=H-r.bottom-g-10,sa=r.top-g-10;box.style.maxHeight='';
+   if(r.right+g+bw<W){x=r.right+g;y=r.top+r.height/2-bh/2}else if(bh<=sb){x=r.left+r.width/2-bw/2;y=r.bottom+g}else if(bh<=sa){x=r.left+r.width/2-bw/2;y=r.top-g-bh}
+   else{const up=sa>=sb,sp2=Math.max(sa,sb);box.style.maxHeight=Math.max(180,sp2)+'px';const bh2=box.offsetHeight;x=r.left+r.width/2-bw/2;y=up?r.top-g-bh2:r.bottom+g}
    box.style.left=Math.max(10,Math.min(W-bw-10,x))+'px';box.style.top=Math.max(10,Math.min(H-bh-10,y))+'px'}
+  const no=box.querySelector('.tno input');if(no)no.onchange=()=>{TSEEN['no_'+name]=no.checked?1:0;tsave()};
   box.querySelector('.tskip').onclick=()=>{TSEEN[name]=1;tsave();tourClose()};
   const pv=box.querySelector('.tprev');if(pv)pv.onclick=()=>{i--;draw()};
   const al=box.querySelector('[data-alt]');if(al)al.onclick=()=>{TSEEN[name]=1;tsave();tourClose();st.alt[1]()};
   box.querySelector('.tnext:not([data-alt])').onclick=()=>{if(i<steps.length-1){i++;draw()}else{TSEEN[name]=1;tsave();tourClose();if(st.go)st.go()}}};
- TOV._draw=draw;draw()}
+ TOV._draw=draw;tsize();draw();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(TOV)draw()})}
 function tourClose(){if(TOV){TOV.remove();TOV=null}}
 addEventListener('resize',()=>{if(TOV)TOV._draw()});
 addEventListener('keydown',e=>{if(!TOV)return;if(e.key==='Escape')TOV.querySelector('.tskip').click();if(e.key==='ArrowRight'||e.key==='Enter')TOV.querySelector('.tnext:not([data-alt])').click();if(e.key==='ArrowLeft'){const p=TOV.querySelector('.tprev');if(p)p.click()}});
 
 // Gắn vào đăng nhập: lần đầu vào mỗi loại tài khoản sẽ hiện hướng dẫn
-{const _login=login;login=function(role){tourClose();_login(role);if(!TSEEN[role])setTimeout(()=>tourStart(role),350)}}
+{const _login=login;login=function(role){tourClose();_login(role);if(!TSEEN['no_'+role])setTimeout(()=>tourStart(role),350)}}
 function tourAgain(){tourStart(ME?ME.role:'login')}
 // Thêm nút xem lại trong ứng dụng Hướng dẫn
 {const _rg=renderGuide;renderGuide=function(el){_rg(el);const d=el.firstElementChild;d.insertAdjacentHTML('afterbegin','<button class="btn pri" style="float:right;margin-left:12px;background:#0866ff;color:#fff" onclick="tourAgain()">▶ Xem lại các bước hướng dẫn</button>')};APPS.guide.render=renderGuide}

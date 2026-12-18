@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fabe – Giả lập mạng xã hội phòng chống lừa đảo</title>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme-a.css"></head><body>
 <div class="wall"></div>
 <div id="login">
  <div class="time" id="lt"></div><div class="date" id="ld"></div>
  <div class="accs">
-  <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b><small>Duyệt bài vào nhóm</small></button>
-  <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b><small>Thành viên nhóm</small></button>
+  <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b></button>
+  <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b></button>
  </div>
  <button class="lhelp" onclick="tourStart('login')">❓ Hướng dẫn sử dụng</button>
 </div>
@@ -28,7 +30,6 @@
  <div class="tb">
   <div class="tbhud" id="tbhud"></div>
   <button class="tbi" id="bstart" title="Bắt đầu" onclick="$('#start').classList.toggle('hidden')"><span id="t0"></span></button>
-  <div class="tsearch">🔍 Tìm kiếm</div>
   <button class="tbi" data-app="browser" title="Trình duyệt" onclick="tbClick('browser')"><span id="t1"></span></button>
   <button class="tbi" data-app="fabe" title="Fabe" onclick="tbClick('fabe')"><span id="t2"></span></button>
   <button class="tbi" data-app="chat" title="Tin nhắn" onclick="tbClick('chat')"><span id="t4"></span></button>

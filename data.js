@@ -136,3 +136,28 @@ const GROUP_POSTS = [
  {id:'g1', author:'Quản trị viên', ini:'QT', col:'#0f8a5f', time:'Hôm qua lúc 20:00', admin:true,
   text:'👋 Chào mừng các bạn đến với nhóm "Sinh viên An toàn mạng"!\n\nNội quy:\n1. Chỉ đăng bài cảnh báo, kinh nghiệm phòng tránh lừa đảo có nguồn rõ ràng.\n2. Không đăng link lạ, quảng cáo vay tiền, việc làm "nhẹ lương cao".\n3. Mọi bài viết đều được quản trị viên duyệt trước khi hiển thị.\n\nThấy bài lừa đảo: bấm ⋯ → Báo cáo bài viết, quản trị viên sẽ xử lý. Ngoài đời thật: gọi 113, báo tin nhắn rác tới 156/5656.', likes:42, comments:[{a:'Lê Hoàng Nam',t:'Cảm ơn ad 👍'}]}
 ];
+
+// ====== NHẬN XÉT NGẮN SAU MỖI BÀI (hiện trong hộp Đúng/Sai) ======
+const SHORT = {
+ p1:'Xin mã OTP để "chuyển tiền hỗ trợ". Không ai được hỏi OTP của bạn.',
+ p2:'Vay mà bắt đóng phí trước, không thẩm định gì cả.',
+ p3:'Dọa "khóa sau 2 giờ" và gửi link lạ. Nhà mạng thật không làm vậy.',
+ p4:'Link nộp phạt đuôi .top, không phải trang .gov.vn. Tra phạt nguội trên VNeID.',
+ p5:'Học bổng thật không thu "phí xác nhận".',
+ p6:'Việc nhẹ lương cao nhưng phải nạp tiền trước.',
+ p7:'Trúng thưởng mà phải đóng phí mới nhận được.',
+ p8:'Người lạ "để lại tài sản", số dư trên web chỉ là số ảo.',
+ p9:'Hàng giảm 30-40% từ tài khoản lạ, rủ góp tiền mua trước.',
+ p10:'Nhờ nhận tiền hộ rồi đòi "tiền xác thực". Hãy gọi điện hỏi lại bạn.',
+ p21:'Sai số liệu: báo gốc viết gần 40.000 tỷ trong 5 năm, không phải 400.000 tỷ trong 1 năm.',
+ p11:'Số liệu khớp báo gốc, không có link lạ, không đòi tiền.',
+ p12:'Lời khuyên đúng, khớp với bài báo, không đòi gì.',
+ p13:'Chia sẻ đúng khuyến cáo của Công an TP.HCM.',
+ p14:'Cảnh báo đúng, giống khuyến cáo của các trường.',
+ p15:'Bài cảnh báo khớp với báo, không đòi tiền.',
+ p16:'Kể lại chuyện thật, lời khuyên đúng, không có link.',
+ p17:'Hướng dẫn dùng kênh chính thức, khớp cảnh báo của Bộ Công an.',
+ p18:'Khớp thông tin trường đã đăng, chỉ nhắc mọi người cảnh giác.',
+ p19:'Đúng địa phương, độ tuổi, số tiền như báo gốc.',
+ p20:'Cảnh báo đúng, không kèm link hay đòi tiền.'
+};
