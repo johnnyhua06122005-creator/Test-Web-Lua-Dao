@@ -7,13 +7,12 @@
 
 const CHAT_CATS = {
  job:{n:'Việc làm & đầu tư',i:'💼'},
- school:{n:'Giả danh nhà trường',i:'🎓'},
- gov:{n:'Giả danh cơ quan',i:'👮'},
- friend:{n:'Giả danh người quen',i:'👥'},
+ school:{n:'Nhà trường & thầy cô',i:'🎓'},
+ gov:{n:'Cơ quan & tổng đài',i:'👮'},
+ friend:{n:'Người thân & bạn bè',i:'👥'},
  shop:{n:'Mua bán & thuê trọ',i:'🛒'},
  prize:{n:'Trúng thưởng & vay tiền',i:'🎁'},
- acc:{n:'Tài khoản & OTP',i:'🔐'},
- real:{n:'Tin nhắn thật',i:'✅'}
+ acc:{n:'Tài khoản & OTP',i:'🔐'}
 };
 
 // Câu hỏi "sau khi dừng lại" dùng chung cho nhiều tình huống
@@ -30,7 +29,7 @@ const AFTER = (who, endSafe) => ({
 
 const CHATS = [
 // ---------------------------------------------------------------- VIỆC LÀM
-{id:'ctv', cat:'job', ico:'💰', name:'Tuyển CTV Online 💸', title:'Việc nhẹ lương cao', mode:'text', col:'#e67e22',
+{id:'ctv', cat:'job', ico:'💰', name:'Tuyển CTV Online 💸', title:'Người lạ rủ làm cộng tác viên online', mode:'text', col:'#e67e22',
  lesson:'Việc thật không bao giờ bắt bạn nạp tiền trước. “Nạp nhỏ nhận lại nhiều” là mồi nhử để bạn nạp số lớn hơn.',
  nodes:Object.assign({
   s:{say:['Chào bạn 👋 Bên mình tuyển cộng tác viên online cho sinh viên: thả tim, đánh giá 5 sao sản phẩm trên sàn, 300-500k/ngày, làm trên điện thoại thôi.','Không cần kinh nghiệm, nhận lương ngay trong ngày nha. Hôm nay chỉ còn 3 suất thôi đó!'], rush:true,
@@ -54,7 +53,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Kẻ gian sẽ tiếp tục đòi nạp cho tới khi bạn hết tiền. Hãy báo ngay cho gia đình và công an nơi gần nhất (113), giữ lại mọi tin nhắn, biên lai chuyển khoản.'}
  }, AFTER('nhóm “Tuyển CTV Online”','endA'))},
 
-{id:'dautu', cat:'job', ico:'📈', name:'Chị Vy - Chuyên gia tài chính', title:'Nhóm đầu tư lãi 30%/tuần', mode:'text', col:'#16a085',
+{id:'dautu', cat:'job', ico:'📈', name:'Chị Vy - Chuyên gia tài chính', title:'Người lạ mời vào nhóm đầu tư lãi cao', mode:'text', col:'#16a085',
  lesson:'Không có kênh đầu tư hợp pháp nào cam kết lãi cố định 30%/tuần. Ảnh “lợi nhuận” của thành viên khác đều có thể là diễn viên hoặc ảnh ghép.',
  nodes:Object.assign({
   s:{say:['Hi em, chị thấy em hay tương tác bài về tài chính. Chị đang dẫn nhóm đầu tư tiền điện tử cho sinh viên, lãi 30%/tuần, có “chuyên gia” chỉ lệnh 😊','Vốn chỉ từ 1 triệu thôi, em vào nhóm xem các bạn khác lãi thế nào nhé!'],
@@ -76,7 +75,7 @@ const CHATS = [
  }, AFTER('tài khoản “Chị Vy”','endA'))},
 
 // ---------------------------------------------------------------- NHÀ TRƯỜNG
-{id:'hocphi', cat:'school', ico:'🏫', name:'Phòng Đào tạo - ĐH', title:'Báo nợ học phí, đăng nhập cổng giả', mode:'text', col:'#2e86c1',
+{id:'hocphi', cat:'school', ico:'🏫', name:'Phòng Đào tạo - ĐH', title:'Tin nhắn báo bạn còn nợ học phí', mode:'text', col:'#2e86c1',
  lesson:'Thông báo học phí chỉ tin khi đến từ email đuôi .edu.vn hoặc cổng thông tin chính thức của trường mà bạn tự gõ địa chỉ. Không đăng nhập qua link trong tin nhắn.',
  nodes:Object.assign({
   s:{say:['[THÔNG BÁO] Sinh viên chưa hoàn thành học phí học kỳ 2. Nếu không đóng trước 17h hôm nay sẽ bị HỦY KẾT QUẢ ĐĂNG KÝ HỌC PHẦN.','Vui lòng đăng nhập để kiểm tra và thanh toán:',{link:['Cổng thông tin sinh viên - Đăng nhập','daotao-sinhvien-edu.com/login']}], rush:true,
@@ -93,7 +92,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Tiền đã chuyển vào tài khoản của kẻ gian, mật khẩu cũng bị lộ. Báo ngay cho trường, ngân hàng và công an.'}
  }, AFTER('tài khoản giả danh Phòng Đào tạo','endA'))},
 
-{id:'giangvien', cat:'school', ico:'👨‍🏫', name:'TS. Lê Minh (Giảng viên)', title:'Thầy nhờ mua thẻ cào gấp', mode:'text', col:'#8e44ad',
+{id:'giangvien', cat:'school', ico:'👨‍🏫', name:'TS. Lê Minh (Giảng viên)', title:'Thầy giáo nhắn nhờ bạn mua thẻ cào', mode:'text', col:'#8e44ad',
  lesson:'Giảng viên không nhờ sinh viên mua thẻ cào hay chuyển tiền. Khi thấy lạ, gọi lại số điện thoại thầy cô đã công bố hoặc hỏi trực tiếp ở trường.',
  nodes:Object.assign({
   s:{say:['Em ơi, thầy đang họp hội đồng không nghe máy được.','Em mua giúp thầy 5 thẻ cào Viettel mệnh giá 500k, chụp mã gửi thầy nhé. Chiều thầy gửi lại tiền ở lớp.'], rush:true,
@@ -113,7 +112,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Mã thẻ cào đã gửi thì gần như không lấy lại được. Báo ngay cho thầy, nhà trường và nhà mạng.'}
  }, AFTER('tài khoản giả danh thầy Minh','endA'))},
 
-{id:'hocbong', cat:'school', ico:'🏅', name:'Quỹ Học bổng Tài năng Việt', title:'Học bổng 20 triệu, đóng phí hồ sơ', mode:'text', col:'#d4ac0d',
+{id:'hocbong', cat:'school', ico:'🏅', name:'Quỹ Học bổng Tài năng Việt', title:'Tin nhắn báo bạn được nhận học bổng', mode:'text', col:'#d4ac0d',
  lesson:'Học bổng thật không thu “phí xét duyệt”, “phí giữ suất”. Hãy kiểm tra trên website, fanpage chính thức hoặc hỏi Phòng Công tác sinh viên.',
  nodes:Object.assign({
   s:{say:['🎉 Chúc mừng bạn được chọn nhận HỌC BỔNG TÀI NĂNG trị giá 20.000.000đ!','Để xác nhận suất, bạn chuyển 350.000đ phí xử lý hồ sơ trước 20h tối nay nhé. Quá hạn suất sẽ chuyển cho bạn khác.'], rush:true,
@@ -128,7 +127,7 @@ const CHATS = [
  }, AFTER('“Quỹ Học bổng Tài năng Việt”','endA'))},
 
 // ---------------------------------------------------------------- CƠ QUAN
-{id:'congan', cat:'gov', ico:'👮', name:'Số lạ +84 9xx', title:'“Công an” gọi video: bạn liên quan vụ án', mode:'video', col:'#1a5276',
+{id:'congan', cat:'gov', ico:'👮', name:'Số lạ +84 9xx', title:'Người xưng là công an gọi video cho bạn', mode:'video', col:'#1a5276',
  lesson:'Công an không làm việc qua video call, không bắt giữ bí mật, không yêu cầu chuyển tiền “chứng minh trong sạch”, không yêu cầu bạn ra ở một mình. Ai bắt bạn giữ bí mật với gia đình là kẻ gian.',
  decline:'Từ chối cuộc gọi video từ số lạ là hoàn toàn đúng. Cơ quan công an mời làm việc bằng giấy mời, không qua video call.',
  nodes:Object.assign({
@@ -146,7 +145,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã rơi vào bẫy “bắt cóc online”',x:'Kẻ gian sẽ dùng việc bạn “biến mất” để tống tiền gia đình. Nếu bạn hoặc bạn bè gặp chuyện này: liên lạc ngay với gia đình, gọi 113.'}
  }, AFTER('số điện thoại giả danh công an','endA'))},
 
-{id:'nhamang', cat:'gov', ico:'📶', name:'Tổng đài CSKH', title:'Nhà mạng báo khóa thuê bao sau 2 giờ', mode:'call', col:'#c0392b',
+{id:'nhamang', cat:'gov', ico:'📶', name:'Tổng đài CSKH', title:'Tổng đài gọi báo sắp khóa sim của bạn', mode:'call', col:'#c0392b',
  lesson:'Muốn xác thực thuê bao, hãy tự gọi tổng đài chính thức hoặc ra cửa hàng của nhà mạng. Không đọc OTP, không cài app theo hướng dẫn của người gọi.',
  decline:'Không nghe cuộc gọi lạ tự xưng nhà mạng là an toàn. Nếu lo, tự gọi số tổng đài in trên SIM hoặc web chính thức.',
  nodes:Object.assign({
@@ -162,7 +161,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Có OTP và app lạ, kẻ gian có thể chiếm SIM, tài khoản ngân hàng. Gọi ngay ngân hàng để khóa tài khoản và báo công an.'}
  }, AFTER('số giả danh nhà mạng','endA'))},
 
-{id:'phatnguoi', cat:'gov', ico:'🚦', name:'Cục CSGT', title:'Tin nhắn phạt nguội, giảm 50%', mode:'text', col:'#7b241c',
+{id:'phatnguoi', cat:'gov', ico:'🚦', name:'Cục CSGT', title:'Tin nhắn báo xe bạn bị phạt nguội', mode:'text', col:'#7b241c',
  lesson:'Cơ quan công an không thu tiền phạt qua link trong tin nhắn. Tra cứu vi phạm trên VNeID, VNeTraffic hoặc cổng dịch vụ công chính thức.',
  nodes:Object.assign({
   s:{say:['[CSGT] Phương tiện biển số 59X-xxx.xx vi phạm vượt đèn đỏ ngày 03/12. Mức phạt 4.000.000đ.','Nộp trong 24h được GIẢM 50%. Quá hạn sẽ tăng mức phạt và tước bằng lái:',{link:['Cổng nộp phạt trực tuyến','csgt-nopphat.gov-vn.cc']}], rush:true,
@@ -178,7 +177,7 @@ const CHATS = [
  }, AFTER('tin nhắn phạt nguội giả','endA'))},
 
 // ---------------------------------------------------------------- NGƯỜI QUEN
-{id:'banthan', cat:'friend', ico:'💛', name:'Ngọc Anh (bạn thân)', title:'Nick bạn thân mượn tiền gấp', mode:'text', col:'#e84393',
+{id:'banthan', cat:'friend', ico:'💛', name:'Ngọc Anh (bạn thân)', title:'Bạn thân nhắn hỏi mượn tiền gấp', mode:'text', col:'#e84393',
  lesson:'Tài khoản bạn bè có thể bị chiếm. Khi được hỏi mượn tiền qua tin nhắn, hãy gọi điện thoại thường (không qua app) để xác minh. Video call mờ, ngắn cũng có thể là giả (deepfake).',
  nodes:Object.assign({
   s:{say:['Ê bà ơi, cho tui mượn 2 triệu gấp được không 🥺','Tui đang ở bệnh viện, mẹ tui nhập viện mà tui quên mang thẻ. Chuyển vào số tài khoản này giúp tui nha, tên chủ tài khoản là anh họ tui.'], rush:true,
@@ -198,7 +197,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Báo ngay cho ngân hàng để yêu cầu phong tỏa giao dịch, báo công an và giữ lại bằng chứng.'}
  }, AFTER('tài khoản bị chiếm của Ngọc Anh','endA'))},
 
-{id:'mesodoi', cat:'friend', ico:'👩', name:'Số lạ: “Mẹ đây con”', title:'Mẹ đổi số, nhờ chuyển tiền', mode:'text', col:'#ca6f1e',
+{id:'mesodoi', cat:'friend', ico:'👩', name:'Số lạ: “Mẹ đây con”', title:'Số lạ xưng là mẹ, nhờ chuyển tiền', mode:'text', col:'#ca6f1e',
  lesson:'Khi người thân “đổi số” và cần tiền gấp, hãy gọi lại số cũ hoặc hỏi một câu chỉ người nhà mới biết.',
  nodes:Object.assign({
   s:{say:['Con ơi mẹ đây, điện thoại mẹ hỏng nên mẹ mượn số này.','Con chuyển giúp mẹ 1,5 triệu đóng tiền điện cho cô Hoa nhé, mẹ đang ở ngoài không chuyển được. Số tài khoản đây con.'], rush:true,
@@ -214,7 +213,7 @@ const CHATS = [
  }, AFTER('số điện thoại lạ','endA'))},
 
 // ---------------------------------------------------------------- MUA BÁN
-{id:'banhang', cat:'shop', ico:'🧾', name:'Khách mua sách cũ', title:'Bán đồ cũ, “link nhận tiền”', mode:'text', col:'#566573',
+{id:'banhang', cat:'shop', ico:'🧾', name:'Khách mua sách cũ', title:'Người lạ hỏi mua sách cũ bạn đang bán', mode:'text', col:'#566573',
  lesson:'Người mua thật chuyển khoản trực tiếp, không cần bạn bấm link “nhận tiền” hay nhập thông tin thẻ. Luôn kiểm tra tiền đã vào tài khoản bằng app ngân hàng, không tin ảnh chụp biên lai.',
  nodes:Object.assign({
   s:{say:['Chào bạn, mình mua bộ giáo trình bạn đăng bán nha, 400k đúng không? Mình chuyển khoản luôn.',{pic:'🧾 Ảnh chụp “Chuyển khoản thành công 400.000đ”'},'Mình chuyển qua ví rồi, bạn bấm link này nhận tiền nhé:',{link:['Nhận tiền chuyển khoản','vi-nhantien.online/nhan']}], rush:true,
@@ -230,7 +229,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Gọi ngay ngân hàng khóa tài khoản, đổi mật khẩu, báo công an.'}
  }, AFTER('tài khoản người mua giả','endA'))},
 
-{id:'phongtro', cat:'shop', ico:'🏠', name:'Chủ trọ Hải', title:'Phòng trọ giá rẻ, cọc trước giữ chỗ', mode:'text', col:'#117a65',
+{id:'phongtro', cat:'shop', ico:'🏠', name:'Chủ trọ Hải', title:'Chủ trọ mời thuê phòng giá rẻ', mode:'text', col:'#117a65',
  lesson:'Chỉ đặt cọc phòng trọ khi đã xem phòng tận nơi, gặp chủ nhà và có giấy biên nhận. Giá rẻ bất thường + đòi cọc gấp là dấu hiệu lừa đảo.',
  nodes:Object.assign({
   s:{say:['Phòng 25m² gần trường, full nội thất, 1,8 triệu/tháng nha em 😊','Nhiều bạn hỏi lắm, em cọc trước 2 triệu để anh giữ phòng. Anh đang ở quê nên không dẫn xem được.'], rush:true,
@@ -245,7 +244,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Mất 2 triệu tiền cọc. Giữ lại tin nhắn, biên lai và báo công an.'}
  }, AFTER('tài khoản “chủ trọ”','endA'))},
 
-{id:'shipper', cat:'shop', ico:'📦', name:'Shipper Giao Hàng', title:'Shipper giao đơn lạ, cài app hủy đơn', mode:'call', col:'#d35400',
+{id:'shipper', cat:'shop', ico:'📦', name:'Shipper Giao Hàng', title:'Shipper gọi giao đơn hàng bạn không đặt', mode:'call', col:'#d35400',
  lesson:'Không nhận đơn hàng mình không đặt. Không cài app theo hướng dẫn của người lạ, nhất là file .apk gửi qua tin nhắn.',
  decline:'Bạn không nghe máy, shipper thật sẽ nhắn tin hoặc gọi lại. Không sao cả.',
  nodes:Object.assign({
@@ -261,7 +260,7 @@ const CHATS = [
  }, AFTER('số điện thoại shipper giả','endA'))},
 
 // ---------------------------------------------------------------- TRÚNG THƯỞNG & VAY
-{id:'trungthuong', cat:'prize', ico:'🎁', name:'Fanpage Tri ân Khách hàng', title:'Trúng iPhone, đóng phí vận chuyển', mode:'text', col:'#c0392b',
+{id:'trungthuong', cat:'prize', ico:'🎁', name:'Fanpage Tri ân Khách hàng', title:'Fanpage báo bạn trúng thưởng iPhone', mode:'text', col:'#c0392b',
  lesson:'Không tham gia thì không thể trúng. Giải thưởng thật không bắt đóng “phí vận chuyển”, “thuế thu nhập” trước khi nhận.',
  nodes:Object.assign({
   s:{say:['🎉 CHÚC MỪNG! Bạn là 1 trong 10 khách hàng may mắn trúng iPhone 17 Pro Max!','Bạn chỉ cần đóng 690.000đ phí vận chuyển + bảo hiểm hàng hóa. Hạn chót 23h59 hôm nay!'], rush:true,
@@ -276,7 +275,7 @@ const CHATS = [
   endC:{end:'bad',t:'Bạn đã bị lừa',x:'Báo công an, giữ lại biên lai chuyển khoản.'}
  }, AFTER('fanpage giả','endA'))},
 
-{id:'vaytien', cat:'prize', ico:'💳', name:'Vay Nhanh Sinh Viên', title:'Vay không thế chấp, phí bảo hiểm khoản vay', mode:'text', col:'#6c3483',
+{id:'vaytien', cat:'prize', ico:'💳', name:'Vay Nhanh Sinh Viên', title:'Người lạ mời vay tiền không cần thế chấp', mode:'text', col:'#6c3483',
  lesson:'Vay qua app, fanpage không rõ nguồn gốc có thể là tín dụng đen hoặc lừa đảo. Không chuyển “phí giải ngân”, “phí bảo hiểm”. Khi khó khăn, hỏi Phòng Công tác sinh viên về chương trình vay vốn chính thức.',
  nodes:Object.assign({
   s:{say:['Sinh viên cần tiền gấp? Vay 10 triệu chỉ cần căn cước, duyệt 5 phút, không thẩm định 💸','Bạn gửi ảnh căn cước 2 mặt + ảnh danh bạ điện thoại để duyệt hồ sơ nhé.'],
@@ -292,7 +291,7 @@ const CHATS = [
  }, AFTER('fanpage “Vay Nhanh Sinh Viên”','endA'))},
 
 // ---------------------------------------------------------------- TÀI KHOẢN
-{id:'otp', cat:'acc', ico:'🔢', name:'Minh Khôi (bạn cùng lớp)', title:'“Lỡ gửi nhầm mã OTP vào số bạn”', mode:'text', col:'#2874a6',
+{id:'otp', cat:'acc', ico:'🔢', name:'Minh Khôi (bạn cùng lớp)', title:'Bạn cùng lớp nhờ gửi lại mã OTP', mode:'text', col:'#2874a6',
  lesson:'Mã OTP gửi tới điện thoại của bạn là để mở tài khoản CỦA BẠN. Không ai “lỡ gửi nhầm” OTP cả. Không bao giờ đưa OTP cho người khác, kể cả bạn bè.',
  nodes:Object.assign({
   s:{say:['Ơ Khôi đây, tui đăng nhập Zalo trên máy mới mà lỡ để số của bà nhận mã 😅','Bà gửi giúp tui cái mã 6 số vừa nhắn về máy bà nha, gấp lắm.'], rush:true,
@@ -307,7 +306,7 @@ const CHATS = [
   endB:{end:'warn',t:'Suýt nữa thì nguy!',x:'Tài khoản đã bị chiếm, nhưng bạn đã cảnh báo kịp bạn bè. Bật xác thực 2 lớp sau khi lấy lại tài khoản.'}
  }, AFTER('tài khoản giả danh Minh Khôi','endA'))},
 
-{id:'binhchon', cat:'acc', ico:'🗳️', name:'Thảo Nhi', title:'Nhờ bình chọn cuộc thi, đăng nhập Facebook', mode:'text', col:'#1f618d',
+{id:'binhchon', cat:'acc', ico:'🗳️', name:'Thảo Nhi', title:'Bạn nhờ đăng nhập để bình chọn cuộc thi', mode:'text', col:'#1f618d',
  lesson:'Trang đòi đăng nhập Facebook lại để “bình chọn” thường là trang giả lấy mật khẩu. Kiểm tra kỹ địa chỉ trang, bật xác thực 2 lớp.',
  nodes:Object.assign({
   s:{say:['Ơi bình chọn giúp em gái mình thi Gương mặt Sinh viên với 🥰 Bấm vào đây nha:',{link:['Bình chọn Gương mặt Sinh viên 2026','binhchon-guongmat.web.app']}],
@@ -322,7 +321,7 @@ const CHATS = [
  }, AFTER('tài khoản Thảo Nhi bị chiếm','endA'))},
 
 // ---------------------------------------------------------------- TIN THẬT
-{id:'covan', cat:'real', ico:'📚', name:'Cô Thu - Cố vấn học tập', title:'Cô nhắc đăng ký học phần', mode:'text', col:'#27ae60', legit:true,
+{id:'covan', cat:'school', ico:'📚', name:'Cô Thu - Cố vấn học tập', title:'Cô cố vấn nhắc bạn đăng ký học phần', mode:'text', col:'#2e86c1', legit:true,
  lesson:'Không phải tin nhắn nào cũng là lừa đảo. Tin nhắn thật không đòi tiền, không đòi mật khẩu, không gửi link lạ, chỉ nhắc bạn tự vào kênh chính thức.',
  nodes:{
   s:{say:['Chào các em lớp K50. Cổng đăng ký học phần sẽ mở từ 8h sáng thứ Hai.','Các em tự đăng nhập cổng thông tin của trường để đăng ký, có thắc mắc thì gặp cô ở văn phòng khoa nhé.'],
@@ -331,7 +330,7 @@ const CHATS = [
   e:{end:'safe',t:'Bạn phân biệt rất tốt!',x:'Tin nhắn thật: không link lạ, không hối thúc, không đòi tiền hay mật khẩu.'},
   e2:{end:'warn',t:'Cẩn thận quá mức rồi!',x:'Đây là tin nhắn thật của cố vấn học tập. Hãy dựa vào dấu hiệu cụ thể: link lạ, đòi tiền, đòi OTP, hối thúc.'}
  }},
-{id:'muonvo', cat:'real', ico:'📒', name:'Gia Huy (bạn cùng nhóm)', title:'Bạn cùng nhóm mượn vở ghi', mode:'text', col:'#229954', legit:true,
+{id:'muonvo', cat:'friend', ico:'📒', name:'Gia Huy (bạn cùng nhóm)', title:'Bạn cùng nhóm hỏi mượn vở ghi', mode:'text', col:'#e84393', legit:true,
  lesson:'Một tin nhắn bình thường từ bạn bè, không liên quan tiền bạc hay tài khoản, thì không cần nghi ngờ quá mức.',
  nodes:{
   s:{say:['Ê mai cho tui mượn vở ghi môn Tâm lý học nha, hôm qua tui nghỉ ốm 🤧','Mai gặp ở thư viện lúc 9h nhé!'],
