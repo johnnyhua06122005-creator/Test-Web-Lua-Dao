@@ -357,3 +357,6 @@ body.m .moc span{font-size:34px;letter-spacing:3px}
 .bdrop button{display:block;width:100%;text-align:left;border:0;background:#f1edff;border-radius:12px;padding:10px 12px;margin-top:6px;font:600 14.5px var(--g2);color:#1b1340;cursor:pointer}
 .bdrop button:hover{background:#ffd84d}
 .bdrop p{margin:4px;color:#6a6490;font-size:14.5px}
+.tpw{position:relative;display:block}.tpw input{padding-right:48px!important}
+.teye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:transparent;border-radius:10px;color:#1b1340;display:grid;place-items:center;cursor:pointer}
+.teye:hover{background:#f1edff}
