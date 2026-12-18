@@ -830,6 +830,31 @@ body.m .moc span{font-size:34px;letter-spacing:3px}
  .fbnav{position:absolute;left:50%;transform:translateX(-50%)}
  .mtabs{justify-content:safe center;flex-wrap:wrap;padding:12px 10px 4px;overflow:visible}
 }
+/* Admin kiểm thử */
+.tlogin{position:fixed;inset:0;z-index:200;background:rgba(27,19,64,.55);display:grid;place-items:center}
+.tlbox{width:min(360px,92vw);background:#fff;border-radius:18px;box-shadow:0 0 0 3px #1b1340,0 7px 0 3px #1b1340;padding:22px;font-family:var(--g2)}
+.tlbox b{font-size:20px;font-weight:800;color:#5b3fd6}.tlbox p{margin:4px 0 12px;font-size:15px}
+.tlbox input{width:100%;box-sizing:border-box;border:3px solid #1b1340;border-radius:12px;padding:10px 12px;font:600 16px var(--g2);outline:none}
+.tlbox input:focus{border-color:#5b3fd6}
+.tlbox small{display:block;min-height:20px;color:#ff4d5e;font-weight:700;margin-top:6px}
+.tlbox div{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.tkey{margin:0 16px 12px;padding:10px 14px;border-radius:12px;border:2px dashed;font-size:14.5px;line-height:1.45}
+.tkey b{display:block;font-family:var(--g2);font-weight:800}
+.tkey.scam{border-color:#ff4d5e;background:#fff0f1;color:#8a1020}.tkey.real{border-color:#16b364;background:#eafaf1;color:#0b5d33}
+.tlv{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:1px 8px;border-radius:8px;vertical-align:middle}
+.tlv.g{background:#d9f7e6;color:#0b6b3a}.tlv.y{background:#fff4c2;color:#7a5a00}.tlv.r{background:#ffdfe2;color:#a0101f}
+/* chuông thông báo */
+.fbright{position:relative}
+.circ.bell{background:transparent!important;box-shadow:none;border:0;color:#fff;width:44px;height:44px;border-radius:12px;position:relative}
+.circ.bell:hover{background:rgba(255,255,255,.14)!important}
+.bnum{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#ff4d5e;color:#fff;border:2px solid #1b1340;font:800 12px/16px var(--g2);text-align:center}
+.bnum.hidden{display:none}
+.bdrop{position:absolute;top:54px;right:44px;width:300px;background:#fff;border-radius:16px;box-shadow:0 0 0 3px #1b1340,0 6px 0 3px #1b1340;padding:12px;z-index:20;font-family:var(--g2)}
+.bdrop.hidden{display:none}
+.bdrop h4{font-weight:800;font-size:17px;color:#1b1340;margin:0 4px 8px}
+.bdrop button{display:block;width:100%;text-align:left;border:0;background:#f1edff;border-radius:12px;padding:10px 12px;margin-top:6px;font:600 14.5px var(--g2);color:#1b1340;cursor:pointer}
+.bdrop button:hover{background:#ffd84d}
+.bdrop p{margin:4px;color:#6a6490;font-size:14.5px}
 
 </style></head><body>
 <div class="wall"></div>
@@ -838,6 +863,7 @@ body.m .moc span{font-size:34px;letter-spacing:3px}
  <div class="accs">
   <button class="acc" onclick="login('admin')"><div class="pic" style="background:#0866ff;color:#fff">QT</div><b>Quản trị viên</b></button>
   <button class="acc" onclick="login('student')"><div class="pic" style="background:#f5533d;color:#fff">HS</div><b>Học sinh</b></button>
+  <button class="acc acc-test" onclick="testLogin()"><div class="pic" style="background:#1b1340;color:#ffd84d">AD</div><b>Admin</b></button>
  </div>
  <button class="lhelp" onclick="tourStart('login')">❓ Hướng dẫn sử dụng</button>
 </div>
@@ -1106,14 +1132,14 @@ function studentFeed(){const g=groupPosts();const out=[];const pp=PENDING.filter
 function renderFabe(el){FB=el;el.innerHTML=`<div class="fb">
  <div class="fbtop"><div class="fblogo"><div class="lg">F</div><div class="fbsearch"><span class="fsgo" title="Tìm">🔍</span><input id="fsq" placeholder="Tìm kiếm trên Fabe"></div></div>
   <div class="fbnav"><button data-v="feed" title="Trang chủ">${IC.home}</button><button data-v="group" title="Nhóm">${IC.group}<span class="nb hidden" id="nbc"></span></button></div>
-  <div class="fbright"><div class="hud" id="hud"></div><button class="circ" title="Thông báo">🔔</button>${av(ME.ini,ME.col,40)}</div></div>
+  <div class="fbright"><div class="hud" id="hud"></div><button class="circ bell" id="fbell" title="Thông báo"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2.5a1.6 1.6 0 0 1 1.6 1.6v.6A6.5 6.5 0 0 1 18.5 11v4.2l1.8 2.4c.4.6 0 1.4-.7 1.4H4.4c-.7 0-1.1-.8-.7-1.4l1.8-2.4V11a6.5 6.5 0 0 1 4.9-6.3v-.6A1.6 1.6 0 0 1 12 2.5z"/><path d="M9.5 20.2h5a2.5 2.5 0 0 1-5 0z"/></svg><span class="bnum hidden" id="bnum"></span></button><div class="bdrop hidden" id="bdrop"></div>${av(ME.ini,ME.col,40)}</div></div>
  <div class="fbmain"><div class="fbleft" id="fleft"></div><div class="fbcenter" id="fcen"></div></div></div>`;
  el.querySelectorAll('.fbnav button').forEach(b=>b.onclick=()=>{FQ='';FV=b.dataset.v;GT='disc';drawFabe()});
  const fq=el.querySelector('#fsq'),fgo=()=>{FQ=fq.value.trim();drawFabe()};fq.onkeydown=e=>{if(e.key==='Enter')fgo();if(e.key==='Escape'){fq.value='';FQ='';drawFabe()}};el.querySelector('.fsgo').onclick=fgo;
  drawFabe();}
 function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filter(r=>r.status==='new').length;hud();
  FB.querySelectorAll('.fbnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===FV));
- const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',ME.role!=='admin'||!n);
+ const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',ME.role!=='admin'||!n);bellDraw();
  const L=FB.querySelector('#fleft');
  L.innerHTML=`<button class="li">${av(ME.ini,ME.col,36)}<span>${ME.name}</span></button>
   <button class="li ${FV==='feed'?'on':''}" data-v="feed"><span class="ii" style="background:#e7f0ff;color:#0866ff">${IC.home.replace('<svg','<svg width="20" height="20"')}</span>Bảng feed</button>
@@ -1136,6 +1162,13 @@ function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filte
   C.querySelectorAll('.gtabs button').forEach(b=>b.onclick=()=>{GT=b.dataset.t;drawFabe()});}
  C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(b.dataset.mv==='guide')return openApp('guide');FQ='';FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});
  bindPosts(C);}
+function bellItems(){const it=[];if(ME.role==='admin'){const nr=S.reports.filter(r=>r.status==='new').length;if(nr)it.push([nr,`Có <b>${nr}</b> báo cáo mới từ thành viên`,()=>{FQ='';FV='group';GT='rep';drawFabe()}])}
+ const nc=typeof CHATS!=='undefined'?CHATS.filter(c=>!CBEST[c.id]).length:0;if(nc)it.push([nc,`Có <b>${nc}</b> tin nhắn từ người lạ chưa đọc`,()=>openApp('chat')]);return it}
+function bellDraw(){const bn=FB.querySelector('#bnum');if(!bn)return;const it=bellItems(),tot=it.reduce((a,x)=>a+x[0],0);bn.textContent=tot>9?'9+':tot;bn.classList.toggle('hidden',!tot);
+ const dd=FB.querySelector('#bdrop');dd.innerHTML=`<h4>Thông báo</h4>${it.length?it.map((x,i)=>`<button data-bi="${i}">${x[1]}</button>`).join(''):'<p>Chưa có thông báo mới.</p>'}`;
+ dd.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{dd.classList.add('hidden');it[+b.dataset.bi][2]()});
+ FB.querySelector('#fbell').onclick=e=>{e.stopPropagation();dd.classList.toggle('hidden')}}
+document.addEventListener('click',e=>{if(FB&&!e.target.closest('#bdrop,#fbell')){const d=FB.querySelector('#bdrop');if(d)d.classList.add('hidden')}});
 function groupHead(n){const tabs=[['disc','Thảo luận']];if(ME.role==='admin'){const nr=S.reports.filter(r=>r.status==='new').length;tabs.push(['pend','Chờ duyệt'+(n?` (${n})`:'')],['res','Kết quả'],['rep','Báo cáo'+(nr?` (${nr})`:'')])}
  return `<div class="ghd"><div class="cover"></div><div class="in"><h1>Sinh viên An toàn mạng</h1><div class="meta">🔒 Nhóm Riêng tư · <b>1,3K</b> thành viên</div>
  <div class="gtabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${GT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div></div></div>`}
@@ -1743,7 +1776,7 @@ async function playNode(key,tok){if(!CS||tok!==CS.tok)return;const c=CS.c,n=c.no
  }
  showChoices(n,tok)}
 function showChoices(n,tok){const P=CB.querySelector('#chpanel');const ch=n.ch.map((x,i)=>({x,i})).sort(()=>Math.random()-.5);
- P.innerHTML=`${n.rush?'<div class="chok">⏸️ Bạn đã dừng lại. Giờ hãy bình tĩnh chọn.</div>':''}<div class="chq">Bạn sẽ trả lời thế nào?</div>${ch.map((o,j)=>`<button class="chopt" data-i="${o.i}"><em>${'ABCD'[j]}.</em>${esc(o.x[0])}</button>`).join('')}`;
+ P.innerHTML=`${n.rush?'<div class="chok">⏸️ Bạn đã dừng lại. Giờ hãy bình tĩnh chọn.</div>':''}<div class="chq">Bạn sẽ trả lời thế nào?</div>${ch.map((o,j)=>`<button class="chopt" data-i="${o.i}"><em>${'ABCD'[j]}.</em>${esc(o.x[0])}${ME&&ME.test?`<span class="tlv ${o.x[1]}">${{g:'An toàn',y:'Cân nhắc',r:'Nguy hiểm'}[o.x[1]]}</span>`:''}</button>`).join('')}`;
  P.querySelectorAll('.chopt').forEach(b=>b.onclick=()=>pick(n.ch[+b.dataset.i],tok))}
 async function pick(o,tok){if(!CS||tok!==CS.tok||CS.busy)return;CS.busy=true;const [t,lv,why,next]=o,L=LV[lv];
  CB.querySelector('#chpanel').innerHTML='';
@@ -1849,6 +1882,33 @@ function tourAgain(){tourStart(ME?ME.role:'login')}
 {const _rg=renderGuide;renderGuide=function(el){_rg(el);const d=el.firstElementChild;d.insertAdjacentHTML('afterbegin','<button class="btn pri" style="float:right;margin-left:12px;background:#0866ff;color:#fff" onclick="tourAgain()">▶ Xem lại các bước hướng dẫn</button>')};APPS.guide.render=renderGuide}
 // Lần đầu mở web
 if(!TSEEN.login)setTimeout(()=>tourStart('login'),400);
+
+</script><script>
+// ================= TÀI KHOẢN ADMIN KIỂM THỬ =================
+// Dành cho giáo viên/nhóm làm web kiểm tra nội dung: mở sẵn đáp án, không mất máu,
+// và khi đăng xuất thì mọi thao tác trong lúc kiểm thử được xóa, không ảnh hưởng tài khoản thật.
+const TEST_PASS='Abcd@123';
+USERS.test={role:'admin',test:true,name:'Admin',ini:'AD',col:'#1b1340'};
+let TSNAP=null;
+function testLogin(){const m=document.createElement('div');m.className='tlogin';
+ m.innerHTML=`<form class="tlbox"><b>Admin</b><p>Nhập mật khẩu để đăng nhập.</p><input type="password" placeholder="Mật khẩu" autocomplete="off"><small></small><div><button type="button" class="btn sec" data-x>Hủy</button><button class="btn pri">Đăng nhập</button></div></form>`;
+ document.body.appendChild(m);const f=m.querySelector('form'),i=m.querySelector('input'),er=m.querySelector('small');i.focus();
+ m.querySelector('[data-x]').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+ f.onsubmit=e=>{e.preventDefault();if(i.value!==TEST_PASS){er.textContent='Sai mật khẩu.';i.select();return}m.remove();
+  TSNAP={s:localStorage.getItem('fabe_v2'),c:localStorage.getItem(CKEY)};S=freshState();CBEST={};
+  document.body.classList.add('testmode');login('test');FV='group';GT='pend';setTimeout(()=>{openApp('fabe');drawFabe()},50)}}
+// không mất máu khi sai
+{const _sc=score;score=function(r){if(ME&&ME.test){if(r)S.pts.admin+=PTS;save();hud();return}_sc(r)}}
+// hiện đáp án trên mọi bài có đáp án
+{const _df=drawFabe;drawFabe=function(){_df();if(!ME||!ME.test||!FB)return;
+ FB.querySelectorAll('.post[data-id]').forEach(c=>{if(c.querySelector('.tkey,.fbk'))return;const p=PENDING.find(x=>x.id===c.dataset.id);if(!p||!p.verdict)return;
+  const k=document.createElement('div');k.className='tkey '+p.verdict;k.innerHTML=`<b>Đáp án: ${p.verdict==='scam'?'LỪA ĐẢO, nên từ chối':'ĐÁNG TIN, nên duyệt'}</b><span>${esc(SHORT[p.id]||p.why||'')}</span>`;
+  const a=c.querySelector('.pact');a?c.insertBefore(k,a):c.appendChild(k)})}}
+// đăng xuất: trả lại dữ liệu như trước khi kiểm thử
+{const _lo=logout;logout=function(){const t=ME&&ME.test;_lo();if(!t)return;document.body.classList.remove('testmode');
+ try{TSNAP.s==null?localStorage.removeItem('fabe_v2'):localStorage.setItem('fabe_v2',TSNAP.s);TSNAP.c==null?localStorage.removeItem(CKEY):localStorage.setItem(CKEY,TSNAP.c)}catch(e){}
+ S=freshState();try{const s=JSON.parse(localStorage.getItem('fabe_v2'));if(s)S=Object.assign(freshState(),s)}catch(e){}
+ try{CBEST=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){CBEST={}}ME=null;TSNAP=null}}
 
 </script>
 <script>

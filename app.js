@@ -73,14 +73,14 @@ function studentFeed(){const g=groupPosts();const out=[];const pp=PENDING.filter
 function renderFabe(el){FB=el;el.innerHTML=`<div class="fb">
  <div class="fbtop"><div class="fblogo"><div class="lg">F</div><div class="fbsearch"><span class="fsgo" title="Tìm">🔍</span><input id="fsq" placeholder="Tìm kiếm trên Fabe"></div></div>
   <div class="fbnav"><button data-v="feed" title="Trang chủ">${IC.home}</button><button data-v="group" title="Nhóm">${IC.group}<span class="nb hidden" id="nbc"></span></button></div>
-  <div class="fbright"><div class="hud" id="hud"></div><button class="circ" title="Thông báo">🔔</button>${av(ME.ini,ME.col,40)}</div></div>
+  <div class="fbright"><div class="hud" id="hud"></div><button class="circ bell" id="fbell" title="Thông báo"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2.5a1.6 1.6 0 0 1 1.6 1.6v.6A6.5 6.5 0 0 1 18.5 11v4.2l1.8 2.4c.4.6 0 1.4-.7 1.4H4.4c-.7 0-1.1-.8-.7-1.4l1.8-2.4V11a6.5 6.5 0 0 1 4.9-6.3v-.6A1.6 1.6 0 0 1 12 2.5z"/><path d="M9.5 20.2h5a2.5 2.5 0 0 1-5 0z"/></svg><span class="bnum hidden" id="bnum"></span></button><div class="bdrop hidden" id="bdrop"></div>${av(ME.ini,ME.col,40)}</div></div>
  <div class="fbmain"><div class="fbleft" id="fleft"></div><div class="fbcenter" id="fcen"></div></div></div>`;
  el.querySelectorAll('.fbnav button').forEach(b=>b.onclick=()=>{FQ='';FV=b.dataset.v;GT='disc';drawFabe()});
  const fq=el.querySelector('#fsq'),fgo=()=>{FQ=fq.value.trim();drawFabe()};fq.onkeydown=e=>{if(e.key==='Enter')fgo();if(e.key==='Escape'){fq.value='';FQ='';drawFabe()}};el.querySelector('.fsgo').onclick=fgo;
  drawFabe();}
 function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filter(r=>r.status==='new').length;hud();
  FB.querySelectorAll('.fbnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===FV));
- const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',ME.role!=='admin'||!n);
+ const nb=FB.querySelector('#nbc');nb.textContent=n;nb.classList.toggle('hidden',ME.role!=='admin'||!n);bellDraw();
  const L=FB.querySelector('#fleft');
  L.innerHTML=`<button class="li">${av(ME.ini,ME.col,36)}<span>${ME.name}</span></button>
   <button class="li ${FV==='feed'?'on':''}" data-v="feed"><span class="ii" style="background:#e7f0ff;color:#0866ff">${IC.home.replace('<svg','<svg width="20" height="20"')}</span>Bảng feed</button>
@@ -103,6 +103,13 @@ function drawFabe(){if(!FB)return;const n=allPending().length,nr=S.reports.filte
   C.querySelectorAll('.gtabs button').forEach(b=>b.onclick=()=>{GT=b.dataset.t;drawFabe()});}
  C.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{if(b.dataset.mv==='guide')return openApp('guide');FQ='';FV=b.dataset.mv;GT=b.dataset.mt;drawFabe()});
  bindPosts(C);}
+function bellItems(){const it=[];if(ME.role==='admin'){const nr=S.reports.filter(r=>r.status==='new').length;if(nr)it.push([nr,`Có <b>${nr}</b> báo cáo mới từ thành viên`,()=>{FQ='';FV='group';GT='rep';drawFabe()}])}
+ const nc=typeof CHATS!=='undefined'?CHATS.filter(c=>!CBEST[c.id]).length:0;if(nc)it.push([nc,`Có <b>${nc}</b> tin nhắn từ người lạ chưa đọc`,()=>openApp('chat')]);return it}
+function bellDraw(){const bn=FB.querySelector('#bnum');if(!bn)return;const it=bellItems(),tot=it.reduce((a,x)=>a+x[0],0);bn.textContent=tot>9?'9+':tot;bn.classList.toggle('hidden',!tot);
+ const dd=FB.querySelector('#bdrop');dd.innerHTML=`<h4>Thông báo</h4>${it.length?it.map((x,i)=>`<button data-bi="${i}">${x[1]}</button>`).join(''):'<p>Chưa có thông báo mới.</p>'}`;
+ dd.querySelectorAll('[data-bi]').forEach(b=>b.onclick=()=>{dd.classList.add('hidden');it[+b.dataset.bi][2]()});
+ FB.querySelector('#fbell').onclick=e=>{e.stopPropagation();dd.classList.toggle('hidden')}}
+document.addEventListener('click',e=>{if(FB&&!e.target.closest('#bdrop,#fbell')){const d=FB.querySelector('#bdrop');if(d)d.classList.add('hidden')}});
 function groupHead(n){const tabs=[['disc','Thảo luận']];if(ME.role==='admin'){const nr=S.reports.filter(r=>r.status==='new').length;tabs.push(['pend','Chờ duyệt'+(n?` (${n})`:'')],['res','Kết quả'],['rep','Báo cáo'+(nr?` (${nr})`:'')])}
  return `<div class="ghd"><div class="cover"></div><div class="in"><h1>Sinh viên An toàn mạng</h1><div class="meta">🔒 Nhóm Riêng tư · <b>1,3K</b> thành viên</div>
  <div class="gtabs">${tabs.map(t=>`<button data-t="${t[0]}" class="${GT===t[0]?'on':''}">${t[1]}</button>`).join('')}</div></div></div>`}

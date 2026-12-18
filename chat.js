@@ -68,7 +68,7 @@ async function playNode(key,tok){if(!CS||tok!==CS.tok)return;const c=CS.c,n=c.no
  }
  showChoices(n,tok)}
 function showChoices(n,tok){const P=CB.querySelector('#chpanel');const ch=n.ch.map((x,i)=>({x,i})).sort(()=>Math.random()-.5);
- P.innerHTML=`${n.rush?'<div class="chok">⏸️ Bạn đã dừng lại. Giờ hãy bình tĩnh chọn.</div>':''}<div class="chq">Bạn sẽ trả lời thế nào?</div>${ch.map((o,j)=>`<button class="chopt" data-i="${o.i}"><em>${'ABCD'[j]}.</em>${esc(o.x[0])}</button>`).join('')}`;
+ P.innerHTML=`${n.rush?'<div class="chok">⏸️ Bạn đã dừng lại. Giờ hãy bình tĩnh chọn.</div>':''}<div class="chq">Bạn sẽ trả lời thế nào?</div>${ch.map((o,j)=>`<button class="chopt" data-i="${o.i}"><em>${'ABCD'[j]}.</em>${esc(o.x[0])}${ME&&ME.test?`<span class="tlv ${o.x[1]}">${{g:'An toàn',y:'Cân nhắc',r:'Nguy hiểm'}[o.x[1]]}</span>`:''}</button>`).join('')}`;
  P.querySelectorAll('.chopt').forEach(b=>b.onclick=()=>pick(n.ch[+b.dataset.i],tok))}
 async function pick(o,tok){if(!CS||tok!==CS.tok||CS.busy)return;CS.busy=true;const [t,lv,why,next]=o,L=LV[lv];
  CB.querySelector('#chpanel').innerHTML='';
